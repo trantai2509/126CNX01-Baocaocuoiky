@@ -92,5 +92,5 @@ Kết quả mới nhất được xuất ra `QuanLyNhanVienNhaHang.Web/docs/kiem
 
 ## Cấu trúc nhánh Git của kho lưu trữ
 
-- **`main`**: Mã nguồn nền WinForms gốc & `.gitignore`.
-- **`final-web-xml-hoan-thien`**: Phiên bản nâng cấp hoàn thiện nhất (Web ASP.NET Core MVC + SQL Server ADO.NET + XML chuyên sâu, bộ kiểm thử `43/43`, `20` ảnh thực tế, Báo cáo UTE & Bảng phân công 3 thành viên chia đều) sẵn sàng để kiểm tra và merge vào `main`.
+- **`main`**: Nhánh chính đã tích hợp đầy đủ bản nâng cấp **Web ASP.NET Core MVC + SQL Server ADO.NET + XML chuyên sâu** (giữ nguyên song song mã nguồn WinForms gốc không thay đổi), kèm bộ kiểm thử `43/43`, `20` ảnh thực tế, Báo cáo chuẩn UTE & Bảng phân công 3 thành viên chia đều.
+- **`final-web-xml-hoan-thien`**: Nhánh phát triển hoàn thiện trước khi merge chính thức vào `main`.

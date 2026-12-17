@@ -266,15 +266,15 @@ async function run() {
     h1('THÔNG TIN NỘP BÀI TRỰC TUYẾN & PHÂN CÔNG NHIỆM VỤ (3 THÀNH VIÊN – CHIA ĐỀU)', false),
     callout(
       'LIÊN KẾT NỘP BÀI CUỐI KỲ:',
-      'Mã nguồn hoàn thiện nhất đã được đẩy lên kho GitHub nhóm ở nhánh final-web-xml-hoan-thien (tạo từ main để nhóm trưởng kiểm tra và merge). Vui lòng tải VideoDemo_QuanLyNhanVienNhaHang_Web.mp4 lên Google Drive (Anyone with the link – Viewer) và dán URL vào bảng dưới trước khi nộp file Word này lên form.',
+      'Mã nguồn hoàn thiện nhất đã được hoàn thành trên nhánh final-web-xml-hoan-thien và merge chính thức vào nhánh main tại kho GitHub nhóm. Vui lòng tải VideoDemo_QuanLyNhanVienNhaHang_Web.mp4 lên Google Drive (Anyone with the link – Viewer) và dán URL vào bảng dưới trước khi nộp file Word này lên form.',
       'FFF7ED',
       'EA580C'
     ),
     ...makeTable(
       ['Hạng mục nộp theo yêu cầu', 'Đường dẫn / Thông tin xác nhận', 'Ghi chú kiểm chứng'],
       [
-        ['Link GitHub Source Code', 'https://github.com/trantai2509/126CNX01-Baocaocuoiky\n(Nhánh: final-web-xml-hoan-thien → main)', 'Bao gồm WinForms + Web ASP.NET Core MVC + README + .gitignore'],
-        ['Link Google Drive Video Demo (.mp4)', '[DÁN_LINK_GOOGLE_DRIVE_VIDEO_DEMO_TẠI_ĐÂY]', 'Nguồn file: GoiNopBaiCuoiKy/VideoDemo_QuanLyNhanVienNhaHang_Web.mp4 (HD 1280×720)'],
+        ['Link GitHub Source Code', 'https://github.com/trantai2509/126CNX01-Baocaocuoiky\n(Nhánh chính: main — đã merge từ final-web-xml-hoan-thien)', 'Bao gồm WinForms + Web ASP.NET Core MVC + README + .gitignore'],
+        ['Link Google Drive Video Demo (.mp4)', '[DÁN_LINK_GOOGLE_DRIVE_VIDEO_DEMO_TẠI_ĐÂY]', 'Nguồn file: VideoDemo_QuanLyNhanVienNhaHang_Web.mp4 (HD 1280×720)'],
         ['Kết quả kiểm thử tự động', `${testData.SoDat} / ${testData.TongKichBan} kịch bản ĐẠT (${testData.ThoiDiemChay})`, 'Tệp chứng thực: QuanLyNhanVienNhaHang.Web\\docs\\kiem-thu-web.json']
       ],
       [2.6, 4.1, 2.5]
