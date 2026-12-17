@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CauHinh xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../Schemas/CauHinh.xsd">
+  <ThongTinNhaHang>
+    <TenNhaHang>Nhà hàng Sen Vàng</TenNhaHang>
+    <DiaChi>125 Nguyễn Văn Trỗi, Phường Phú Nhuận, TP. Hồ Chí Minh</DiaChi>
+    <SoDienThoai>028 3999 8888</SoDienThoai>
+    <Email>lienhe@senvang.vn</Email>
+  </ThongTinNhaHang>
+  <QuyDinhChamCong>
+    <SoPhutChoPhepMuon>5</SoPhutChoPhepMuon>
+    <SoPhutChoPhepVeSom>5</SoPhutChoPhepVeSom>
+    <SoPhutToiThieuTangCa>30</SoPhutToiThieuTangCa>
+  </QuyDinhChamCong>
+  <QuyDinhLuong>
+    <NgayCongChuan>26</NgayCongChuan>
+    <HeSoTangCaNgayThuong>1.5</HeSoTangCaNgayThuong>
+    <HeSoTangCaNgayNghi>2</HeSoTangCaNgayNghi>
+    <HeSoTangCaNgayLe>3</HeSoTangCaNgayLe>
+    <PhatDiMuonMoiLan>20000</PhatDiMuonMoiLan>
+    <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+    <ThuongChuyenCan>300000</ThuongChuyenCan>
+    <SoLanMuonToiDaDuocThuong>2</SoLanMuonToiDaDuocThuong>
+    <TyLeBHXH>8</TyLeBHXH>
+    <TyLeBHYT>1.5</TyLeBHYT>
+    <TyLeBHTN>1</TyLeBHTN>
+    <SoNgayCongToiThieuDongBH>14</SoNgayCongToiThieuDongBH>
+    <LuongToiThieuVung>5310000</LuongToiThieuVung>
+  </QuyDinhLuong>
+  <DanhSachNgayLe>
+    <NgayLe Ngay="2026-01-01" Ten="Tết Dương lịch" />
+    <NgayLe Ngay="2026-02-16" Ten="Tết Nguyên đán" />
+    <NgayLe Ngay="2026-02-17" Ten="Tết Nguyên đán" />
+    <NgayLe Ngay="2026-02-18" Ten="Tết Nguyên đán" />
+    <NgayLe Ngay="2026-02-19" Ten="Tết Nguyên đán" />
+    <NgayLe Ngay="2026-02-20" Ten="Tết Nguyên đán" />
+    <NgayLe Ngay="2026-04-26" Ten="Giỗ Tổ Hùng Vương" />
+    <NgayLe Ngay="2026-04-30" Ten="Ngày Giải phóng miền Nam" />
+    <NgayLe Ngay="2026-05-01" Ten="Ngày Quốc tế Lao động" />
+    <NgayLe Ngay="2026-09-01" Ten="Quốc khánh" />
+    <NgayLe Ngay="2026-09-02" Ten="Quốc khánh" />
+    <NgayLe Ngay="2027-01-01" Ten="Tết Dương lịch" />
+    <NgayLe Ngay="2027-04-30" Ten="Ngày Giải phóng miền Nam" />
+    <NgayLe Ngay="2027-05-01" Ten="Ngày Quốc tế Lao động" />
+    <NgayLe Ngay="2027-09-02" Ten="Quốc khánh" />
+  </DanhSachNgayLe>
+</CauHinh>

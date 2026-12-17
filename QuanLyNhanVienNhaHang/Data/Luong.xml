@@ -1,0 +1,3331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachBangLuong xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../Schemas/Luong.xsd">
+  <BangLuong Thang="8" Nam="2026" TrangThai="DaThanhToan">
+    <NgayTinh>2026-09-01T09:00:00</NgayTinh>
+    <NgayChot>2026-09-05T17:00:00</NgayChot>
+    <NguoiChot>ketoan</NguoiChot>
+    <ChiTietLuong MaNV="NV026">
+      <HoTen>Nguyễn Đức Khoa</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.87</NgayCong>
+      <SoGioLam>206.98</SoGioLam>
+      <SoGioTangCa>7</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>18</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7462500</LuongNgayCong>
+      <TienTangCa>405649</TienTangCa>
+      <PhuCap>497500</PhuCap>
+      <PhuCapCaDem>2238966</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>787500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10904615</TongThuNhap>
+      <TongKhauTru>807500</TongKhauTru>
+      <ThucLinh>10097115</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV027">
+      <HoTen>Nguyễn Công Vinh</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6700000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.71</NgayCong>
+      <SoGioLam>205.7</SoGioLam>
+      <SoGioTangCa>5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>46</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6625269</LuongNgayCong>
+      <TienTangCa>322115</TienTangCa>
+      <PhuCap>296654</PhuCap>
+      <PhuCapCaDem>1987774</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>703500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9231812</TongThuNhap>
+      <TongKhauTru>863500</TongKhauTru>
+      <ThucLinh>8368312</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV028">
+      <HoTen>Đỗ Thành Cường</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.8</NgayCong>
+      <SoGioLam>206.4</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>40</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6747692</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>297692</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>714000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7345384</TongThuNhap>
+      <TongKhauTru>754000</TongKhauTru>
+      <ThucLinh>6591384</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV029">
+      <HoTen>Dương Hữu Đạt</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.79</NgayCong>
+      <SoGioLam>214.3</SoGioLam>
+      <SoGioTangCa>7</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>67</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7109654</LuongNgayCong>
+      <TienTangCa>348317</TienTangCa>
+      <PhuCap>300000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>724500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7757971</TongThuNhap>
+      <TongKhauTru>784500</TongKhauTru>
+      <ThucLinh>6973471</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV003">
+      <HoTen>Trần Hoàng Bình</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>15000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>20.96</NgayCong>
+      <SoGioLam>167.67</SoGioLam>
+      <SoGioTangCa>4</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>20</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>3</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>2</SoNgayNghiKhongPhep>
+      <LuongNgayCong>12092308</LuongNgayCong>
+      <TienTangCa>558894</TienTangCa>
+      <PhuCap>1209231</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>200000</PhatNghiKhongPhep>
+      <BaoHiem>1575000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>13860433</TongThuNhap>
+      <TongKhauTru>1795000</TongKhauTru>
+      <ThucLinh>12065433</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV004">
+      <HoTen>Bùi Bảo Hân</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>11000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.9</NgayCong>
+      <SoGioLam>207.2</SoGioLam>
+      <SoGioTangCa>6</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>37</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>10957692</LuongNgayCong>
+      <TienTangCa>515625</TienTangCa>
+      <PhuCap>996154</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1155000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>12469471</TongThuNhap>
+      <TongKhauTru>1215000</TongKhauTru>
+      <ThucLinh>11254471</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV005">
+      <HoTen>Võ Thu Dung</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.89</NgayCong>
+      <SoGioLam>207.15</SoGioLam>
+      <SoGioTangCa>10</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>51</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8961923</LuongNgayCong>
+      <TienTangCa>703125</TienTangCa>
+      <PhuCap>497885</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>945000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10162933</TongThuNhap>
+      <TongKhauTru>1005000</TongKhauTru>
+      <ThucLinh>9157933</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV006">
+      <HoTen>Hoàng Hồng Nhung</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9300000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.73</NgayCong>
+      <SoGioLam>189.86</SoGioLam>
+      <SoGioTangCa>5.5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>59</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8488038</LuongNgayCong>
+      <TienTangCa>368870</TienTangCa>
+      <PhuCap>456346</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>976500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9313254</TongThuNhap>
+      <TongKhauTru>1136500</TongKhauTru>
+      <ThucLinh>8176754</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV007">
+      <HoTen>Dương Gia Tuấn</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9300000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25</NgayCong>
+      <SoGioLam>200</SoGioLam>
+      <SoGioTangCa>7.5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8942308</LuongNgayCong>
+      <TienTangCa>570072</TienTangCa>
+      <PhuCap>480769</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>976500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10293149</TongThuNhap>
+      <TongKhauTru>976500</TongKhauTru>
+      <ThucLinh>9316649</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV008">
+      <HoTen>Lê Kim Vy</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>27</NgayCong>
+      <SoGioLam>216</SoGioLam>
+      <SoGioTangCa>5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7061538</LuongNgayCong>
+      <TienTangCa>277885</TienTangCa>
+      <PhuCap>300000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>714000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7939423</TongThuNhap>
+      <TongKhauTru>714000</TongKhauTru>
+      <ThucLinh>7225423</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV038">
+      <HoTen>Nguyễn Thành Khang</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>8600000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.94</NgayCong>
+      <SoGioLam>207.52</SoGioLam>
+      <SoGioTangCa>4.5</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>29</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8580154</LuongNgayCong>
+      <TienTangCa>279087</TienTangCa>
+      <PhuCap>448962</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>903000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9608203</TongThuNhap>
+      <TongKhauTru>923000</TongKhauTru>
+      <ThucLinh>8685203</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV039">
+      <HoTen>Nguyễn Bảo Diệp</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.67</NgayCong>
+      <SoGioLam>197.35</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>30</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6641923</LuongNgayCong>
+      <TienTangCa>176683</TienTangCa>
+      <PhuCap>284654</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>735000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7403260</TongThuNhap>
+      <TongKhauTru>775000</TongKhauTru>
+      <ThucLinh>6628260</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV023">
+      <HoTen>Trần Mỹ Giang</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>10000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.8</NgayCong>
+      <SoGioLam>199.39</SoGioLam>
+      <SoGioTangCa>9</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>77</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>10307692</LuongNgayCong>
+      <TienTangCa>697115</TienTangCa>
+      <PhuCap>700000</PhuCap>
+      <PhuCapCaDem>288462</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1050000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>11993269</TongThuNhap>
+      <TongKhauTru>1110000</TongKhauTru>
+      <ThucLinh>10883269</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV024">
+      <HoTen>Nguyễn Kim Vy</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.83</NgayCong>
+      <SoGioLam>206.65</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>26</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7450962</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>298038</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>787500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>8049000</TongThuNhap>
+      <TongKhauTru>827500</TongKhauTru>
+      <ThucLinh>7221500</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV025">
+      <HoTen>Đỗ Thanh Linh</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>28000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>17.93</NgayCong>
+      <SoGioLam>143.42</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>35</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>4015760</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>4015760</TongThuNhap>
+      <TongKhauTru>20000</TongKhauTru>
+      <ThucLinh>3995760</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV040">
+      <HoTen>Phạm Thu Quỳnh</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>8100000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.86</NgayCong>
+      <SoGioLam>199.84</SoGioLam>
+      <SoGioTangCa>11</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>42</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8367923</LuongNgayCong>
+      <TienTangCa>671755</TienTangCa>
+      <PhuCap>400000</PhuCap>
+      <PhuCapCaDem>233654</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>850500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9673332</TongThuNhap>
+      <TongKhauTru>910500</TongKhauTru>
+      <ThucLinh>8762832</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV010">
+      <HoTen>Đỗ Khánh Hương</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.88</NgayCong>
+      <SoGioLam>192.05</SoGioLam>
+      <SoGioTangCa>5.5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8958462</LuongNgayCong>
+      <TienTangCa>356971</TienTangCa>
+      <PhuCap>796308</PhuCap>
+      <PhuCapCaDem>259615</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>945000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10671356</TongThuNhap>
+      <TongKhauTru>945000</TongKhauTru>
+      <ThucLinh>9726356</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV011">
+      <HoTen>Nguyễn Công Cường</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.95</NgayCong>
+      <SoGioLam>206.67</SoGioLam>
+      <SoGioTangCa>5.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>20</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6633846</LuongNgayCong>
+      <TienTangCa>253846</TienTangCa>
+      <PhuCap>300000</PhuCap>
+      <PhuCapCaDem>110031</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>672000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7597723</TongThuNhap>
+      <TongKhauTru>712000</TongKhauTru>
+      <ThucLinh>6885723</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV012">
+      <HoTen>Lê Tuấn Lộc</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.74</NgayCong>
+      <SoGioLam>202.88</SoGioLam>
+      <SoGioTangCa>6</SoGioTangCa>
+      <SoLanDiMuon>5</SoLanDiMuon>
+      <SoPhutDiMuon>94</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6831000</LuongNgayCong>
+      <TienTangCa>298558</TienTangCa>
+      <PhuCap>297000</PhuCap>
+      <PhuCapCaDem>39808</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>100000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>724500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7466366</TongThuNhap>
+      <TongKhauTru>824500</TongKhauTru>
+      <ThucLinh>6641866</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV013">
+      <HoTen>Vũ Mỹ Thảo</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.86</NgayCong>
+      <SoGioLam>173.2</SoGioLam>
+      <SoGioTangCa>6</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>25</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5873231</LuongNgayCong>
+      <TienTangCa>307692</TienTangCa>
+      <PhuCap>275308</PhuCap>
+      <PhuCapCaDem>217108</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>672000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6973339</TongThuNhap>
+      <TongKhauTru>712000</TongKhauTru>
+      <ThucLinh>6261339</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV014">
+      <HoTen>Nguyễn Công Dũng</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6600000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.97</NgayCong>
+      <SoGioLam>184.72</SoGioLam>
+      <SoGioTangCa>6</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>17</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6338538</LuongNgayCong>
+      <TienTangCa>309375</TienTangCa>
+      <PhuCap>288115</PhuCap>
+      <PhuCapCaDem>190385</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>693000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7426413</TongThuNhap>
+      <TongKhauTru>713000</TongKhauTru>
+      <ThucLinh>6713413</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV015">
+      <HoTen>Nguyễn Văn Đạt</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.83</NgayCong>
+      <SoGioLam>188.95</SoGioLam>
+      <SoGioTangCa>7</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>63</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6358154</LuongNgayCong>
+      <TienTangCa>323077</TienTangCa>
+      <PhuCap>298038</PhuCap>
+      <PhuCapCaDem>217994</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>672000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7197263</TongThuNhap>
+      <TongKhauTru>732000</TongKhauTru>
+      <ThucLinh>6465263</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV016">
+      <HoTen>Phạm Thanh Ngân</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>29000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>16.96</NgayCong>
+      <SoGioLam>135.68</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>19</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3934720</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3934720</TongThuNhap>
+      <TongKhauTru>120000</TongKhauTru>
+      <ThucLinh>3814720</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV017">
+      <HoTen>Dương Hữu Hiếu</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>25000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>17.91</NgayCong>
+      <SoGioLam>143.27</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>44</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3581750</LuongNgayCong>
+      <TienTangCa>112500</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3694250</TongThuNhap>
+      <TongKhauTru>40000</TongKhauTru>
+      <ThucLinh>3654250</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV018">
+      <HoTen>Đặng Bảo Mai</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>25000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>15.99</NgayCong>
+      <SoGioLam>127.88</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>7</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3197000</LuongNgayCong>
+      <TienTangCa>112500</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3309500</TongThuNhap>
+      <TongKhauTru>120000</TongKhauTru>
+      <ThucLinh>3189500</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV019">
+      <HoTen>Ngô Khánh Hương</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>25000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>16.95</NgayCong>
+      <SoGioLam>135.56</SoGioLam>
+      <SoGioTangCa>2</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>26</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3389000</LuongNgayCong>
+      <TienTangCa>75000</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3464000</TongThuNhap>
+      <TongKhauTru>40000</TongKhauTru>
+      <ThucLinh>3424000</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV036">
+      <HoTen>Trần Phương Mai</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7100000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.97</NgayCong>
+      <SoGioLam>187.73</SoGioLam>
+      <SoGioTangCa>4</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>16</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6818731</LuongNgayCong>
+      <TienTangCa>204808</TienTangCa>
+      <PhuCap>336135</PhuCap>
+      <PhuCapCaDem>163846</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>745500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7523520</TongThuNhap>
+      <TongKhauTru>865500</TongKhauTru>
+      <ThucLinh>6658020</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV037">
+      <HoTen>Hồ Ngọc Uyên</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>28000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>17</NgayCong>
+      <SoGioLam>136</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3808000</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3808000</TongThuNhap>
+      <TongKhauTru>0</TongKhauTru>
+      <ThucLinh>3808000</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV001">
+      <HoTen>Phạm Gia Thắng</HoTen>
+      <TenBoPhan>Quản lý</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>18000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.89</NgayCong>
+      <SoGioLam>215.15</SoGioLam>
+      <SoGioTangCa>1</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>51</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>18616154</LuongNgayCong>
+      <TienTangCa>129808</TienTangCa>
+      <PhuCap>2000000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1890000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>21045962</TongThuNhap>
+      <TongKhauTru>1930000</TongKhauTru>
+      <ThucLinh>19115962</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV002">
+      <HoTen>Võ Hoàng Trung</HoTen>
+      <TenBoPhan>Quản lý</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>12000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25</NgayCong>
+      <SoGioLam>200</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>11538462</LuongNgayCong>
+      <TienTangCa>302885</TienTangCa>
+      <PhuCap>961538</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1260000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>13102885</TongThuNhap>
+      <TongKhauTru>1260000</TongKhauTru>
+      <ThucLinh>11842885</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV030">
+      <HoTen>Phan Thị Lan</HoTen>
+      <TenBoPhan>Tạp vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>5500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.86</NgayCong>
+      <SoGioLam>198.9</SoGioLam>
+      <SoGioTangCa>4</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>19</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>2</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5258846</LuongNgayCong>
+      <TienTangCa>165264</TienTangCa>
+      <PhuCap>191231</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>200000</PhatNghiKhongPhep>
+      <BaoHiem>577500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>5615341</TongThuNhap>
+      <TongKhauTru>797500</TongKhauTru>
+      <ThucLinh>4817841</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV031">
+      <HoTen>Trần Khánh Xuân</HoTen>
+      <TenBoPhan>Tạp vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>5500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.91</NgayCong>
+      <SoGioLam>207.25</SoGioLam>
+      <SoGioTangCa>4</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5480962</LuongNgayCong>
+      <TienTangCa>191707</TienTangCa>
+      <PhuCap>199308</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>577500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6171977</TongThuNhap>
+      <TongKhauTru>577500</TongKhauTru>
+      <ThucLinh>5594477</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV032">
+      <HoTen>Dương Tuấn Khang</HoTen>
+      <TenBoPhan>Tạp vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>5800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.89</NgayCong>
+      <SoGioLam>207.14</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>8</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5775462</LuongNgayCong>
+      <TienTangCa>132452</TienTangCa>
+      <PhuCap>199154</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>609000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6407068</TongThuNhap>
+      <TongKhauTru>629000</TongKhauTru>
+      <ThucLinh>5778068</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV020">
+      <HoTen>Lý Hồng Yến</HoTen>
+      <TenBoPhan>Thu ngân</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24</NgayCong>
+      <SoGioLam>192</SoGioLam>
+      <SoGioTangCa>4</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8769231</LuongNgayCong>
+      <TienTangCa>274038</TienTangCa>
+      <PhuCap>646154</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>997500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9689423</TongThuNhap>
+      <TongKhauTru>1097500</TongKhauTru>
+      <ThucLinh>8591923</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV021">
+      <HoTen>Bùi Gia Hùng</HoTen>
+      <TenBoPhan>Thu ngân</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.81</NgayCong>
+      <SoGioLam>198.48</SoGioLam>
+      <SoGioTangCa>7</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>64</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7061308</LuongNgayCong>
+      <TienTangCa>409135</TienTangCa>
+      <PhuCap>286269</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>777000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>8056712</TongThuNhap>
+      <TongKhauTru>817000</TongKhauTru>
+      <ThucLinh>7239712</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV022">
+      <HoTen>Phạm Quốc Lộc</HoTen>
+      <TenBoPhan>Thu ngân</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.95</NgayCong>
+      <SoGioLam>191.62</SoGioLam>
+      <SoGioTangCa>5.5</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>23</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6908654</LuongNgayCong>
+      <TienTangCa>315505</TienTangCa>
+      <PhuCap>276346</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>787500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7500505</TongThuNhap>
+      <TongKhauTru>907500</TongKhauTru>
+      <ThucLinh>6593005</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV033">
+      <HoTen>Nguyễn Thanh Yến</HoTen>
+      <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>10800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.82</NgayCong>
+      <SoGioLam>155.09</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>32</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>11140615</LuongNgayCong>
+      <TienTangCa>233654</TienTangCa>
+      <PhuCap>800000</PhuCap>
+      <PhuCapCaDem>1234814</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1134000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>13709083</TongThuNhap>
+      <TongKhauTru>1154000</TongKhauTru>
+      <ThucLinh>12555083</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV034">
+      <HoTen>Đỗ Kim Hương</HoTen>
+      <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.9</NgayCong>
+      <SoGioLam>150.52</SoGioLam>
+      <SoGioTangCa>1.5</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>29</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7869615</LuongNgayCong>
+      <TienTangCa>85457</TienTangCa>
+      <PhuCap>398462</PhuCap>
+      <PhuCapCaDem>861586</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>829500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9515120</TongThuNhap>
+      <TongKhauTru>849500</TongKhauTru>
+      <ThucLinh>8665620</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV035">
+      <HoTen>Lý Hoàng Hùng</HoTen>
+      <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>31000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>16.95</NgayCong>
+      <SoGioLam>135.57</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>26</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>4202670</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>4202670</TongThuNhap>
+      <TongKhauTru>20000</TongKhauTru>
+      <ThucLinh>4182670</ThucLinh>
+    </ChiTietLuong>
+  </BangLuong>
+  <BangLuong Thang="9" Nam="2026" TrangThai="DaChot">
+    <NgayTinh>2026-10-01T09:00:00</NgayTinh>
+    <NgayChot>2026-10-05T17:00:00</NgayChot>
+    <NguoiChot>ketoan</NguoiChot>
+    <ChiTietLuong MaNV="NV026">
+      <HoTen>Nguyễn Đức Khoa</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.89</NgayCong>
+      <SoGioLam>207.13</SoGioLam>
+      <SoGioTangCa>4.5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7468269</LuongNgayCong>
+      <TienTangCa>351563</TienTangCa>
+      <PhuCap>497885</PhuCap>
+      <PhuCapCaDem>2240589</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>787500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>11058306</TongThuNhap>
+      <TongKhauTru>787500</TongKhauTru>
+      <ThucLinh>10270806</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV027">
+      <HoTen>Nguyễn Công Vinh</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6700000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>21.93</NgayCong>
+      <SoGioLam>175.47</SoGioLam>
+      <SoGioTangCa>4</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>32</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>2</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5651192</LuongNgayCong>
+      <TienTangCa>193269</TienTangCa>
+      <PhuCap>253038</PhuCap>
+      <PhuCapCaDem>1695648</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>200000</PhatNghiKhongPhep>
+      <BaoHiem>703500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7993147</TongThuNhap>
+      <TongKhauTru>943500</TongKhauTru>
+      <ThucLinh>7049647</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV028">
+      <HoTen>Đỗ Thành Cường</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.85</NgayCong>
+      <SoGioLam>214.82</SoGioLam>
+      <SoGioTangCa>10.5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>54</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7022308</LuongNgayCong>
+      <TienTangCa>555769</TienTangCa>
+      <PhuCap>300000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>714000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>8078077</TongThuNhap>
+      <TongKhauTru>774000</TongKhauTru>
+      <ThucLinh>7304077</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV029">
+      <HoTen>Dương Hữu Đạt</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.93</NgayCong>
+      <SoGioLam>199.41</SoGioLam>
+      <SoGioTangCa>1.5</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>25</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6616038</LuongNgayCong>
+      <TienTangCa>74639</TienTangCa>
+      <PhuCap>287654</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>724500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7478331</TongThuNhap>
+      <TongKhauTru>744500</TongKhauTru>
+      <ThucLinh>6733831</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV003">
+      <HoTen>Trần Hoàng Bình</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>15000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.75</NgayCong>
+      <SoGioLam>214.03</SoGioLam>
+      <SoGioTangCa>6.5</SoGioTangCa>
+      <SoLanDiMuon>5</SoLanDiMuon>
+      <SoPhutDiMuon>118</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>15432692</LuongNgayCong>
+      <TienTangCa>703125</TienTangCa>
+      <PhuCap>1500000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>100000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1575000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>17835817</TongThuNhap>
+      <TongKhauTru>1675000</TongKhauTru>
+      <ThucLinh>16160817</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV004">
+      <HoTen>Bùi Bảo Hân</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>11000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.86</NgayCong>
+      <SoGioLam>198.9</SoGioLam>
+      <SoGioTangCa>7.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>66</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>10517692</LuongNgayCong>
+      <TienTangCa>594952</TienTangCa>
+      <PhuCap>956154</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1155000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>12568798</TongThuNhap>
+      <TongKhauTru>1195000</TongKhauTru>
+      <ThucLinh>11373798</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV005">
+      <HoTen>Võ Thu Dung</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.83</NgayCong>
+      <SoGioLam>198.63</SoGioLam>
+      <SoGioTangCa>2.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>38</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8595000</LuongNgayCong>
+      <TienTangCa>162260</TienTangCa>
+      <PhuCap>477500</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>945000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9734760</TongThuNhap>
+      <TongKhauTru>985000</TongKhauTru>
+      <ThucLinh>8749760</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV006">
+      <HoTen>Hoàng Hồng Nhung</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9300000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.82</NgayCong>
+      <SoGioLam>198.55</SoGioLam>
+      <SoGioTangCa>10</SoGioTangCa>
+      <SoLanDiMuon>4</SoLanDiMuon>
+      <SoPhutDiMuon>68</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8877923</LuongNgayCong>
+      <TienTangCa>838341</TienTangCa>
+      <PhuCap>477308</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>80000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>976500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10393572</TongThuNhap>
+      <TongKhauTru>1056500</TongKhauTru>
+      <ThucLinh>9337072</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV007">
+      <HoTen>Dương Gia Tuấn</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9300000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.86</NgayCong>
+      <SoGioLam>190.87</SoGioLam>
+      <SoGioTangCa>8.5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>68</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8534538</LuongNgayCong>
+      <TienTangCa>592428</TienTangCa>
+      <PhuCap>458846</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>976500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9785812</TongThuNhap>
+      <TongKhauTru>1136500</TongKhauTru>
+      <ThucLinh>8649312</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV008">
+      <HoTen>Lê Kim Vy</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.96</NgayCong>
+      <SoGioLam>199.67</SoGioLam>
+      <SoGioTangCa>6</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>20</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6528000</LuongNgayCong>
+      <TienTangCa>465865</TienTangCa>
+      <PhuCap>288000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>714000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7781865</TongThuNhap>
+      <TongKhauTru>734000</TongKhauTru>
+      <ThucLinh>7047865</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV038">
+      <HoTen>Nguyễn Thành Khang</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>8600000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.89</NgayCong>
+      <SoGioLam>215.08</SoGioLam>
+      <SoGioTangCa>2</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>15</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8894385</LuongNgayCong>
+      <TienTangCa>124038</TienTangCa>
+      <PhuCap>450000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>903000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9968423</TongThuNhap>
+      <TongKhauTru>923000</TongKhauTru>
+      <ThucLinh>9045423</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV039">
+      <HoTen>Nguyễn Bảo Diệp</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.89</NgayCong>
+      <SoGioLam>191.15</SoGioLam>
+      <SoGioTangCa>11</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>51</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6431923</LuongNgayCong>
+      <TienTangCa>689904</TienTangCa>
+      <PhuCap>275654</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>735000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7897481</TongThuNhap>
+      <TongKhauTru>775000</TongKhauTru>
+      <ThucLinh>7122481</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV023">
+      <HoTen>Trần Mỹ Giang</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>10000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.84</NgayCong>
+      <SoGioLam>180.7</SoGioLam>
+      <SoGioTangCa>7</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>63</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>9553846</LuongNgayCong>
+      <TienTangCa>504808</TienTangCa>
+      <PhuCap>668769</PhuCap>
+      <PhuCapCaDem>346154</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>1050000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>11273577</TongThuNhap>
+      <TongKhauTru>1210000</TongKhauTru>
+      <ThucLinh>10063577</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV024">
+      <HoTen>Nguyễn Kim Vy</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.8</NgayCong>
+      <SoGioLam>192.68</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>49</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7153846</LuongNgayCong>
+      <TienTangCa>162260</TienTangCa>
+      <PhuCap>286154</PhuCap>
+      <PhuCapCaDem>82471</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>787500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7884731</TongThuNhap>
+      <TongKhauTru>927500</TongKhauTru>
+      <ThucLinh>6957231</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV025">
+      <HoTen>Đỗ Thanh Linh</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>28000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>17.93</NgayCong>
+      <SoGioLam>143.46</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>32</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>4016880</LuongNgayCong>
+      <TienTangCa>231000</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>4447880</TongThuNhap>
+      <TongKhauTru>40000</TongKhauTru>
+      <ThucLinh>4407880</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV040">
+      <HoTen>Phạm Thu Quỳnh</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>8100000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>22.98</NgayCong>
+      <SoGioLam>180.83</SoGioLam>
+      <SoGioTangCa>7</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>10</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7159154</LuongNgayCong>
+      <TienTangCa>447837</TienTangCa>
+      <PhuCap>353538</PhuCap>
+      <PhuCapCaDem>46731</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>850500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>8207260</TongThuNhap>
+      <TongKhauTru>970500</TongKhauTru>
+      <ThucLinh>7236760</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV010">
+      <HoTen>Đỗ Khánh Hương</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26</NgayCong>
+      <SoGioLam>199</SoGioLam>
+      <SoGioTangCa>4</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>9000000</LuongNgayCong>
+      <TienTangCa>259615</TienTangCa>
+      <PhuCap>800000</PhuCap>
+      <PhuCapCaDem>155769</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>945000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10415384</TongThuNhap>
+      <TongKhauTru>1045000</TongKhauTru>
+      <ThucLinh>9370384</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV011">
+      <HoTen>Nguyễn Công Cường</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.78</NgayCong>
+      <SoGioLam>186.67</SoGioLam>
+      <SoGioTangCa>4.5</SoGioTangCa>
+      <SoLanDiMuon>4</SoLanDiMuon>
+      <SoPhutDiMuon>80</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6099692</LuongNgayCong>
+      <TienTangCa>207692</TienTangCa>
+      <PhuCap>285923</PhuCap>
+      <PhuCapCaDem>142523</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>80000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>672000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6935830</TongThuNhap>
+      <TongKhauTru>852000</TongKhauTru>
+      <ThucLinh>6083830</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV012">
+      <HoTen>Lê Tuấn Lộc</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24</NgayCong>
+      <SoGioLam>186</SoGioLam>
+      <SoGioTangCa>7</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6369231</LuongNgayCong>
+      <TienTangCa>348317</TienTangCa>
+      <PhuCap>276923</PhuCap>
+      <PhuCapCaDem>79615</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>724500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7274086</TongThuNhap>
+      <TongKhauTru>824500</TongKhauTru>
+      <ThucLinh>6449586</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV013">
+      <HoTen>Vũ Mỹ Thảo</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.9</NgayCong>
+      <SoGioLam>182.2</SoGioLam>
+      <SoGioTangCa>5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>48</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5883077</LuongNgayCong>
+      <TienTangCa>230769</TienTangCa>
+      <PhuCap>275769</PhuCap>
+      <PhuCapCaDem>110769</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>672000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7000384</TongThuNhap>
+      <TongKhauTru>712000</TongKhauTru>
+      <ThucLinh>6288384</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV014">
+      <HoTen>Nguyễn Công Dũng</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6600000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.84</NgayCong>
+      <SoGioLam>181.87</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>4</SoLanDiMuon>
+      <SoPhutDiMuon>68</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6051692</LuongNgayCong>
+      <TienTangCa>166587</TienTangCa>
+      <PhuCap>275077</PhuCap>
+      <PhuCapCaDem>112327</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>80000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>693000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6805683</TongThuNhap>
+      <TongKhauTru>773000</TongKhauTru>
+      <ThucLinh>6032683</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV015">
+      <HoTen>Nguyễn Văn Đạt</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>12</NgayCong>
+      <SoGioLam>93</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>2953846</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>138462</PhuCap>
+      <PhuCapCaDem>36923</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3329231</TongThuNhap>
+      <TongKhauTru>0</TongKhauTru>
+      <ThucLinh>3329231</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV016">
+      <HoTen>Phạm Thanh Ngân</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>29000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>15.96</NgayCong>
+      <SoGioLam>127.65</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>21</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3701850</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3701850</TongThuNhap>
+      <TongKhauTru>40000</TongKhauTru>
+      <ThucLinh>3661850</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV017">
+      <HoTen>Dương Hữu Hiếu</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>25000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>15.83</NgayCong>
+      <SoGioLam>126.61</SoGioLam>
+      <SoGioTangCa>1</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>16</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3165250</LuongNgayCong>
+      <TienTangCa>37500</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3402750</TongThuNhap>
+      <TongKhauTru>20000</TongKhauTru>
+      <ThucLinh>3382750</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV018">
+      <HoTen>Đặng Bảo Mai</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>25000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>15.95</NgayCong>
+      <SoGioLam>127.63</SoGioLam>
+      <SoGioTangCa>0.5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3190750</LuongNgayCong>
+      <TienTangCa>18750</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3409500</TongThuNhap>
+      <TongKhauTru>0</TongKhauTru>
+      <ThucLinh>3409500</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV019">
+      <HoTen>Ngô Khánh Hương</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>25000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>15.81</NgayCong>
+      <SoGioLam>126.46</SoGioLam>
+      <SoGioTangCa>2</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>47</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3161500</LuongNgayCong>
+      <TienTangCa>75000</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3236500</TongThuNhap>
+      <TongKhauTru>60000</TongKhauTru>
+      <ThucLinh>3176500</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV036">
+      <HoTen>Trần Phương Mai</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7100000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.88</NgayCong>
+      <SoGioLam>179.05</SoGioLam>
+      <SoGioTangCa>4</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>57</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6521077</LuongNgayCong>
+      <TienTangCa>230409</TienTangCa>
+      <PhuCap>321462</PhuCap>
+      <PhuCapCaDem>163846</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>745500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7736794</TongThuNhap>
+      <TongKhauTru>785500</TongKhauTru>
+      <ThucLinh>6951294</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV037">
+      <HoTen>Hồ Ngọc Uyên</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>28000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>16.96</NgayCong>
+      <SoGioLam>135.65</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>21</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3798200</LuongNgayCong>
+      <TienTangCa>189000</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>4187200</TongThuNhap>
+      <TongKhauTru>20000</TongKhauTru>
+      <ThucLinh>4167200</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV001">
+      <HoTen>Phạm Gia Thắng</HoTen>
+      <TenBoPhan>Quản lý</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>18000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.89</NgayCong>
+      <SoGioLam>199.1</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>24</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>17231538</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>1914615</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1890000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>19646153</TongThuNhap>
+      <TongKhauTru>1930000</TongKhauTru>
+      <ThucLinh>17716153</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV002">
+      <HoTen>Võ Hoàng Trung</HoTen>
+      <TenBoPhan>Quản lý</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>12000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.84</NgayCong>
+      <SoGioLam>190.75</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>4</SoLanDiMuon>
+      <SoPhutDiMuon>75</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>11003077</LuongNgayCong>
+      <TienTangCa>302885</TienTangCa>
+      <PhuCap>916923</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>80000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>1260000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>12422885</TongThuNhap>
+      <TongKhauTru>1440000</TongKhauTru>
+      <ThucLinh>10982885</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV030">
+      <HoTen>Phan Thị Lan</HoTen>
+      <TenBoPhan>Tạp vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>5500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.93</NgayCong>
+      <SoGioLam>191.4</SoGioLam>
+      <SoGioTangCa>5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>36</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5062115</LuongNgayCong>
+      <TienTangCa>198317</TienTangCa>
+      <PhuCap>184077</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>577500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>5944509</TongThuNhap>
+      <TongKhauTru>617500</TongKhauTru>
+      <ThucLinh>5327009</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV031">
+      <HoTen>Trần Khánh Xuân</HoTen>
+      <TenBoPhan>Tạp vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>5500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.72</NgayCong>
+      <SoGioLam>213.77</SoGioLam>
+      <SoGioTangCa>2.5</SoGioTangCa>
+      <SoLanDiMuon>5</SoLanDiMuon>
+      <SoPhutDiMuon>111</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5652308</LuongNgayCong>
+      <TienTangCa>198317</TienTangCa>
+      <PhuCap>200000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>100000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>577500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6250625</TongThuNhap>
+      <TongKhauTru>677500</TongKhauTru>
+      <ThucLinh>5573125</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV032">
+      <HoTen>Dương Tuấn Khang</HoTen>
+      <TenBoPhan>Tạp vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>5800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.81</NgayCong>
+      <SoGioLam>198.44</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>4</SoLanDiMuon>
+      <SoPhutDiMuon>93</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5534538</LuongNgayCong>
+      <TienTangCa>139423</TienTangCa>
+      <PhuCap>190846</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>80000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>609000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6064807</TongThuNhap>
+      <TongKhauTru>689000</TongKhauTru>
+      <ThucLinh>5375807</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV020">
+      <HoTen>Lý Hồng Yến</HoTen>
+      <TenBoPhan>Thu ngân</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.9</NgayCong>
+      <SoGioLam>191.17</SoGioLam>
+      <SoGioTangCa>9</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>50</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8732692</LuongNgayCong>
+      <TienTangCa>776442</TienTangCa>
+      <PhuCap>643462</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>997500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10652596</TongThuNhap>
+      <TongKhauTru>1037500</TongKhauTru>
+      <ThucLinh>9615096</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV021">
+      <HoTen>Bùi Gia Hùng</HoTen>
+      <TenBoPhan>Thu ngân</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.83</NgayCong>
+      <SoGioLam>198.62</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>27</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7067000</LuongNgayCong>
+      <TienTangCa>186779</TienTangCa>
+      <PhuCap>286500</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>777000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>8040279</TongThuNhap>
+      <TongKhauTru>817000</TongKhauTru>
+      <ThucLinh>7223279</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV022">
+      <HoTen>Phạm Quốc Lộc</HoTen>
+      <TenBoPhan>Thu ngân</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.85</NgayCong>
+      <SoGioLam>190.77</SoGioLam>
+      <SoGioTangCa>7</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>74</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6879808</LuongNgayCong>
+      <TienTangCa>378606</TienTangCa>
+      <PhuCap>275192</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>787500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7733606</TongThuNhap>
+      <TongKhauTru>947500</TongKhauTru>
+      <ThucLinh>6786106</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV033">
+      <HoTen>Nguyễn Thanh Yến</HoTen>
+      <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>10800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.53</NgayCong>
+      <SoGioLam>143.66</SoGioLam>
+      <SoGioTangCa>2.5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>66</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>10189385</LuongNgayCong>
+      <TienTangCa>194712</TienTangCa>
+      <PhuCap>754769</PhuCap>
+      <PhuCapCaDem>1092378</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1134000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>12431244</TongThuNhap>
+      <TongKhauTru>1194000</TongKhauTru>
+      <ThucLinh>11237244</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV034">
+      <HoTen>Đỗ Kim Hương</HoTen>
+      <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.89</NgayCong>
+      <SoGioLam>151.47</SoGioLam>
+      <SoGioTangCa>2</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7562731</LuongNgayCong>
+      <TienTangCa>113942</TienTangCa>
+      <PhuCap>382923</PhuCap>
+      <PhuCapCaDem>724400</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>829500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9283996</TongThuNhap>
+      <TongKhauTru>829500</TongKhauTru>
+      <ThucLinh>8454496</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV035">
+      <HoTen>Lý Hoàng Hùng</HoTen>
+      <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>31000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>15.89</NgayCong>
+      <SoGioLam>127.12</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>29</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3940720</LuongNgayCong>
+      <TienTangCa>139500</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>200000</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>4280220</TongThuNhap>
+      <TongKhauTru>20000</TongKhauTru>
+      <ThucLinh>4260220</ThucLinh>
+      <GhiChu>Thưởng làm ngày lễ</GhiChu>
+    </ChiTietLuong>
+  </BangLuong>
+  <BangLuong Thang="10" Nam="2026" TrangThai="TamTinh">
+    <NgayTinh>2026-11-27T08:30:00</NgayTinh>
+    <ChiTietLuong MaNV="NV026">
+      <HoTen>Nguyễn Đức Khoa</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.87</NgayCong>
+      <SoGioLam>198.98</SoGioLam>
+      <SoGioTangCa>6.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>30</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7174038</LuongNgayCong>
+      <TienTangCa>351563</TienTangCa>
+      <PhuCap>478269</PhuCap>
+      <PhuCapCaDem>2152428</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>787500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10156298</TongThuNhap>
+      <TongKhauTru>927500</TongKhauTru>
+      <ThucLinh>9228798</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV027">
+      <HoTen>Nguyễn Công Vinh</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6700000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.88</NgayCong>
+      <SoGioLam>207.05</SoGioLam>
+      <SoGioTangCa>5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>57</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6669077</LuongNgayCong>
+      <TienTangCa>241587</TienTangCa>
+      <PhuCap>298615</PhuCap>
+      <PhuCapCaDem>2000820</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>703500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9510099</TongThuNhap>
+      <TongKhauTru>743500</TongKhauTru>
+      <ThucLinh>8766599</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV028">
+      <HoTen>Đỗ Thành Cường</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.77</NgayCong>
+      <SoGioLam>206.13</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>54</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6739846</LuongNgayCong>
+      <TienTangCa>147115</TienTangCa>
+      <PhuCap>297346</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>714000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7184307</TongThuNhap>
+      <TongKhauTru>774000</TongKhauTru>
+      <ThucLinh>6410307</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV029">
+      <HoTen>Dương Hữu Đạt</HoTen>
+      <TenBoPhan>Bảo vệ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.82</NgayCong>
+      <SoGioLam>198.53</SoGioLam>
+      <SoGioTangCa>0.5</SoGioTangCa>
+      <SoLanDiMuon>4</SoLanDiMuon>
+      <SoPhutDiMuon>88</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6586846</LuongNgayCong>
+      <TienTangCa>24880</TienTangCa>
+      <PhuCap>286385</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>80000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>724500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6898111</TongThuNhap>
+      <TongKhauTru>804500</TongKhauTru>
+      <ThucLinh>6093611</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV003">
+      <HoTen>Trần Hoàng Bình</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>15000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.91</NgayCong>
+      <SoGioLam>207.3</SoGioLam>
+      <SoGioTangCa>2.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>42</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>14948077</LuongNgayCong>
+      <TienTangCa>270433</TienTangCa>
+      <PhuCap>1494808</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1575000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>17013318</TongThuNhap>
+      <TongKhauTru>1615000</TongKhauTru>
+      <ThucLinh>15398318</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV004">
+      <HoTen>Bùi Bảo Hân</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>11000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.83</NgayCong>
+      <SoGioLam>190.66</SoGioLam>
+      <SoGioTangCa>4.5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>80</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>10081923</LuongNgayCong>
+      <TienTangCa>423077</TienTangCa>
+      <PhuCap>916538</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1155000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>11421538</TongThuNhap>
+      <TongKhauTru>1215000</TongKhauTru>
+      <ThucLinh>10206538</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV005">
+      <HoTen>Võ Thu Dung</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.77</NgayCong>
+      <SoGioLam>190.13</SoGioLam>
+      <SoGioTangCa>5.5</SoGioTangCa>
+      <SoLanDiMuon>5</SoLanDiMuon>
+      <SoPhutDiMuon>112</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8228077</LuongNgayCong>
+      <TienTangCa>356971</TienTangCa>
+      <PhuCap>457115</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>100000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>945000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9042163</TongThuNhap>
+      <TongKhauTru>1145000</TongKhauTru>
+      <ThucLinh>7897163</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV006">
+      <HoTen>Hoàng Hồng Nhung</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9300000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.86</NgayCong>
+      <SoGioLam>214.86</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>68</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>9607615</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>500000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>976500</BaoHiem>
+      <KhauTruKhac>1000000</KhauTruKhac>
+      <TongThuNhap>10107615</TongThuNhap>
+      <TongKhauTru>2036500</TongKhauTru>
+      <ThucLinh>8071115</ThucLinh>
+      <GhiChu>Tạm ứng lương</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV007">
+      <HoTen>Dương Gia Tuấn</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9300000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.6</NgayCong>
+      <SoGioLam>212.79</SoGioLam>
+      <SoGioTangCa>7.5</SoGioTangCa>
+      <SoLanDiMuon>4</SoLanDiMuon>
+      <SoPhutDiMuon>93</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>9514615</LuongNgayCong>
+      <TienTangCa>503005</TienTangCa>
+      <PhuCap>500000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>80000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>976500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10517620</TongThuNhap>
+      <TongKhauTru>1056500</TongKhauTru>
+      <ThucLinh>9461120</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV008">
+      <HoTen>Lê Kim Vy</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>27.92</NgayCong>
+      <SoGioLam>223.38</SoGioLam>
+      <SoGioTangCa>4.5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>37</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7302154</LuongNgayCong>
+      <TienTangCa>228846</TienTangCa>
+      <PhuCap>300000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>714000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7831000</TongThuNhap>
+      <TongKhauTru>774000</TongKhauTru>
+      <ThucLinh>7057000</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV009">
+      <HoTen>Trần Ngọc Hương</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6600000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>22.95</NgayCong>
+      <SoGioLam>183.6</SoGioLam>
+      <SoGioTangCa>4.5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5825769</LuongNgayCong>
+      <TienTangCa>214183</TienTangCa>
+      <PhuCap>264808</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>693000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6604760</TongThuNhap>
+      <TongKhauTru>693000</TongKhauTru>
+      <ThucLinh>5911760</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV038">
+      <HoTen>Nguyễn Thành Khang</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>8600000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.85</NgayCong>
+      <SoGioLam>198.81</SoGioLam>
+      <SoGioTangCa>6</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>52</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8219615</LuongNgayCong>
+      <TienTangCa>382452</TienTangCa>
+      <PhuCap>430096</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>903000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9032163</TongThuNhap>
+      <TongKhauTru>1063000</TongKhauTru>
+      <ThucLinh>7969163</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV039">
+      <HoTen>Nguyễn Bảo Diệp</HoTen>
+      <TenBoPhan>Bếp</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.88</NgayCong>
+      <SoGioLam>207.03</SoGioLam>
+      <SoGioTangCa>9.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>26</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6967692</LuongNgayCong>
+      <TienTangCa>521635</TienTangCa>
+      <PhuCap>298615</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>735000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>8087942</TongThuNhap>
+      <TongKhauTru>775000</TongKhauTru>
+      <ThucLinh>7312942</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV023">
+      <HoTen>Trần Mỹ Giang</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>10000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.96</NgayCong>
+      <SoGioLam>190.68</SoGioLam>
+      <SoGioTangCa>5.5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>9600000</LuongNgayCong>
+      <TienTangCa>444712</TienTangCa>
+      <PhuCap>672000</PhuCap>
+      <PhuCapCaDem>173077</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1050000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>11189789</TongThuNhap>
+      <TongKhauTru>1050000</TongKhauTru>
+      <ThucLinh>10139789</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV024">
+      <HoTen>Nguyễn Kim Vy</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.89</NgayCong>
+      <SoGioLam>182.11</SoGioLam>
+      <SoGioTangCa>7</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>53</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6891346</LuongNgayCong>
+      <TienTangCa>378606</TienTangCa>
+      <PhuCap>275654</PhuCap>
+      <PhuCapCaDem>129808</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>787500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7675414</TongThuNhap>
+      <TongKhauTru>847500</TongKhauTru>
+      <ThucLinh>6827914</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV025">
+      <HoTen>Đỗ Thanh Linh</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>28000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>15.86</NgayCong>
+      <SoGioLam>126.85</SoGioLam>
+      <SoGioTangCa>1</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>48</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3551800</LuongNgayCong>
+      <TienTangCa>42000</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3593800</TongThuNhap>
+      <TongKhauTru>160000</TongKhauTru>
+      <ThucLinh>3433800</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV040">
+      <HoTen>Phạm Thu Quỳnh</HoTen>
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>8100000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>22.97</NgayCong>
+      <SoGioLam>174.75</SoGioLam>
+      <SoGioTangCa>7.5</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>15</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7156038</LuongNgayCong>
+      <TienTangCa>515986</TienTangCa>
+      <PhuCap>353385</PhuCap>
+      <PhuCapCaDem>140192</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>850500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>8165601</TongThuNhap>
+      <TongKhauTru>970500</TongKhauTru>
+      <ThucLinh>7195101</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV010">
+      <HoTen>Đỗ Khánh Hương</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.91</NgayCong>
+      <SoGioLam>193.24</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>8622692</LuongNgayCong>
+      <TienTangCa>227163</TienTangCa>
+      <PhuCap>766462</PhuCap>
+      <PhuCapCaDem>103846</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>945000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10020163</TongThuNhap>
+      <TongKhauTru>945000</TongKhauTru>
+      <ThucLinh>9075163</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV011">
+      <HoTen>Nguyễn Công Cường</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.87</NgayCong>
+      <SoGioLam>195.17</SoGioLam>
+      <SoGioTangCa>0.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>50</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6368000</LuongNgayCong>
+      <TienTangCa>23077</TienTangCa>
+      <PhuCap>298500</PhuCap>
+      <PhuCapCaDem>145108</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>672000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7134685</TongThuNhap>
+      <TongKhauTru>712000</TongKhauTru>
+      <ThucLinh>6422685</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV012">
+      <HoTen>Lê Tuấn Lộc</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.97</NgayCong>
+      <SoGioLam>187.78</SoGioLam>
+      <SoGioTangCa>5.5</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>13</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6626654</LuongNgayCong>
+      <TienTangCa>273678</TienTangCa>
+      <PhuCap>288115</PhuCap>
+      <PhuCapCaDem>159231</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>724500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7347678</TongThuNhap>
+      <TongKhauTru>844500</TongKhauTru>
+      <ThucLinh>6503178</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV013">
+      <HoTen>Vũ Mỹ Thảo</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.78</NgayCong>
+      <SoGioLam>203.23</SoGioLam>
+      <SoGioTangCa>5.5</SoGioTangCa>
+      <SoLanDiMuon>4</SoLanDiMuon>
+      <SoPhutDiMuon>77</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6345846</LuongNgayCong>
+      <TienTangCa>284615</TienTangCa>
+      <PhuCap>297462</PhuCap>
+      <PhuCapCaDem>36923</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>80000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>672000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>6964846</TongThuNhap>
+      <TongKhauTru>752000</TongKhauTru>
+      <ThucLinh>6212846</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV014">
+      <HoTen>Nguyễn Công Dũng</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>6600000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.91</NgayCong>
+      <SoGioLam>186.46</SoGioLam>
+      <SoGioTangCa>4</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>32</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>6577154</LuongNgayCong>
+      <TienTangCa>190385</TienTangCa>
+      <PhuCap>298962</PhuCap>
+      <PhuCapCaDem>264102</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>693000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>7630603</TongThuNhap>
+      <TongKhauTru>733000</TongKhauTru>
+      <ThucLinh>6897603</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV016">
+      <HoTen>Phạm Thanh Ngân</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>29000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>15.76</NgayCong>
+      <SoGioLam>126.11</SoGioLam>
+      <SoGioTangCa>5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>66</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3657190</LuongNgayCong>
+      <TienTangCa>217500</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3874690</TongThuNhap>
+      <TongKhauTru>160000</TongKhauTru>
+      <ThucLinh>3714690</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV017">
+      <HoTen>Dương Hữu Hiếu</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>25000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>17.97</NgayCong>
+      <SoGioLam>143.75</SoGioLam>
+      <SoGioTangCa>5</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>15</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3593750</LuongNgayCong>
+      <TienTangCa>193750</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3787500</TongThuNhap>
+      <TongKhauTru>20000</TongKhauTru>
+      <ThucLinh>3767500</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV018">
+      <HoTen>Đặng Bảo Mai</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>25000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>17.8</NgayCong>
+      <SoGioLam>142.4</SoGioLam>
+      <SoGioTangCa>4.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>45</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3560000</LuongNgayCong>
+      <TienTangCa>168750</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3728750</TongThuNhap>
+      <TongKhauTru>40000</TongKhauTru>
+      <ThucLinh>3688750</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV019">
+      <HoTen>Ngô Khánh Hương</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>25000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>13</NgayCong>
+      <SoGioLam>104</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>2600000</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>2600000</TongThuNhap>
+      <TongKhauTru>0</TongKhauTru>
+      <ThucLinh>2600000</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV036">
+      <HoTen>Trần Phương Mai</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7100000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>28</NgayCong>
+      <SoGioLam>215</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7646154</LuongNgayCong>
+      <TienTangCa>204808</TienTangCa>
+      <PhuCap>350000</PhuCap>
+      <PhuCapCaDem>122885</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>745500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>8623847</TongThuNhap>
+      <TongKhauTru>745500</TongKhauTru>
+      <ThucLinh>7878347</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV037">
+      <HoTen>Hồ Ngọc Uyên</HoTen>
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>28000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>16.92</NgayCong>
+      <SoGioLam>135.37</SoGioLam>
+      <SoGioTangCa>2.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>38</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>3790360</LuongNgayCong>
+      <TienTangCa>105000</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>3895360</TongThuNhap>
+      <TongKhauTru>140000</TongKhauTru>
+      <ThucLinh>3755360</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV001">
+      <HoTen>Phạm Gia Thắng</HoTen>
+      <TenBoPhan>Quản lý</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>18000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.81</NgayCong>
+      <SoGioLam>214.5</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>54</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>18560769</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>2000000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>1890000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>20560769</TongThuNhap>
+      <TongKhauTru>2050000</TongKhauTru>
+      <ThucLinh>18510769</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV002">
+      <HoTen>Võ Hoàng Trung</HoTen>
+      <TenBoPhan>Quản lý</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>12000000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.85</NgayCong>
+      <SoGioLam>190.79</SoGioLam>
+      <SoGioTangCa>3</SoGioTangCa>
+      <SoLanDiMuon>4</SoLanDiMuon>
+      <SoPhutDiMuon>73</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>11007692</LuongNgayCong>
+      <TienTangCa>259615</TienTangCa>
+      <PhuCap>917308</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>80000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>1260000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>12184615</TongThuNhap>
+      <TongKhauTru>1340000</TongKhauTru>
+      <ThucLinh>10844615</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV030">
+      <HoTen>Phan Thị Lan</HoTen>
+      <TenBoPhan>Tạp vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>5500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>23.89</NgayCong>
+      <SoGioLam>191.15</SoGioLam>
+      <SoGioTangCa>0</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>51</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>2</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5053654</LuongNgayCong>
+      <TienTangCa>0</TienTangCa>
+      <PhuCap>183769</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>577500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>5537423</TongThuNhap>
+      <TongKhauTru>617500</TongKhauTru>
+      <ThucLinh>4919923</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV031">
+      <HoTen>Trần Khánh Xuân</HoTen>
+      <TenBoPhan>Tạp vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>5500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25.87</NgayCong>
+      <SoGioLam>206.92</SoGioLam>
+      <SoGioTangCa>2.5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>65</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>5472500</LuongNgayCong>
+      <TienTangCa>99159</TienTangCa>
+      <PhuCap>199000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>577500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>5770659</TongThuNhap>
+      <TongKhauTru>637500</TongKhauTru>
+      <ThucLinh>5133159</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV032">
+      <HoTen>Dương Tuấn Khang</HoTen>
+      <TenBoPhan>Tạp vụ</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>5800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>18.89</NgayCong>
+      <SoGioLam>151.15</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>2</SoLanDiMuon>
+      <SoPhutDiMuon>51</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>4213923</LuongNgayCong>
+      <TienTangCa>146394</TienTangCa>
+      <PhuCap>145308</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>40000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>609000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>4505625</TongThuNhap>
+      <TongKhauTru>649000</TongKhauTru>
+      <ThucLinh>3856625</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV020">
+      <HoTen>Lý Hồng Yến</HoTen>
+      <TenBoPhan>Thu ngân</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>9500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25</NgayCong>
+      <SoGioLam>200</SoGioLam>
+      <SoGioTangCa>10</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>9134615</LuongNgayCong>
+      <TienTangCa>719351</TienTangCa>
+      <PhuCap>673077</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>997500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>10527043</TongThuNhap>
+      <TongKhauTru>1097500</TongKhauTru>
+      <ThucLinh>9429543</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV021">
+      <HoTen>Bùi Gia Hùng</HoTen>
+      <TenBoPhan>Thu ngân</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26</NgayCong>
+      <SoGioLam>208</SoGioLam>
+      <SoGioTangCa>5</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7400000</LuongNgayCong>
+      <TienTangCa>275721</TienTangCa>
+      <PhuCap>300000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>300000</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>777000</BaoHiem>
+      <KhauTruKhac>1000000</KhauTruKhac>
+      <TongThuNhap>8275721</TongThuNhap>
+      <TongKhauTru>1777000</TongKhauTru>
+      <ThucLinh>6498721</ThucLinh>
+      <GhiChu>Tạm ứng lương</GhiChu>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV022">
+      <HoTen>Phạm Quốc Lộc</HoTen>
+      <TenBoPhan>Thu ngân</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>26.88</NgayCong>
+      <SoGioLam>215.03</SoGioLam>
+      <SoGioTangCa>1</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>58</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7753846</LuongNgayCong>
+      <TienTangCa>54087</TienTangCa>
+      <PhuCap>300000</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>787500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>8107933</TongThuNhap>
+      <TongKhauTru>847500</TongKhauTru>
+      <ThucLinh>7260433</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV033">
+      <HoTen>Nguyễn Thanh Yến</HoTen>
+      <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>10800000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>24.72</NgayCong>
+      <SoGioLam>138.22</SoGioLam>
+      <SoGioTangCa>3.5</SoGioTangCa>
+      <SoLanDiMuon>3</SoLanDiMuon>
+      <SoPhutDiMuon>69</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>10268308</LuongNgayCong>
+      <TienTangCa>272596</TienTangCa>
+      <PhuCap>760615</PhuCap>
+      <PhuCapCaDem>1235811</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>60000</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>1134000</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>12537330</TongThuNhap>
+      <TongKhauTru>1294000</TongKhauTru>
+      <ThucLinh>11243330</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV034">
+      <HoTen>Đỗ Kim Hương</HoTen>
+      <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <LuongCoBan>7900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>25</NgayCong>
+      <SoGioLam>149</SoGioLam>
+      <SoGioTangCa>6</SoGioTangCa>
+      <SoLanDiMuon>0</SoLanDiMuon>
+      <SoPhutDiMuon>0</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>1</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>1</SoNgayNghiKhongPhep>
+      <LuongNgayCong>7596154</LuongNgayCong>
+      <TienTangCa>341827</TienTangCa>
+      <PhuCap>384615</PhuCap>
+      <PhuCapCaDem>774808</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>0</PhatDiMuon>
+      <PhatNghiKhongPhep>100000</PhatNghiKhongPhep>
+      <BaoHiem>829500</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>9097404</TongThuNhap>
+      <TongKhauTru>929500</TongKhauTru>
+      <ThucLinh>8167904</ThucLinh>
+    </ChiTietLuong>
+    <ChiTietLuong MaNV="NV035">
+      <HoTen>Lý Hoàng Hùng</HoTen>
+      <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>31000</LuongTheoGio>
+      <NgayCongChuan>26</NgayCongChuan>
+      <NgayCong>16.95</NgayCong>
+      <SoGioLam>135.58</SoGioLam>
+      <SoGioTangCa>2.5</SoGioTangCa>
+      <SoLanDiMuon>1</SoLanDiMuon>
+      <SoPhutDiMuon>9</SoPhutDiMuon>
+      <SoNgayNghiCoPhep>0</SoNgayNghiCoPhep>
+      <SoNgayNghiKhongPhep>0</SoNgayNghiKhongPhep>
+      <LuongNgayCong>4202980</LuongNgayCong>
+      <TienTangCa>116250</TienTangCa>
+      <PhuCap>0</PhuCap>
+      <PhuCapCaDem>0</PhuCapCaDem>
+      <ThuongChuyenCan>0</ThuongChuyenCan>
+      <ThuongKhac>0</ThuongKhac>
+      <PhatDiMuon>20000</PhatDiMuon>
+      <PhatNghiKhongPhep>0</PhatNghiKhongPhep>
+      <BaoHiem>0</BaoHiem>
+      <KhauTruKhac>0</KhauTruKhac>
+      <TongThuNhap>4319230</TongThuNhap>
+      <TongKhauTru>20000</TongKhauTru>
+      <ThucLinh>4299230</ThucLinh>
+    </ChiTietLuong>
+  </BangLuong>
+</DanhSachBangLuong>

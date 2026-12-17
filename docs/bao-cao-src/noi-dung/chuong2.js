@@ -1,0 +1,241 @@
+'use strict';
+module.exports = (T) => {
+  const xmlMau = T.docFile('QuanLyNhanVienNhaHang/Data/NhanVien.xml').split('\n').slice(0, 21).join('\n') + '\n  ...\n</DanhSachNhanVien>';
+
+  return [
+    T.h1('Cơ sở lý thuyết'),
+
+    // =====================================================================
+    T.h2('Ngôn ngữ đánh dấu mở rộng XML'),
+    T.h3('Khái niệm và đặc điểm'),
+    T.p('**XML (eXtensible Markup Language)** là ngôn ngữ đánh dấu do W3C khuyến nghị từ năm 1998, dùng để mô tả và lưu trữ dữ liệu có cấu trúc dưới dạng văn bản. Khác với HTML vốn có tập thẻ cố định để trình bày, XML cho phép người thiết kế tự định nghĩa tên thẻ phản ánh đúng ngữ nghĩa của dữ liệu, ví dụ `<NhanVien>`, `<HoTen>`, `<LuongCoBan>`. Một tài liệu XML vì vậy *tự mô tả* chính nó: con người đọc hiểu được, còn chương trình phân tích được bằng các bộ phân tích chuẩn.'),
+    T.p('Các đặc điểm làm cho XML phù hợp với vai trò kho dữ liệu của đề tài:'),
+    T.ul([
+      '**Độc lập nền tảng:** chỉ là văn bản Unicode (UTF-8), mở được trên mọi hệ điều hành, không phụ thuộc phần mềm cơ sở dữ liệu.',
+      '**Có cấu trúc cây:** biểu diễn tự nhiên quan hệ cha – con (bảng lương tháng chứa chi tiết lương của từng nhân viên).',
+      '**Có hệ sinh thái chuẩn:** DTD và XML Schema để ràng buộc dữ liệu, XPath để định vị và truy vấn, XSLT để biến đổi và trình bày, DOM/LINQ to XML để lập trình.',
+      '**Dễ sao lưu, trao đổi:** sao chép file là sao lưu; các hệ thống khác có thể đọc trực tiếp hoặc biến đổi sang định dạng khác bằng XSLT.',
+    ]),
+
+    T.h3('Cấu trúc của một tài liệu XML'),
+    T.p('Một tài liệu XML gồm phần mở đầu (prolog) và đúng một **phần tử gốc**. Phần mở đầu chứa khai báo `<?xml version="1.0" encoding="utf-8"?>`, có thể kèm khai báo kiểu tài liệu (DOCTYPE), chú thích và chỉ thị xử lý. Bên trong phần tử gốc là cây các phần tử lồng nhau; mỗi phần tử có thể mang **thuộc tính** (cặp tên = "giá trị" trong thẻ mở) và **nội dung** (văn bản hoặc phần tử con). {{ma:xmlmau}} là đoạn đầu của file `NhanVien.xml` do chính hệ thống tạo ra.'),
+    T.ma(xmlMau, 'Đoạn đầu file Data/NhanVien.xml của hệ thống', 'xmlmau'),
+    T.p('Thuộc tính `xsi:noNamespaceSchemaLocation` trên phần tử gốc là gợi ý vị trí lược đồ XSD; nhờ đó khi mở file trong Visual Studio, trình soạn thảo tự kiểm tra và gợi ý tên phần tử theo lược đồ.'),
+
+    T.h3('Tài liệu hợp khuôn dạng và tài liệu hợp lệ'),
+    T.p('Một tài liệu XML **hợp khuôn dạng (well-formed)** phải tuân thủ các quy tắc cú pháp: có đúng một phần tử gốc; mọi thẻ mở đều có thẻ đóng tương ứng (hoặc là thẻ rỗng `<GhiChu/>`); các phần tử lồng nhau đúng thứ tự, không chồng chéo; tên phân biệt chữ hoa, chữ thường; giá trị thuộc tính đặt trong dấu nháy; trong một phần tử không có hai thuộc tính trùng tên; các ký tự đặc biệt `<` và `&` trong nội dung phải viết dưới dạng thực thể `&lt;`, `&amp;`.'),
+    T.p('Tài liệu **hợp lệ (valid)** là tài liệu hợp khuôn dạng và đồng thời thỏa mãn một lược đồ (DTD hoặc XSD) quy định tên phần tử, thứ tự, số lần xuất hiện, kiểu dữ liệu và các ràng buộc khóa. Trong đề tài, mọi file dữ liệu luôn được giữ ở trạng thái hợp lệ: trước mỗi lần ghi, cây XML trong bộ nhớ được kiểm tra theo XSD, nếu vi phạm thì không ghi.'),
+
+    T.h3('Phần tử hay thuộc tính'),
+    T.p('Cùng một thông tin có thể biểu diễn bằng phần tử con hoặc thuộc tính. Đề tài áp dụng quy ước nhất quán sau, giúp biểu thức XPath ngắn gọn và lược đồ dễ đọc:'),
+    T.bang(['Biểu diễn', 'Dùng cho', 'Ví dụ trong hệ thống'], [
+      ['Thuộc tính', 'Khóa chính, khóa tham chiếu, thông tin định danh ngắn', '`<NhanVien MaNV="NV001" MaBP="BP07">`, `<PhanCa ... Ngay="2026-10-01">`'],
+      ['Phần tử con', 'Dữ liệu nghiệp vụ, giá trị có thể dài hoặc mở rộng sau này', '`<HoTen>`, `<LuongCoBan>`, `<GioVao>`, `<GhiChu>`'],
+      ['Phần tử lồng', 'Quan hệ cha – con (một – nhiều)', '`<BangLuong Thang="10" Nam="2026">` chứa nhiều `<ChiTietLuong>`'],
+    ], [2, 4, 5], 'Quy ước dùng phần tử và thuộc tính', 'quyuoc'),
+
+    T.h3('Ưu điểm và hạn chế khi dùng XML làm kho dữ liệu'),
+    T.bang(['Ưu điểm', 'Hạn chế và cách khắc phục trong đề tài'], [
+      ['Không cần cài đặt hệ quản trị cơ sở dữ liệu, chương trình chạy ngay', 'Không có giao dịch như CSDL → ghi ra file tạm rồi thay thế, giữ bản .bak'],
+      ['Dữ liệu đọc được bằng mắt, dễ kiểm tra khi chấm đồ án', 'Dung lượng lớn hơn dữ liệu nhị phân → chấp nhận được với quy mô vài nghìn bản ghi'],
+      ['Ràng buộc dữ liệu mạnh bằng XSD (kiểu, mẫu, khóa, duy nhất)', 'XSD không kiểm tra khóa ngoại giữa hai file → tầng nghiệp vụ kiểm tra'],
+      ['Truy vấn bằng XPath, tổng hợp bằng LINQ, trình bày bằng XSLT', 'Nhiều người sửa đồng thời dễ xung đột → ứng dụng một người dùng, có khóa đồng bộ'],
+    ], [1, 1], 'Ưu điểm và hạn chế của XML khi làm kho dữ liệu', 'uunhuoc'),
+
+    // =====================================================================
+    T.h2('Định nghĩa kiểu tài liệu DTD'),
+    T.p('**DTD (Document Type Definition)** là cách mô tả cấu trúc tài liệu XML ra đời sớm nhất. DTD khai báo các phần tử bằng `<!ELEMENT>` với mô hình nội dung (dãy tuần tự dùng dấu phẩy, lựa chọn dùng `|`, số lần xuất hiện `?` (0 hoặc 1), `*` (0 trở lên), `+` (1 trở lên)) và khai báo thuộc tính bằng `<!ATTLIST>` với kiểu `CDATA`, `ID`, `IDREF`, danh sách liệt kê, cùng ràng buộc `#REQUIRED`, `#IMPLIED`, `#FIXED`.'),
+    T.ma([
+      '<!ELEMENT DanhSachNhanVien (NhanVien*)>',
+      '<!ELEMENT NhanVien (HoTen, GioiTinh, NgaySinh, CCCD, SoDienThoai, Email?, DiaChi?,',
+      '                    ChucVu, LoaiHinh, NgayVaoLam, LuongCoBan, LuongTheoGio, PhuCap,',
+      '                    TrangThai, GhiChu?)>',
+      '<!ATTLIST NhanVien',
+      '          MaNV ID    #REQUIRED',
+      '          MaBP CDATA #REQUIRED>',
+      '<!ELEMENT HoTen (#PCDATA)>',
+      '<!ELEMENT GioiTinh (#PCDATA)>',
+      '...',
+    ].join('\n'), 'Trích đoạn Schemas/DTD/NhanVien.dtd', 'dtd'),
+    T.p('DTD có ưu điểm ngắn gọn và được mọi bộ phân tích hỗ trợ, nhưng có nhiều hạn chế: không có kiểu dữ liệu (mọi nội dung đều là chuỗi), không ràng buộc được mẫu chuỗi hay miền giá trị số, kiểu `ID` chỉ áp dụng cho thuộc tính và phải là tên XML hợp lệ, không hỗ trợ không gian tên. Vì vậy đề tài xây dựng DTD tương đương cho cả 8 file để minh họa và đối chiếu (chức năng “Kiểm tra DTD” trong màn hình Công cụ XML), còn việc bảo vệ dữ liệu thực tế dựa trên XML Schema.'),
+
+    // =====================================================================
+    T.h2('Ngôn ngữ lược đồ XML Schema (XSD)'),
+    T.p('**XML Schema** (XSD) là ngôn ngữ lược đồ do W3C chuẩn hóa, bản thân được viết bằng XML. XSD khắc phục các hạn chế của DTD nhờ hệ thống kiểu dữ liệu phong phú (`xs:string`, `xs:int`, `xs:decimal`, `xs:date`, `xs:dateTime`, `xs:boolean`, `xs:base64Binary`…), cơ chế dẫn xuất kiểu và các ràng buộc định danh.'),
+    T.h3('Kiểu đơn và các ràng buộc (facet)'),
+    T.p('Kiểu đơn (`xs:simpleType`) được tạo bằng cách giới hạn (`xs:restriction`) một kiểu có sẵn với các *facet*. Đề tài gom các kiểu dùng chung vào file `KieuChung.xsd`, ví dụ:'),
+    T.ma([
+      '<xs:simpleType name="MaNhanVienType">',
+      '  <xs:restriction base="xs:string">',
+      '    <xs:pattern value="NV[0-9]{3,6}"/>              <!-- NV001 ... NV999999 -->',
+      '  </xs:restriction>',
+      '</xs:simpleType>',
+      '<xs:simpleType name="GioPhutType">',
+      '  <xs:restriction base="xs:string">',
+      '    <xs:pattern value="([01][0-9]|2[0-3]):[0-5][0-9]"/>   <!-- 00:00 .. 23:59 -->',
+      '  </xs:restriction>',
+      '</xs:simpleType>',
+      '<xs:simpleType name="TienType">',
+      '  <xs:restriction base="xs:decimal">',
+      '    <xs:minInclusive value="0"/>',
+      '    <xs:fractionDigits value="0"/>                 <!-- số tiền nguyên, VNĐ -->',
+      '  </xs:restriction>',
+      '</xs:simpleType>',
+      '<xs:simpleType name="TrangThaiNhanVienType">',
+      '  <xs:restriction base="xs:string">',
+      '    <xs:enumeration value="DangLam"/>',
+      '    <xs:enumeration value="TamNghi"/>',
+      '    <xs:enumeration value="DaNghiViec"/>',
+      '  </xs:restriction>',
+      '</xs:simpleType>',
+    ].join('\n'), 'Một số kiểu đơn trong Schemas/KieuChung.xsd', 'kieudon'),
+    T.bang(['Facet', 'Ý nghĩa', 'Áp dụng trong đề tài'], [
+      ['pattern', 'Giá trị phải khớp biểu thức chính quy', 'Mã NV/BP/CA/PC/CC, giờ HH:mm, CCCD 12 số, số điện thoại, email, màu #RRGGBB, họ tên chỉ gồm chữ cái'],
+      ['enumeration', 'Giá trị thuộc một danh sách cho trước', 'Giới tính, loại hình, trạng thái nhân viên, trạng thái chấm công, trạng thái bảng lương, vai trò'],
+      ['minInclusive / maxInclusive', 'Miền giá trị số', 'Tiền ≥ 0, tháng 1–12, hệ số 1–5, tỷ lệ 0–100%, số phút 0–1440'],
+      ['fractionDigits', 'Số chữ số thập phân tối đa', 'Tiền là số nguyên; giờ làm tối đa 2 chữ số lẻ'],
+      ['minLength / maxLength', 'Độ dài chuỗi', 'Họ tên 2–50 ký tự, mô tả ≤ 500 ký tự'],
+    ], [2.2, 3.2, 5.6], 'Các facet XSD được sử dụng', 'facet'),
+
+    T.h3('Kiểu phức và cấu trúc phần tử'),
+    T.p('Kiểu phức (`xs:complexType`) mô tả phần tử có phần tử con hoặc thuộc tính. `xs:sequence` quy định thứ tự bắt buộc của các phần tử con; `minOccurs="0"` cho phần tử không bắt buộc; `maxOccurs="unbounded"` cho phần tử lặp lại; `use="required"` cho thuộc tính bắt buộc.'),
+    T.ma([
+      '<xs:complexType name="NhanVienType">',
+      '  <xs:sequence>',
+      '    <xs:element name="HoTen"       type="HoTenType"/>',
+      '    <xs:element name="GioiTinh"    type="GioiTinhType"/>',
+      '    <xs:element name="NgaySinh"    type="xs:date"/>',
+      '    <xs:element name="CCCD"        type="CCCDType"/>',
+      '    <xs:element name="SoDienThoai" type="SoDienThoaiType"/>',
+      '    <xs:element name="Email"       type="EmailType" minOccurs="0"/>',
+      '    ...',
+      '    <xs:element name="TrangThai"   type="TrangThaiNhanVienType"/>',
+      '    <xs:element name="GhiChu"      type="MoTaType" minOccurs="0"/>',
+      '  </xs:sequence>',
+      '  <xs:attribute name="MaNV" type="MaNhanVienType" use="required"/>',
+      '  <xs:attribute name="MaBP" type="MaBoPhanType"   use="required"/>',
+      '</xs:complexType>',
+    ].join('\n'), 'Kiểu phức NhanVienType trong Schemas/NhanVien.xsd', 'kieuphuc'),
+
+    T.h3('Ràng buộc định danh: xs:key và xs:unique'),
+    T.p('XSD cho phép khai báo khóa ngay trong lược đồ bằng `xs:key` (giá trị phải tồn tại và duy nhất) và `xs:unique` (nếu có thì không trùng). Mỗi ràng buộc gồm `xs:selector` (chọn tập phần tử bằng biểu thức XPath con) và một hay nhiều `xs:field` (khóa ghép). Đề tài dùng các ràng buộc này để bảo đảm: mã nhân viên, CCCD, số điện thoại không trùng; một nhân viên không bị phân hai lần vào cùng một ca trong cùng ngày (khóa ghép ba trường); mỗi tháng chỉ có một bảng lương (khóa ghép Tháng + Năm) và trong một bảng lương mỗi nhân viên chỉ xuất hiện một lần (ràng buộc khai báo ở cấp `BangLuong`).'),
+    T.ma([
+      '<xs:element name="DanhSachPhanCa">',
+      '  ...',
+      '  <xs:key name="KhoaPhanCa">',
+      '    <xs:selector xpath="PhanCa"/>',
+      '    <xs:field xpath="@MaPC"/>',
+      '  </xs:key>',
+      '  <xs:unique name="DuyNhatNhanVienCaNgay">        <!-- khóa ghép 3 trường -->',
+      '    <xs:selector xpath="PhanCa"/>',
+      '    <xs:field xpath="@MaNV"/>',
+      '    <xs:field xpath="@MaCa"/>',
+      '    <xs:field xpath="@Ngay"/>',
+      '  </xs:unique>',
+      '</xs:element>',
+    ].join('\n'), 'Khóa chính và ràng buộc duy nhất ghép trong Schemas/PhanCa.xsd', 'key'),
+    T.p('Các lược đồ không lặp lại định nghĩa kiểu mà dùng chung qua `<xs:include schemaLocation="KieuChung.xsd"/>`, giúp thay đổi một quy tắc (ví dụ định dạng mã nhân viên) chỉ ở một nơi.'),
+
+    T.h3('So sánh DTD và XML Schema'),
+    T.bang(['Tiêu chí', 'DTD', 'XML Schema (XSD)'], [
+      ['Cú pháp', 'Cú pháp riêng, không phải XML', 'Chính là tài liệu XML'],
+      ['Kiểu dữ liệu', 'Chỉ có chuỗi (#PCDATA, CDATA)', 'Hơn 40 kiểu có sẵn và kiểu do người dùng định nghĩa'],
+      ['Ràng buộc giá trị', 'Chỉ liệt kê cho thuộc tính', 'pattern, enumeration, min/max, độ dài, số chữ số...'],
+      ['Khóa, duy nhất', 'ID/IDREF trên thuộc tính, toàn tài liệu', 'xs:key, xs:unique, xs:keyref theo phạm vi, khóa ghép'],
+      ['Số lần xuất hiện', '?, *, +', 'minOccurs, maxOccurs với số cụ thể'],
+      ['Mô-đun hóa', 'Thực thể tham số', 'xs:include, xs:import, không gian tên'],
+      ['Vai trò trong đề tài', 'Tài liệu đối chiếu, kiểm tra minh họa', 'Kiểm tra bắt buộc trước mọi lần ghi dữ liệu'],
+    ], [2.4, 4, 4.6], 'So sánh DTD và XML Schema', 'dtdxsd'),
+
+    // =====================================================================
+    T.h2('Ngôn ngữ truy vấn XPath'),
+    T.p('**XPath 1.0** là ngôn ngữ biểu thức dùng để định vị các nút trong cây XML. XPath xem tài liệu là cây gồm bảy loại nút: nút gốc, phần tử, thuộc tính, văn bản, chú thích, chỉ thị xử lý và không gian tên. Một **đường dẫn định vị** gồm các bước, mỗi bước có trục (axis — `child`, `descendant`, `parent`, `attribute`, `following-sibling`…), phép thử nút (tên phần tử hoặc `node()`, `text()`) và các **vị từ** trong ngoặc vuông để lọc. Cú pháp viết tắt thường dùng: `/` (con), `//` (con cháu), `@` (thuộc tính), `..` (cha), `.` (nút hiện tại).'),
+    T.p('XPath có bốn kiểu kết quả: tập nút, số, chuỗi, giá trị logic, cùng thư viện hàm như `count()`, `sum()`, `contains()`, `starts-with()`, `substring()`, `translate()`, `number()`, `not()`. Một số kỹ thuật được đề tài vận dụng:'),
+    T.ul([
+      '**So sánh ngày:** XPath 1.0 không có kiểu ngày và không so sánh lớn/nhỏ được trên chuỗi, nên ngày `yyyy-MM-dd` được đổi thành số `yyyyMMdd` bằng `number(translate(@Ngay,\'-\',\'\'))` rồi so sánh.',
+      '**Lọc theo tháng:** `starts-with(@Ngay,\'2026-10\')`.',
+      '**Tìm giá trị lớn nhất** khi không có hàm `max()`: `ChiTietLuong[not(ThucLinh < ../ChiTietLuong/ThucLinh)]` — chọn phần tử mà không có phần tử nào lớn hơn.',
+      '**Chống chèn mã XPath:** giá trị do người dùng nhập được đưa vào biểu thức qua hàm `XmlHelper.XPathLiteral`, tự dùng `concat()` khi chuỗi chứa dấu nháy.',
+    ]),
+    T.bang(['Biểu thức XPath', 'Ý nghĩa'], [
+      ['`/DanhSachNhanVien/NhanVien[@MaBP=\'BP02\']`', 'Nhân viên thuộc bộ phận Bếp'],
+      ['`/DanhSachNhanVien/NhanVien[TrangThai=\'DangLam\']`', 'Nhân viên đang làm việc'],
+      ['`count(/DanhSachNhanVien/NhanVien[GioiTinh=\'Nu\'])`', 'Số nhân viên nữ'],
+      ['`sum(/DanhSachNhanVien/NhanVien[TrangThai=\'DangLam\']/LuongCoBan)`', 'Tổng lương cơ bản của nhân viên đang làm'],
+      ['`/DanhSachPhanCa/PhanCa[number(translate(@Ngay,\'-\',\'\')) >= 20261102 and number(translate(@Ngay,\'-\',\'\')) <= 20261108]`', 'Lịch phân ca trong một tuần'],
+      ['`/DanhSachChamCong/ChamCong[starts-with(@Ngay,\'2026-10\') and TrangThai=\'DiMuon\']`', 'Các lần đi muộn trong tháng 10/2026'],
+      ['`/DanhSachCaLam/CaLam[number(translate(GioKetThuc,\':\',\'\')) <= number(translate(GioBatDau,\':\',\'\'))]`', 'Ca làm qua đêm'],
+      ['`/DanhSachBangLuong/BangLuong[@Thang=10 and @Nam=2026]/ChiTietLuong[not(ThucLinh < ../ChiTietLuong/ThucLinh)]`', 'Nhân viên có thực lĩnh cao nhất tháng 10/2026'],
+    ], [6.2, 3.8], 'Một số biểu thức XPath sử dụng trong hệ thống', 'xpath'),
+
+    // =====================================================================
+    T.h2('Ngôn ngữ biến đổi XSLT'),
+    T.p('**XSLT 1.0** (eXtensible Stylesheet Language Transformations) biến đổi một tài liệu XML nguồn thành tài liệu kết quả (HTML, XML khác hoặc văn bản) theo các **quy tắc mẫu** (`xsl:template match="..."`). Bộ xử lý duyệt cây nguồn, với mỗi nút áp dụng mẫu phù hợp nhất; bên trong mẫu dùng `xsl:apply-templates`, `xsl:for-each`, `xsl:value-of`, `xsl:if`, `xsl:choose`, `xsl:sort`, cùng tham số `xsl:param` truyền từ chương trình. Các kỹ thuật XSLT nổi bật được dùng trong đề tài:'),
+    T.ul([
+      '**Nhóm dữ liệu bằng xsl:key (phương pháp Muenchian):** XSLT 1.0 không có lệnh nhóm; bảng lương được nhóm theo bộ phận bằng cách khai báo khóa `xsl:key` và chỉ lấy phần tử đầu tiên của mỗi nhóm qua `generate-id()`.',
+      '**Kết hợp nhiều file bằng hàm document():** danh sách nhân viên lấy tên bộ phận từ `BoPhan.xml`, lịch phân ca lấy tên nhân viên, tên ca từ `NhanVien.xml`, `CaLam.xml`.',
+      '**Định dạng số kiểu Việt Nam:** `xsl:decimal-format` với dấu phân cách hàng nghìn là dấu chấm và `format-number()`.',
+      '**Nhiều phương thức xuất:** `method="html"` cho phiếu lương, bảng lương để xem và in; `method="xml"` để sinh bảng tính Excel định dạng SpreadsheetML 2003 mở trực tiếp bằng Microsoft Excel.',
+    ]),
+    T.ma([
+      '<xsl:key name="theoBoPhan" match="ChiTietLuong" use="TenBoPhan"/>',
+      '...',
+      '<!-- Lấy phần tử đầu tiên của mỗi nhóm bộ phận -->',
+      '<xsl:for-each select="ChiTietLuong[generate-id() =',
+      '                      generate-id(key(\'theoBoPhan\', TenBoPhan)[1])]">',
+      '  <xsl:sort select="TenBoPhan"/>',
+      '  <tr class="nhom"><td colspan="12"><xsl:value-of select="TenBoPhan"/></td></tr>',
+      '  <xsl:for-each select="key(\'theoBoPhan\', TenBoPhan)">',
+      '    <!-- từng nhân viên của bộ phận -->',
+      '  </xsl:for-each>',
+      '  <!-- dòng cộng nhóm -->',
+      '  <td><xsl:value-of select="format-number(sum(key(\'theoBoPhan\', TenBoPhan)/ThucLinh), \'#.##0\', \'vn\')"/></td>',
+      '</xsl:for-each>',
+    ].join('\n'), 'Nhóm theo bộ phận bằng phương pháp Muenchian trong XSLT 1.0', 'muenchian'),
+
+    // =====================================================================
+    T.h2('Xử lý XML trên nền tảng .NET'),
+    T.p('Thư viện chuẩn của .NET Framework cung cấp đầy đủ công cụ cho từng nhu cầu xử lý XML. Đề tài sử dụng có chủ đích từng mô hình ở nơi phù hợp nhất, như {{bang:dotnet}}.'),
+    T.bang(['Mô hình / lớp', 'Đặc điểm', 'Vai trò trong đề tài'], [
+      ['DOM — `XmlDocument`', 'Nạp toàn bộ cây vào bộ nhớ, đọc/sửa tự do; hỗ trợ XPath qua `SelectNodes`, `SelectSingleNode`', 'Tầng DAL: thêm (`CreateElement`, `AppendChild`), sửa (`ReplaceChild`), xóa (`RemoveChild`) và truy vấn'],
+      ['`XmlSchemaSet`, `XmlDocument.Validate`', 'Biên dịch lược đồ XSD (hỗ trợ xs:include) và kiểm tra cây DOM', 'Kiểm tra hợp lệ trước mỗi lần ghi file'],
+      ['`XmlReader` + `XmlReaderSettings`', 'Đọc tuần tự, nhanh; kiểm tra XSD hoặc DTD kèm số dòng, cột của lỗi', 'Kiểm tra toàn vẹn khi khởi động, màn hình Công cụ XML'],
+      ['`XmlWriter`', 'Ghi tuần tự, kiểm soát thụt lề, mã hóa', 'Ghi file UTF-8 có thụt lề'],
+      ['LINQ to XML — `XDocument`, `XElement`', 'Truy vấn khai báo bằng LINQ, chuyển kiểu tường minh `(decimal)e`', 'Thống kê: nhóm, kết nối (join), tính tổng'],
+      ['`XPathDocument`, `XPathNavigator`', 'Cây chỉ đọc tối ưu cho XPath', 'Thực thi biểu thức XPath do người dùng nhập'],
+      ['`XslCompiledTransform`', 'Biên dịch XSLT thành mã thực thi, nhận tham số qua `XsltArgumentList`', 'Phiếu lương, bảng lương, danh sách, xuất Excel'],
+    ], [3.2, 4.2, 4.6], 'Các mô hình xử lý XML trong .NET và vai trò trong đề tài', 'dotnet'),
+    T.p('Đoạn mã sau minh họa phong cách truy vấn LINQ to XML được dùng ở tầng thống kê: kết nối nhóm (group join) giữa hai tài liệu `BoPhan.xml` và `NhanVien.xml` để đếm nhân viên theo bộ phận.'),
+    T.ma([
+      'var theoBoPhan = from bp in bpDoc.Root.Elements("BoPhan")',
+      '                 let ma = (string)bp.Attribute("MaBP")',
+      '                 join nv in nhanVien on ma equals nv.MaBP into nhom',
+      '                 orderby ma',
+      '                 select new MucThongKe(ma, (string)bp.Element("TenBoPhan"),',
+      '                                       nhom.Count(x => x.TrangThai == "DangLam"), nhom.Count());',
+    ].join('\n'), 'Truy vấn LINQ to XML trong ThongKeBUS', 'linq'),
+
+    // =====================================================================
+    T.h2('Mô hình ba lớp'),
+    T.p('Ứng dụng được tổ chức theo **mô hình ba lớp** kết hợp đối tượng truyền dữ liệu:'),
+    T.ul([
+      '**GUI (Presentation):** các form, màn hình; chỉ hiển thị và nhận thao tác, không chứa quy tắc nghiệp vụ, không đọc file.',
+      '**BUS (Business Logic):** kiểm tra dữ liệu, áp dụng quy tắc nghiệp vụ (chống trùng ca, tính công, tính lương), điều phối thao tác trên nhiều file.',
+      '**DAL (Data Access):** đọc, ghi các file XML, ánh xạ giữa phần tử XML và đối tượng; kiểm tra XSD trước khi ghi.',
+      '**DTO (Data Transfer Object):** các lớp dữ liệu thuần (NhanVien, CaLam, ChamCong, BangLuong…) đi xuyên suốt ba lớp.',
+    ]),
+    T.p('Cách tổ chức này giúp mã nguồn dễ đọc, dễ kiểm thử (các hàm tính công, tính lương là hàm thuần, không phụ thuộc file), và có thể thay kho dữ liệu XML bằng cơ sở dữ liệu khác chỉ bằng cách viết lại tầng DAL.'),
+
+    // =====================================================================
+    T.h2('Cơ sở nghiệp vụ về chấm công và tiền lương'),
+    T.p('Các quy tắc tính lương của hệ thống được xây dựng dựa trên những quy định phổ biến của pháp luật lao động Việt Nam; mọi mức cụ thể đều được lưu trong `CauHinh.xml` và có thể điều chỉnh tại màn hình Cài đặt:'),
+    T.ul([
+      '**Độ tuổi lao động tối thiểu** là đủ 15 tuổi (Bộ luật Lao động 2019) — hệ thống không cho thêm nhân viên chưa đủ 15 tuổi tại ngày vào làm.',
+      '**Tiền lương làm thêm giờ** (Điều 98 Bộ luật Lao động 2019): ngày thường ít nhất 150%, ngày nghỉ hằng tuần ít nhất 200%, ngày nghỉ lễ, Tết ít nhất 300%; làm việc vào ban đêm được trả thêm ít nhất 30% — tương ứng hệ số tăng ca 1,5 / 2 / 3 và hệ số ca tối 1,3.',
+      '**Nghỉ lễ, Tết** (Điều 112): 11 ngày mỗi năm (Tết Dương lịch, Tết Âm lịch 5 ngày, 30/4, 1/5, Quốc khánh 2 ngày, Giỗ Tổ Hùng Vương) — lưu trong danh sách ngày lễ để xác định hệ số tăng ca.',
+      '**Bảo hiểm bắt buộc** phần người lao động đóng: BHXH 8%, BHYT 1,5%, BHTN 1% (tổng 10,5%) trên lương đóng bảo hiểm; hệ thống áp dụng cho nhân viên toàn thời gian và quy ước không trích khi số ngày công trong tháng dưới 14 ngày.',
+      '**Lương tối thiểu vùng** năm 2026 theo Nghị định 293/2025/NĐ-CP: vùng I là 5.310.000 đồng/tháng — dùng làm ngưỡng kiểm tra lương cơ bản của nhân viên toàn thời gian.',
+    ]),
+    T.ghiChu('Đề tài mô phỏng các quy định ở mức đủ cho nghiệp vụ nhà hàng quy mô nhỏ và không thay thế tư vấn pháp lý; thuế thu nhập cá nhân và các khoản đặc thù khác được xem là hướng mở rộng.', 'Lưu ý:'),
+  ];
+};

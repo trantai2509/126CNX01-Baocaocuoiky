@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CauHinh.xsd — Lược đồ cho Data/CauHinh.xml (thông tin nhà hàng, quy định chấm công,
+  quy định tính lương, danh sách ngày lễ). Các miền giá trị hợp lệ được ràng buộc ngay trong lược đồ.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:include schemaLocation="KieuChung.xsd"/>
+
+  <xs:simpleType name="SoPhutChoPhepType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="60"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="CauHinh">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ThongTinNhaHang">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TenNhaHang" type="Chuoi100Type"/>
+              <xs:element name="DiaChi" type="MoTaType"/>
+              <xs:element name="SoDienThoai" type="SoDienThoaiBanType"/>
+              <xs:element name="Email" type="EmailType" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="QuyDinhChamCong">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SoPhutChoPhepMuon" type="SoPhutChoPhepType"/>
+              <xs:element name="SoPhutChoPhepVeSom" type="SoPhutChoPhepType"/>
+              <xs:element name="SoPhutToiThieuTangCa">
+                <xs:simpleType>
+                  <xs:restriction base="xs:int">
+                    <xs:minInclusive value="0"/>
+                    <xs:maxInclusive value="240"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="QuyDinhLuong">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NgayCongChuan">
+                <xs:simpleType>
+                  <xs:restriction base="xs:decimal">
+                    <xs:minInclusive value="20"/>
+                    <xs:maxInclusive value="31"/>
+                    <xs:fractionDigits value="1"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="HeSoTangCaNgayThuong" type="HeSoType"/>
+              <xs:element name="HeSoTangCaNgayNghi" type="HeSoType"/>
+              <xs:element name="HeSoTangCaNgayLe" type="HeSoType"/>
+              <xs:element name="PhatDiMuonMoiLan" type="TienType"/>
+              <xs:element name="PhatNghiKhongPhep" type="TienType"/>
+              <xs:element name="ThuongChuyenCan" type="TienType"/>
+              <xs:element name="SoLanMuonToiDaDuocThuong">
+                <xs:simpleType>
+                  <xs:restriction base="xs:int">
+                    <xs:minInclusive value="0"/>
+                    <xs:maxInclusive value="31"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TyLeBHXH" type="TyLePhanTramType"/>
+              <xs:element name="TyLeBHYT" type="TyLePhanTramType"/>
+              <xs:element name="TyLeBHTN" type="TyLePhanTramType"/>
+              <xs:element name="SoNgayCongToiThieuDongBH">
+                <xs:simpleType>
+                  <xs:restriction base="xs:int">
+                    <xs:minInclusive value="0"/>
+                    <xs:maxInclusive value="31"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LuongToiThieuVung" type="TienType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="DanhSachNgayLe">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NgayLe" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="Ngay" type="xs:date" use="required"/>
+                  <xs:attribute name="Ten" type="Chuoi100Type" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+          <xs:unique name="DuyNhatNgayLe">
+            <xs:selector xpath="NgayLe"/>
+            <xs:field xpath="@Ngay"/>
+          </xs:unique>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

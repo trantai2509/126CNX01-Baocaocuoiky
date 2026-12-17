@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ChamCong.dtd - DTD (Document Type Definition) cho Data/ChamCong.xml (giờ vào, giờ ra, đi muộn, về sớm, nghỉ).
+
+  Tương đương về CẤU TRÚC với lược đồ Schemas/ChamCong.xsd:
+    xs:sequence → dấu phẩy (đúng thứ tự); minOccurs="0" → ?; maxOccurs="unbounded" → *;
+    use="required" → #REQUIRED; khóa chính @MaCC → kiểu ID.
+    @MaPC, @MaNV, @MaCa tham chiếu sang file KHÁC (PhanCa.xml, NhanVien.xml, CaLam.xml) nên chỉ là CDATA:
+    IDREF của DTD chỉ trỏ được tới ID trong CÙNG một tài liệu.
+
+  DTD so với XSD - vì sao ứng dụng kiểm tra dữ liệu bằng XSD trước MỌI lần ghi file:
+    • DTD chỉ mô tả cấu trúc; mọi nội dung đều là chuỗi. DTD không biểu diễn được kiểu dữ liệu,
+      mẫu (pattern), miền giá trị, độ dài hay danh mục giá trị cho nội dung phần tử.
+    • ID chỉ bảo đảm tính duy nhất của MỘT thuộc tính khai báo kiểu ID; "mỗi phân ca chỉ có tối đa
+      một bản ghi chấm công" (@MaPC duy nhất) cần xs:unique vì một phần tử chỉ có được một thuộc tính ID.
+    • DTD không hiểu không gian tên: xmlns:xsi được khai báo như thuộc tính thường.
+  DTD chỉ dùng để đối chiếu trong màn hình "Công cụ XML" (CongCuXmlBUS.KiemTraDtd).
+
+  Ràng buộc của XSD mà DTD này KHÔNG diễn đạt được:
+    • @MaCC khớp CC[0-9]{6,8}; @MaPC khớp PC[0-9]{6,8}; @Ngay kiểu xs:date.
+    • GioVao, GioRa dạng HH:mm; SoPhutMuon, SoPhutVeSom là số nguyên 0..1440;
+      SoGioLam, SoGioTangCa là số thập phân 0..24 (tối đa 2 chữ số lẻ).
+    • TrangThai ∈ {DungGio, DiMuon, VeSom, DiMuonVeSom, NghiCoPhep, NghiKhongPhep}.
+    • @MaPC duy nhất trong file (xs:unique DuyNhatPhanCa).
+-->
+
+<!ELEMENT DanhSachChamCong (ChamCong*)>
+<!ATTLIST DanhSachChamCong
+  xmlns:xsi                     CDATA #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation CDATA #IMPLIED>
+
+<!ELEMENT ChamCong (GioVao?, GioRa?, TrangThai, SoPhutMuon, SoPhutVeSom, SoGioLam, SoGioTangCa, GhiChu?)>
+<!ATTLIST ChamCong
+  MaCC ID    #REQUIRED
+  MaPC CDATA #REQUIRED
+  MaNV CDATA #REQUIRED
+  MaCa CDATA #REQUIRED
+  Ngay CDATA #REQUIRED>
+
+<!ELEMENT GioVao      (#PCDATA)>
+<!ELEMENT GioRa       (#PCDATA)>
+<!ELEMENT TrangThai   (#PCDATA)>
+<!ELEMENT SoPhutMuon  (#PCDATA)>
+<!ELEMENT SoPhutVeSom (#PCDATA)>
+<!ELEMENT SoGioLam    (#PCDATA)>
+<!ELEMENT SoGioTangCa (#PCDATA)>
+<!ELEMENT GhiChu      (#PCDATA)>

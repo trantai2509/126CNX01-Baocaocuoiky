@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PhanCa.dtd - DTD (Document Type Definition) cho Data/PhanCa.xml (lịch phân nhân viên vào từng ca theo ngày).
+
+  Tương đương về CẤU TRÚC với lược đồ Schemas/PhanCa.xsd:
+    xs:sequence → dấu phẩy (đúng thứ tự); minOccurs="0" → ?; maxOccurs="unbounded" → *;
+    use="required" → #REQUIRED; khóa chính @MaPC → kiểu ID.
+    @MaNV, @MaCa tham chiếu sang file KHÁC (NhanVien.xml, CaLam.xml) nên chỉ là CDATA:
+    IDREF của DTD chỉ trỏ được tới ID trong CÙNG một tài liệu.
+
+  DTD so với XSD - vì sao ứng dụng kiểm tra dữ liệu bằng XSD trước MỌI lần ghi file:
+    • DTD chỉ mô tả cấu trúc; mọi nội dung đều là chuỗi. DTD không biểu diễn được kiểu dữ liệu,
+      mẫu (pattern), miền giá trị, độ dài hay danh mục giá trị cho nội dung phần tử.
+    • ID chỉ bảo đảm tính duy nhất của một thuộc tính; không có khóa ghép nhiều trường (xs:unique).
+    • DTD không hiểu không gian tên: xmlns:xsi được khai báo như thuộc tính thường.
+  DTD chỉ dùng để đối chiếu trong màn hình "Công cụ XML" (CongCuXmlBUS.KiemTraDtd).
+
+  Ràng buộc của XSD mà DTD này KHÔNG diễn đạt được:
+    • @MaPC khớp PC[0-9]{6,8}; @MaNV khớp NV[0-9]{3,6}; @MaCa khớp CA[0-9]{2,4}; @Ngay kiểu xs:date.
+    • Bộ ba (@MaNV, @MaCa, @Ngay) là duy nhất: một nhân viên không bị phân hai lần vào cùng một ca
+      trong cùng một ngày (xs:unique DuyNhatNhanVienCaNgay - khóa ghép ba trường).
+-->
+
+<!ELEMENT DanhSachPhanCa (PhanCa*)>
+<!ATTLIST DanhSachPhanCa
+  xmlns:xsi                     CDATA #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation CDATA #IMPLIED>
+
+<!ELEMENT PhanCa (GhiChu?)>
+<!ATTLIST PhanCa
+  MaPC ID    #REQUIRED
+  MaNV CDATA #REQUIRED
+  MaCa CDATA #REQUIRED
+  Ngay CDATA #REQUIRED>
+
+<!ELEMENT GhiChu (#PCDATA)>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="chung.css">
+<style>
+  .nen { position: relative; width: 1620px; height: 960px; }
+  .tieude { position: absolute; left: 0; right: 0; top: 14px; }
+  .bang { position: absolute; border: 1px solid #CBD5E1; border-radius: 12px; background: #fff; box-shadow: 0 4px 14px rgba(15,23,42,.07); overflow: hidden; }
+  .bang .dau { height: 44px; display: flex; align-items: center; padding: 0 14px; font-weight: 600; font-size: 16px; color: #fff; gap: 8px; }
+  .bang .dau small { font-weight: 400; opacity: .85; font-size: 12.5px; margin-left: auto; }
+  .bang .than { padding: 10px 0; }
+  .dong { height: 24px; display: flex; align-items: center; padding: 0 12px; font-size: 13px; gap: 8px; }
+  .dong .ten { font-family: Consolas, monospace; color: #0F172A; }
+  .dong .kieu { margin-left: auto; color: #94A3B8; font-size: 12px; white-space: nowrap; }
+  .the { font-size: 10.5px; font-weight: 700; border-radius: 6px; padding: 1px 6px; width: 20px; text-align: center; }
+  .pk { background: #FEF3C7; color: #B45309; }
+  .fk { background: #DBEAFE; color: #1D4ED8; }
+  .uq { background: #EDE9FE; color: #6D28D9; }
+  .tr { background: transparent; color: transparent; }
+  .nhom { background: #F8FAFC; color: #475569; font-weight: 600; font-size: 12.5px; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; }
+  svg { position: absolute; left: 0; top: 0; }
+  .chu { font-family: Consolas, monospace; font-size: 12.5px; fill: #1D4ED8; }
+  .chugach { font-family: Consolas, monospace; font-size: 12.5px; fill: #7C3AED; }
+  .chuthich { position: absolute; left: 40px; top: 880px; width: 820px; font-size: 13.5px; color: #475569; line-height: 1.8; }
+</style></head>
+<body><div class="nen">
+  <div class="tieude"><h1>Mô hình dữ liệu XML và liên kết giữa các file</h1><div class="phu">8 file dữ liệu trong thư mục Data — mỗi file có một lược đồ XSD cùng tên</div></div>
+
+  <div class="bang" style="left:40px;top:90px;width:330px">
+    <div class="dau" style="background:#EA580C">BoPhan.xml <small>DanhSachBoPhan › BoPhan*</small></div>
+    <div class="than">
+      <div class="dong"><span class="the pk">PK</span><span class="ten">@MaBP</span><span class="kieu">BP + 2..4 số</span></div>
+      <div class="dong"><span class="the uq">UQ</span><span class="ten">TenBoPhan</span><span class="kieu">chuỗi ≤ 50</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">MoTa ?</span><span class="kieu">chuỗi ≤ 500</span></div>
+      <div class="dong"><span class="the fk">FK</span><span class="ten">TruongBoPhan ?</span><span class="kieu">→ NhanVien</span></div>
+    </div>
+  </div>
+
+  <div class="bang" style="left:40px;top:330px;width:330px">
+    <div class="dau" style="background:#2563EB">CaLam.xml <small>DanhSachCaLam › CaLam*</small></div>
+    <div class="than">
+      <div class="dong"><span class="the pk">PK</span><span class="ten">@MaCa</span><span class="kieu">CA + 2..4 số</span></div>
+      <div class="dong"><span class="the uq">UQ</span><span class="ten">TenCa</span><span class="kieu">Ca sáng/chiều/tối</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">GioBatDau</span><span class="kieu">HH:mm</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">GioKetThuc</span><span class="kieu">HH:mm (≤ bắt đầu = qua đêm)</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">HeSoLuong</span><span class="kieu">1 – 5</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">SoNguoiToiDa</span><span class="kieu">1 – 100</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">MauHienThi</span><span class="kieu">#RRGGBB</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">MoTa ?</span><span class="kieu">chuỗi</span></div>
+    </div>
+  </div>
+
+  <div class="bang" style="left:460px;top:90px;width:340px">
+    <div class="dau" style="background:#0F172A">NhanVien.xml <small>DanhSachNhanVien › NhanVien*</small></div>
+    <div class="than">
+      <div class="dong"><span class="the pk">PK</span><span class="ten">@MaNV</span><span class="kieu">NV + 3..6 số</span></div>
+      <div class="dong"><span class="the fk">FK</span><span class="ten">@MaBP</span><span class="kieu">→ BoPhan</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">HoTen</span><span class="kieu">\p{L}+( \p{L}+)*</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">GioiTinh</span><span class="kieu">Nam | Nu</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">NgaySinh</span><span class="kieu">xs:date</span></div>
+      <div class="dong"><span class="the uq">UQ</span><span class="ten">CCCD</span><span class="kieu">12 chữ số</span></div>
+      <div class="dong"><span class="the uq">UQ</span><span class="ten">SoDienThoai</span><span class="kieu">0[35789] + 8 số</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">Email ?</span><span class="kieu">mẫu email</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">DiaChi ?</span><span class="kieu">chuỗi ≤ 500</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">ChucVu</span><span class="kieu">chuỗi ≤ 50</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">LoaiHinh</span><span class="kieu">ToanThoiGian | BanThoiGian</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">NgayVaoLam</span><span class="kieu">xs:date</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">LuongCoBan</span><span class="kieu">VNĐ / tháng</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">LuongTheoGio</span><span class="kieu">VNĐ / giờ</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">PhuCap</span><span class="kieu">VNĐ / tháng</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">TrangThai</span><span class="kieu">DangLam | TamNghi | DaNghiViec</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">GhiChu ?</span><span class="kieu">chuỗi</span></div>
+    </div>
+  </div>
+
+  <div class="bang" style="left:460px;top:640px;width:340px">
+    <div class="dau" style="background:#0891B2">PhanCa.xml <small>DanhSachPhanCa › PhanCa*</small></div>
+    <div class="than">
+      <div class="dong"><span class="the pk">PK</span><span class="ten">@MaPC</span><span class="kieu">PC + 6..8 số</span></div>
+      <div class="dong"><span class="the fk">FK</span><span class="ten">@MaNV</span><span class="kieu">→ NhanVien</span></div>
+      <div class="dong"><span class="the fk">FK</span><span class="ten">@MaCa</span><span class="kieu">→ CaLam</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">@Ngay</span><span class="kieu">xs:date</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">GhiChu ?</span><span class="kieu">chuỗi</span></div>
+      <div class="dong nhom"><span class="the uq">UQ</span>bộ ba (@MaNV, @MaCa, @Ngay) là duy nhất</div>
+    </div>
+  </div>
+
+  <div class="bang" style="left:900px;top:90px;width:340px">
+    <div class="dau" style="background:#475569">TaiKhoan.xml <small>DanhSachTaiKhoan › TaiKhoan*</small></div>
+    <div class="than">
+      <div class="dong"><span class="the pk">PK</span><span class="ten">@TenDangNhap</span><span class="kieu">[a-z0-9_.]{3,30}</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">HoTen</span><span class="kieu">chuỗi</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">VaiTro</span><span class="kieu">QuanTri | QuanLy | KeToan</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">MatKhauHash</span><span class="kieu">PBKDF2 · base64</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">Muoi</span><span class="kieu">base64</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">HoatDong</span><span class="kieu">xs:boolean</span></div>
+      <div class="dong"><span class="the fk">FK</span><span class="ten">MaNV ?</span><span class="kieu">→ NhanVien</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">LanDangNhapCuoi ?</span><span class="kieu">xs:dateTime</span></div>
+    </div>
+  </div>
+
+  <div class="bang" style="left:900px;top:560px;width:340px">
+    <div class="dau" style="background:#16A34A">ChamCong.xml <small>› ChamCong*</small></div>
+    <div class="than">
+      <div class="dong"><span class="the pk">PK</span><span class="ten">@MaCC</span><span class="kieu">CC + 6..8 số</span></div>
+      <div class="dong"><span class="the fk">FK</span><span class="ten">@MaPC</span><span class="kieu">→ PhanCa (duy nhất)</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">@MaNV · @MaCa · @Ngay</span><span class="kieu">sao chép để truy vấn</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">GioVao ?</span><span class="kieu">HH:mm</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">GioRa ?</span><span class="kieu">HH:mm</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">TrangThai</span><span class="kieu">DungGio | DiMuon | ...</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">SoPhutMuon</span><span class="kieu">0 – 1440</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">SoPhutVeSom</span><span class="kieu">0 – 1440</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">SoGioLam</span><span class="kieu">0 – 24, 2 số lẻ</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">SoGioTangCa</span><span class="kieu">bội số 0,5</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">GhiChu ?</span><span class="kieu">chuỗi</span></div>
+      <div class="dong nhom"><span class="the tr">··</span>NghiCoPhep | NghiKhongPhep: không có giờ</div>
+      <div class="dong nhom"><span class="the tr">··</span>DiMuonVeSom = vừa muộn vừa về sớm</div>
+    </div>
+  </div>
+
+  <div class="bang" style="left:1280px;top:90px;width:310px">
+    <div class="dau" style="background:#7C3AED">Luong.xml <small>lồng 2 cấp</small></div>
+    <div class="than">
+      <div class="dong nhom">BangLuong * (mỗi tháng một bảng)</div>
+      <div class="dong"><span class="the pk">PK</span><span class="ten">@Thang + @Nam</span><span class="kieu">khóa ghép</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">@TrangThai</span><span class="kieu">TamTinh | DaChot | ...</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">NgayTinh</span><span class="kieu">xs:dateTime</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">NgayChot ? · NguoiChot ?</span><span class="kieu"></span></div>
+      <div class="dong nhom">› ChiTietLuong * (mỗi nhân viên)</div>
+      <div class="dong"><span class="the tr">··</span><span class="ten" style="color:#94A3B8">(ảnh chụp tại lúc tính)</span></div>
+      <div class="dong"><span class="the fk">FK</span><span class="ten">@MaNV</span><span class="kieu">duy nhất trong tháng</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">HoTen · TenBoPhan</span><span class="kieu"></span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">NgayCong · SoGioTangCa</span><span class="kieu"></span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">LuongNgayCong · TienTangCa</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">PhuCap · Thuong...</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">PhatDiMuon · BaoHiem</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">TongThuNhap · TongKhauTru</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten" style="font-weight:700">ThucLinh</span><span class="kieu">VNĐ</span></div>
+    </div>
+  </div>
+
+  <div class="bang" style="left:1280px;top:600px;width:310px">
+    <div class="dau" style="background:#CA8A04">CauHinh.xml <small>tài liệu đơn</small></div>
+    <div class="than">
+      <div class="dong"><span class="the tr">··</span><span class="ten">ThongTinNhaHang</span><span class="kieu">tên, địa chỉ...</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">QuyDinhChamCong</span><span class="kieu">phút cho phép</span></div>
+      <div class="dong"><span class="the tr">··</span><span class="ten">QuyDinhLuong</span><span class="kieu">hệ số, phạt, BH</span></div>
+      <div class="dong"><span class="the uq">UQ</span><span class="ten">DanhSachNgayLe › NgayLe*</span></div>
+    </div>
+  </div>
+
+  <svg width="1620" height="960" viewBox="0 0 1620 960">
+    <defs>
+      <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+      <marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+    </defs>
+    <g fill="none" stroke="#2563EB" stroke-width="2">
+      <path d="M460,180 H420 V156 H372" marker-end="url(#m)"/>
+      <path d="M600,640 V566" marker-end="url(#m)"/>
+      <path d="M460,754 H415 V396 H372" marker-end="url(#m)"/>
+      <path d="M900,650 H850 V706 H802" marker-end="url(#m)"/>
+      <path d="M1280,324 H1262 V420 H802" marker-end="url(#m)"/>
+      <path d="M900,310 H850 V200 H802" marker-end="url(#m)"/>
+    </g>
+    <path d="M370,228 H440 V156 H458" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mt)"/>
+    <text class="chu" x="380" y="146">MaBP</text>
+    <text class="chugach" x="300" y="268">TruongBoPhan</text>
+    <text class="chu" x="608" y="610">MaNV</text>
+    <text class="chu" x="376" y="772">MaCa</text>
+    <text class="chu" x="806" y="694">MaPC</text>
+    <text class="chu" x="1080" y="412">MaNV</text>
+    <text class="chu" x="852" y="194">MaNV</text>
+  </svg>
+
+  <div class="chuthich">
+    <span class="the pk">PK</span> khóa chính (<span class="ma">xs:key</span>) &nbsp; <span class="the uq">UQ</span> duy nhất (<span class="ma">xs:unique</span>) &nbsp;
+    <span class="the fk">FK</span> tham chiếu giữa các file (tầng BUS kiểm tra) &nbsp; <span class="ma">@</span> thuộc tính &nbsp; <span class="ma">?</span> không bắt buộc (<span class="ma">minOccurs="0"</span>) &nbsp; <span class="ma">*</span> lặp lại
+  </div>
+</div></body></html>

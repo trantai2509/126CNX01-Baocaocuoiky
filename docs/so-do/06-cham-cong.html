@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="chung.css">
+<style> svg text { font-family: "Segoe UI", Arial, sans-serif; } </style></head>
+<body><div class="khung" style="width:1180px;padding-bottom:8px">
+<h1>Thuật toán xác định kết quả chấm công</h1>
+<div class="phu">QuyTac.TinhCong — xử lý cả ca qua đêm (ví dụ 22:00 – 06:00)</div>
+<svg width="1116" height="900" viewBox="0 0 1116 900">
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+  </defs>
+  <g stroke-width="2">
+    <rect x="330" y="10" width="360" height="56" rx="28" fill="#0F172A" stroke="#0F172A"/>
+    <polygon points="510,100 610,150 510,200 410,150" fill="#FFF7ED" stroke="#EA580C"/>
+    <rect x="760" y="116" width="320" height="70" rx="12" fill="#F1F5F9" stroke="#94A3B8"/>
+    <rect x="320" y="236" width="380" height="74" rx="12" fill="#fff" stroke="#CBD5E1"/>
+    <rect x="320" y="344" width="380" height="74" rx="12" fill="#fff" stroke="#CBD5E1"/>
+    <rect x="290" y="452" width="440" height="120" rx="12" fill="#FFFBEB" stroke="#F59E0B"/>
+    <rect x="320" y="606" width="380" height="60" rx="12" fill="#fff" stroke="#CBD5E1"/>
+    <polygon points="510,694 640,742 510,790 380,742" fill="#FFF7ED" stroke="#EA580C"/>
+    <rect x="760" y="712" width="320" height="60" rx="12" fill="#F0FDF4" stroke="#86EFAC"/>
+    <rect x="320" y="826" width="380" height="56" rx="28" fill="#16A34A" stroke="#16A34A"/>
+  </g>
+  <g text-anchor="middle" font-size="15" fill="#0F172A">
+    <text x="510" y="44" fill="#fff" font-weight="600">Phân ca + giờ vào / giờ ra (hoặc trạng thái nghỉ)</text>
+    <text x="510" y="155" font-weight="600">Nghỉ?</text>
+    <text x="920" y="146" font-weight="600">Nghỉ có phép / Nghỉ không phép</text>
+    <text x="920" y="168" fill="#64748B" font-size="13">không có giờ, giờ làm = 0</text>
+    <text x="510" y="266" font-weight="600">Quy đổi giờ thành thời điểm theo khung ca</text>
+    <text x="510" y="290" fill="#64748B" font-size="13">giờ vào: gần khung ca nhất · giờ ra: lần đầu sau giờ vào</text>
+    <text x="510" y="374" font-weight="600">Phút muộn = vào − bắt đầu ca</text>
+    <text x="510" y="398" font-weight="600">Phút về sớm = kết thúc ca − ra</text>
+    <text x="510" y="482" font-weight="600">Phân loại (cho phép 5 phút)</text>
+    <text x="510" y="508" font-size="14">muộn &gt; 5 và về sớm &gt; 5 → Muộn &amp; về sớm</text>
+    <text x="510" y="530" font-size="14">chỉ muộn &gt; 5 → Đi muộn · chỉ về sớm &gt; 5 → Về sớm</text>
+    <text x="510" y="552" font-size="14">còn lại → Đúng giờ</text>
+    <text x="510" y="633" font-weight="600">Giờ làm = [vào, ra] ∩ khung ca</text>
+    <text x="510" y="654" fill="#64748B" font-size="13">đến sớm không được tính thêm giờ</text>
+    <text x="510" y="738" font-weight="600">Ra sau kết thúc</text>
+    <text x="510" y="758" font-weight="600">≥ 30 phút?</text>
+    <text x="920" y="738" font-weight="600">Tăng ca = làm tròn xuống</text>
+    <text x="920" y="760">bội số 0,5 giờ</text>
+    <text x="510" y="860" fill="#fff" font-weight="600">Ghi ChamCong.xml (kiểm tra XSD)</text>
+  </g>
+  <g stroke="#64748B" stroke-width="2" fill="none">
+    <path d="M510,66 V96" marker-end="url(#m)"/>
+    <path d="M610,150 H756" marker-end="url(#m)"/>
+    <path d="M510,200 V232" marker-end="url(#m)"/>
+    <path d="M510,310 V340" marker-end="url(#m)"/>
+    <path d="M510,418 V448" marker-end="url(#m)"/>
+    <path d="M510,572 V602" marker-end="url(#m)"/>
+    <path d="M510,666 V690" marker-end="url(#m)"/>
+    <path d="M640,742 H756" marker-end="url(#m)"/>
+    <path d="M510,790 V822" marker-end="url(#m)"/>
+    <path d="M920,772 V854 H704" marker-end="url(#m)"/>
+    <path d="M1080,151 H1100 V854 H930"/>
+  </g>
+  <g font-size="14" font-weight="600">
+    <text x="640" y="142" fill="#16A34A">Có</text>
+    <text x="520" y="222" fill="#DC2626">Không</text>
+    <text x="660" y="734" fill="#16A34A">Có</text>
+    <text x="520" y="812" fill="#DC2626">Không</text>
+  </g>
+</svg>
+</div></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="chung.css">
+<style>
+  .hai { display: flex; gap: 26px; }
+  .cay { flex: 1; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px 20px; background: #fff; box-shadow: 0 4px 14px rgba(15,23,42,.06); }
+  .cay h3 { margin: 0 0 10px 0; font-size: 17px; } .cay h3 span { color: #64748B; font-weight: 400; font-size: 13px; }
+  .n { font-family: Consolas, monospace; font-size: 14.5px; line-height: 1.72; white-space: pre; color: #94A3B8; }
+  .e { color: #1D4ED8; font-weight: 600; } .a { color: #C2410C; } .k { color: #64748B; font-style: italic; } .t { color: #15803D; }
+</style></head>
+<body><div class="khung" style="width:1440px">
+<h1>Cấu trúc cây của tài liệu XML</h1>
+<div class="phu">Khóa chính và khóa ngoại đặt ở thuộc tính (màu cam); dữ liệu nằm trong phần tử con (màu xanh)</div>
+<div class="hai">
+ <div class="cay"><h3>NhanVien.xml <span>— danh sách phẳng, một cấp bản ghi</span></h3>
+<div class="n"><span class="e">DanhSachNhanVien</span>  <span class="k">phần tử gốc</span>
+└── <span class="e">NhanVien</span> <span class="k">(0..n)</span>  <span class="a">@MaNV</span>="NV001"  <span class="a">@MaBP</span>="BP07"
+    ├── <span class="e">HoTen</span>         <span class="t">Trần Minh Quân</span>
+    ├── <span class="e">GioiTinh</span>      <span class="t">Nam</span>
+    ├── <span class="e">NgaySinh</span>      <span class="t">1984-03-18</span>
+    ├── <span class="e">CCCD</span>          <span class="t">079084123456</span>
+    ├── <span class="e">SoDienThoai</span>   <span class="t">0903123456</span>
+    ├── <span class="e">Email</span> <span class="k">?</span>       <span class="t">quan.tran84@senvang.vn</span>
+    ├── <span class="e">DiaChi</span> <span class="k">?</span>      <span class="t">45 Lê Văn Sỹ, Phường Phú Nhuận…</span>
+    ├── <span class="e">ChucVu</span>        <span class="t">Quản lý nhà hàng</span>
+    ├── <span class="e">LoaiHinh</span>      <span class="t">ToanThoiGian</span>
+    ├── <span class="e">NgayVaoLam</span>    <span class="t">2019-04-01</span>
+    ├── <span class="e">LuongCoBan</span>    <span class="t">18000000</span>
+    ├── <span class="e">LuongTheoGio</span>  <span class="t">0</span>
+    ├── <span class="e">PhuCap</span>        <span class="t">2000000</span>
+    ├── <span class="e">TrangThai</span>     <span class="t">DangLam</span>
+    └── <span class="e">GhiChu</span> <span class="k">?</span></div></div>
+ <div class="cay"><h3>Luong.xml <span>— cấu trúc lồng hai cấp</span></h3>
+<div class="n"><span class="e">DanhSachBangLuong</span>  <span class="k">phần tử gốc</span>
+└── <span class="e">BangLuong</span> <span class="k">(0..n)</span>  <span class="a">@Thang</span>="10" <span class="a">@Nam</span>="2026" <span class="a">@TrangThai</span>="DaChot"
+    ├── <span class="e">NgayTinh</span>          <span class="t">2026-11-01T08:30:00</span>
+    ├── <span class="e">NgayChot</span> <span class="k">?</span>        <span class="t">2026-11-05T17:00:00</span>
+    ├── <span class="e">NguoiChot</span> <span class="k">?</span>       <span class="t">ketoan</span>
+    └── <span class="e">ChiTietLuong</span> <span class="k">(0..n)</span>  <span class="a">@MaNV</span>="NV001"
+        ├── <span class="e">HoTen</span> · <span class="e">TenBoPhan</span> · <span class="e">LoaiHinh</span>
+        ├── <span class="e">LuongCoBan</span> · <span class="e">LuongTheoGio</span> · <span class="e">NgayCongChuan</span>
+        ├── <span class="e">NgayCong</span> · <span class="e">SoGioLam</span> · <span class="e">SoGioTangCa</span>
+        ├── <span class="e">SoLanDiMuon</span> · <span class="e">SoPhutDiMuon</span>
+        ├── <span class="e">SoNgayNghiCoPhep</span> · <span class="e">SoNgayNghiKhongPhep</span>
+        ├── <span class="e">LuongNgayCong</span> · <span class="e">TienTangCa</span> · <span class="e">PhuCap</span>
+        ├── <span class="e">PhuCapCaDem</span> · <span class="e">ThuongChuyenCan</span> · <span class="e">ThuongKhac</span>
+        ├── <span class="e">PhatDiMuon</span> · <span class="e">PhatNghiKhongPhep</span>
+        ├── <span class="e">BaoHiem</span> · <span class="e">KhauTruKhac</span>
+        ├── <span class="e">TongThuNhap</span> · <span class="e">TongKhauTru</span>
+        ├── <span class="e">ThucLinh</span>          <span class="t">17850000</span>
+        └── <span class="e">GhiChu</span> <span class="k">?</span></div></div>
+</div>
+</div></body></html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="chung.css">
+<style>
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .bq { position: absolute; left: 860px; top: 120px; width: 330px; font-size: 13.5px; }
+  .bq table { border-collapse: collapse; width: 100%; }
+  .bq th, .bq td { border: 1px solid #E2E8F0; padding: 5px 8px; text-align: center; }
+  .bq th { background: #F8FAFC; color: #475569; font-weight: 600; }
+  .bq td:first-child { text-align: left; }
+  .co { color: #16A34A; font-weight: 700; } .xem { color: #D97706; font-weight: 600; } .ko { color: #CBD5E1; }
+</style></head>
+<body><div class="khung" style="width:1220px;position:relative;padding-bottom:6px">
+<h1>Sơ đồ use case tổng quát</h1>
+<div class="phu">Ba vai trò người dùng; Quản trị viên kế thừa toàn bộ quyền của Quản lý và Kế toán</div>
+<svg width="840" height="840" viewBox="0 0 840 840">
+  <defs>
+    <marker id="tg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#475569" stroke-width="1.2"/></marker>
+  </defs>
+  <rect x="380" y="6" width="440" height="800" rx="18" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="600" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">Hệ thống quản lý nhân viên nhà hàng</text>
+  <g fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6">
+    <ellipse cx="600" cy="84" rx="180" ry="30"/><ellipse cx="600" cy="166" rx="180" ry="30"/><ellipse cx="600" cy="248" rx="180" ry="30"/>
+    <ellipse cx="600" cy="330" rx="180" ry="30"/><ellipse cx="600" cy="412" rx="180" ry="30"/><ellipse cx="600" cy="494" rx="180" ry="30"/>
+    <ellipse cx="600" cy="576" rx="180" ry="30"/><ellipse cx="600" cy="658" rx="180" ry="30"/><ellipse cx="600" cy="740" rx="180" ry="30"/>
+  </g>
+  <g text-anchor="middle" font-size="15" fill="#0F172A">
+    <text x="600" y="89">Quản lý nhân viên</text><text x="600" y="171">Quản lý bộ phận</text><text x="600" y="253">Quản lý ca làm việc</text>
+    <text x="600" y="335">Phân ca làm việc</text><text x="600" y="417">Chấm công</text><text x="600" y="499">Tính lương, chốt bảng lương</text>
+    <text x="600" y="581">Thống kê &amp; báo cáo</text><text x="600" y="663">Công cụ XML (XPath · XSD · XSLT)</text><text x="600" y="745">Cài đặt, tài khoản, sao lưu</text>
+  </g>
+  <g stroke="#0F172A" stroke-width="2" fill="none">
+    <circle cx="120" cy="188" r="16"/><path d="M120,204 V246 M92,220 H148 M120,246 L98,278 M120,246 L142,278"/>
+    <circle cx="120" cy="458" r="16"/><path d="M120,474 V516 M92,490 H148 M120,516 L98,548 M120,516 L142,548"/>
+    <circle cx="120" cy="676" r="16"/><path d="M120,692 V734 M92,708 H148 M120,734 L98,766 M120,734 L142,766"/>
+  </g>
+  <g text-anchor="middle" font-size="15" font-weight="600" fill="#0F172A">
+    <text x="120" y="300">Quản lý</text><text x="120" y="570">Kế toán</text><text x="120" y="788">Quản trị viên</text>
+  </g>
+  <g stroke="#64748B" stroke-width="1.4">
+    <line x1="152" y1="220" x2="421" y2="88"/><line x1="152" y1="222" x2="421" y2="168"/><line x1="152" y1="224" x2="421" y2="248"/>
+    <line x1="152" y1="226" x2="422" y2="328"/><line x1="152" y1="228" x2="424" y2="406"/><line x1="152" y1="230" x2="426" y2="570"/>
+    <line x1="152" y1="232" x2="430" y2="650"/>
+    <line x1="152" y1="488" x2="424" y2="418" stroke-dasharray="6 4"/><line x1="152" y1="490" x2="420" y2="494"/><line x1="152" y1="492" x2="424" y2="572"/>
+    <line x1="152" y1="708" x2="422" y2="738"/>
+  </g>
+  <text x="236" y="482" font-size="12.5" fill="#D97706">chỉ xem</text>
+  <g stroke="#475569" stroke-width="1.6" fill="none">
+    <path d="M120,656 V588" marker-end="url(#tg)"/>
+    <path d="M96,662 C40,560 40,380 102,304" marker-end="url(#tg)"/>
+  </g>
+</svg>
+<div class="bq">
+  <table>
+    <tr><th>Chức năng</th><th>Quản trị</th><th>Quản lý</th><th>Kế toán</th></tr>
+    <tr><td>Tổng quan</td><td class="co">✓</td><td class="co">✓</td><td class="co">✓</td></tr>
+    <tr><td>Nhân viên, bộ phận</td><td class="co">✓</td><td class="co">✓</td><td class="ko">—</td></tr>
+    <tr><td>Ca làm, phân ca</td><td class="co">✓</td><td class="co">✓</td><td class="ko">—</td></tr>
+    <tr><td>Chấm công</td><td class="co">✓</td><td class="co">✓</td><td class="xem">xem</td></tr>
+    <tr><td>Bảng lương</td><td class="co">✓</td><td class="ko">—</td><td class="co">✓</td></tr>
+    <tr><td>Thống kê</td><td class="co">✓</td><td class="co">✓</td><td class="co">✓</td></tr>
+    <tr><td>Công cụ XML</td><td class="co">✓</td><td class="co">✓</td><td class="ko">—</td></tr>
+    <tr><td>Cài đặt, sao lưu</td><td class="co">✓</td><td class="ko">—</td><td class="ko">—</td></tr>
+  </table>
+  <p style="color:#64748B;font-size:12.5px;line-height:1.6;margin-top:10px">Mọi chức năng đều yêu cầu «include» <b>Đăng nhập</b>. Quyền được kiểm tra bởi <span class="ma">PhienDangNhap.CoQuyen</span> và <span class="ma">CoQuyenSua</span>.</p>
+</div>
+</div></body></html>

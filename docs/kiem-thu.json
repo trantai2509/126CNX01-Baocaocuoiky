@@ -1,0 +1,212 @@
+[
+    {
+        "Ma":  "TC01",
+        "MoTa":  "Khởi tạo dữ liệu mẫu",
+        "MongDoi":  "8 file XML hợp lệ theo XSD",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC02",
+        "MoTa":  "Thêm nhân viên hợp lệ",
+        "MongDoi":  "Thêm thành công, có trong NhanVien.xml",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Họ tên chuẩn hóa: Trần Thị Kiểm Thử"
+    },
+    {
+        "Ma":  "TC03",
+        "MoTa":  "Thêm nhân viên trùng CCCD",
+        "MongDoi":  "Bị từ chối, báo trùng CCCD",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Số CCCD đã thuộc về nhân viên NV041 – Trần Thị Kiểm Thử."
+    },
+    {
+        "Ma":  "TC04",
+        "MoTa":  "Số điện thoại sai định dạng (0123)",
+        "MongDoi":  "Bị từ chối",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 03, 05, 07, 08 hoặc 09."
+    },
+    {
+        "Ma":  "TC05",
+        "MoTa":  "Nhân viên chưa đủ 15 tuổi",
+        "MongDoi":  "Bị từ chối theo Bộ luật Lao động",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Nhân viên phải từ đủ 15 tuổi tại ngày vào làm (Bộ luật Lao động 2019)."
+    },
+    {
+        "Ma":  "TC06",
+        "MoTa":  "Lương thấp hơn lương tối thiểu vùng",
+        "MongDoi":  "Bị từ chối",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Lương cơ bản không được thấp hơn lương tối thiểu vùng 5.310.000 đ."
+    },
+    {
+        "Ma":  "TC07",
+        "MoTa":  "Ghi dữ liệu sai lược đồ thẳng qua DAL",
+        "MongDoi":  "XSD chặn, file không đổi",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Dữ liệu không hợp lệ theo lược đồ NhanVien.xsd nên chưa được lưu vào NhanVien.xml:"
+    },
+    {
+        "Ma":  "TC08",
+        "MoTa":  "Tìm kiếm không dấu \"nguyen\"",
+        "MongDoi":  "Trả về các nhân viên họ Nguyễn",
+        "KetQua":  "Đạt",
+        "GhiChu":  "9 kết quả"
+    },
+    {
+        "Ma":  "TC09",
+        "MoTa":  "Xóa nhân viên đã có chấm công",
+        "MongDoi":  "Bị chặn, gợi ý chuyển Đã nghỉ việc",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Không thể xóa NV001 – Phạm Gia Thắng vì đã có dữ liệu chấm công, đã có trong bảng lương, đang là trưởng bộ phận Quản lý, đang gắn với tài khoản quanly. Bạn có thể chuyển nhân viên sang trạng thái \"Đã nghỉ việc\"."
+    },
+    {
+        "Ma":  "TC10",
+        "MoTa":  "Xóa bộ phận còn nhân viên",
+        "MongDoi":  "Bị chặn",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Bộ phận Phục vụ còn 13 nhân viên (kể cả đã nghỉ việc). Hãy chuyển họ sang bộ phận khác trước khi xóa."
+    },
+    {
+        "Ma":  "TC11",
+        "MoTa":  "Phân ca tối (22:00–06:00) rồi ca sáng hôm sau",
+        "MongDoi":  "Cả hai hợp lệ (không chồng giờ)",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC12",
+        "MoTa":  "Phân ca 05:00–13:00 trùng với ca tối hôm trước",
+        "MongDoi":  "Bị từ chối do trùng giờ",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Trùng giờ với Ca tối ngày 22/12 của Phạm Gia Thắng."
+    },
+    {
+        "Ma":  "TC13",
+        "MoTa":  "Vượt định biên của ca (tối đa 1 người)",
+        "MongDoi":  "Người thứ hai bị từ chối",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Ca kiểm thử ngày 25/12 đã đủ 1/1 người."
+    },
+    {
+        "Ma":  "TC14",
+        "MoTa":  "Phân ca hàng loạt 2 nhân viên × 3 ngày, chạy lại lần 2",
+        "MongDoi":  "Lần 1 thêm 6, lần 2 bỏ qua 6 (trùng)",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Lần 1: Thành công: 6; lần 2: Thành công: 0 — Bỏ qua: 6"
+    },
+    {
+        "Ma":  "TC15",
+        "MoTa":  "Chấm công ca chiều đúng giờ (14:00–22:00)",
+        "MongDoi":  "Trạng thái Đúng giờ, 8 giờ làm",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC16",
+        "MoTa":  "Chấm công đến 14:12 (muộn 12 phút)",
+        "MongDoi":  "Trạng thái Đi muộn, 12 phút",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Giờ làm 7.8"
+    },
+    {
+        "Ma":  "TC17",
+        "MoTa":  "Ca qua đêm: vào 22:12, ra 07:10 hôm sau",
+        "MongDoi":  "Đi muộn 12 phút, 7,8 giờ làm, tăng ca 1 giờ",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC18",
+        "MoTa":  "Chấm công cho ca ở tương lai",
+        "MongDoi":  "Bị từ chối",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Không thể chấm công cho ca của ngày trong tương lai."
+    },
+    {
+        "Ma":  "TC19",
+        "MoTa":  "Tính lương tháng 10/2026",
+        "MongDoi":  "Có bảng lương, tổng khớp chi tiết",
+        "KetQua":  "Đạt",
+        "GhiChu":  "39 nhân viên, tổng thực lĩnh 288.061.412"
+    },
+    {
+        "Ma":  "TC20",
+        "MoTa":  "Công thức lương (ví dụ tính tay)",
+        "MongDoi":  "Thực lĩnh = 7.160.700 đ",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Ngày công 24.96; thu nhập 8.099.700; khấu trừ 939.000"
+    },
+    {
+        "Ma":  "TC21",
+        "MoTa":  "Chốt bảng lương rồi sửa chấm công tháng đó",
+        "MongDoi":  "Bị từ chối (tháng đã khóa)",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Tháng 10/2026 đã chốt bảng lương — không thể thay đổi dữ liệu chấm công."
+    },
+    {
+        "Ma":  "TC22",
+        "MoTa":  "Mở khóa bảng lương rồi sửa lại",
+        "MongDoi":  "Sửa được",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC23",
+        "MoTa":  "Đăng nhập đúng và sai mật khẩu",
+        "MongDoi":  "Đúng: vào được; sai: bị từ chối",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Tên đăng nhập hoặc mật khẩu không đúng."
+    },
+    {
+        "Ma":  "TC24",
+        "MoTa":  "Thống kê nhân sự theo bộ phận",
+        "MongDoi":  "Tổng theo bộ phận = tổng số nhân viên",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC25",
+        "MoTa":  "Chạy 20 câu XPath mẫu",
+        "MongDoi":  "Tất cả trả về kết quả",
+        "KetQua":  "Đạt",
+        "GhiChu":  "20 câu"
+    },
+    {
+        "Ma":  "TC26",
+        "MoTa":  "Kiểm tra 8 file dữ liệu theo DTD",
+        "MongDoi":  "Không có lỗi",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC27",
+        "MoTa":  "Xuất phiếu lương bằng XSLT",
+        "MongDoi":  "HTML có họ tên và thực lĩnh đúng",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC28",
+        "MoTa":  "Xuất bảng lương sang Excel (SpreadsheetML)",
+        "MongDoi":  "File XML hợp khuôn dạng, gốc Workbook",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC29",
+        "MoTa":  "Sao lưu → xóa một bộ phận → phục hồi",
+        "MongDoi":  "Dữ liệu trở lại như trước",
+        "KetQua":  "Đạt",
+        "GhiChu":  ""
+    },
+    {
+        "Ma":  "TC30",
+        "MoTa":  "Phục hồi bản sao lưu chứa file sai XSD",
+        "MongDoi":  "Bị từ chối, dữ liệu giữ nguyên",
+        "KetQua":  "Đạt",
+        "GhiChu":  "Bản sao lưu không đầy đủ (thiếu: BoPhan.xml, CaLam.xml, PhanCa.xml, ChamCong.xml, Luong.xml, TaiKhoan.xml, CauHinh.xml) nên không được phục hồi để bảo vệ toàn vẹn dữ liệu."
+    }
+]

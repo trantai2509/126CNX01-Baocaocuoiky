@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="chung.css">
+<style> svg text { font-family: "Segoe UI", Arial, sans-serif; } </style></head>
+<body><div class="khung" style="width:1520px;padding-bottom:10px">
+<h1>Quy trình ghi dữ liệu an toàn vào file XML</h1>
+<div class="phu">XmlRepository&lt;T&gt;.ThucHien → XmlDataContext.Luu — dữ liệu sai lược đồ không bao giờ được ghi xuống đĩa</div>
+<svg width="1456" height="400" viewBox="0 0 1456 400">
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+    <filter id="b" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity=".10"/></filter>
+  </defs>
+  <g filter="url(#b)">
+    <rect x="0" y="40" width="190" height="96" rx="14" fill="#fff" stroke="#E2E8F0"/>
+    <rect x="232" y="40" width="200" height="96" rx="14" fill="#fff" stroke="#E2E8F0"/>
+    <polygon points="566,24 666,88 566,152 466,88" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <rect x="712" y="40" width="200" height="96" rx="14" fill="#F0FDF4" stroke="#86EFAC"/>
+    <rect x="954" y="40" width="220" height="96" rx="14" fill="#F0FDF4" stroke="#86EFAC"/>
+    <rect x="1216" y="40" width="236" height="96" rx="14" fill="#F0FDF4" stroke="#86EFAC"/>
+    <rect x="440" y="250" width="252" height="96" rx="14" fill="#FEF2F2" stroke="#FCA5A5"/>
+    <rect x="740" y="250" width="270" height="96" rx="14" fill="#FEF2F2" stroke="#FCA5A5"/>
+  </g>
+  <g font-size="15" fill="#0F172A" text-anchor="middle">
+    <text x="95" y="72" font-weight="600">① Thao tác</text>
+    <text x="95" y="96">Thêm / Sửa / Xóa</text>
+    <text x="95" y="118" fill="#64748B" font-size="13">(gọi từ tầng BUS)</text>
+    <text x="332" y="72" font-weight="600">② Sửa cây DOM</text>
+    <text x="332" y="96">trong bộ đệm</text>
+    <text x="332" y="118" fill="#64748B" font-size="13">XmlDocument · XPath</text>
+    <text x="566" y="80" font-weight="600">③ Hợp lệ</text>
+    <text x="566" y="100" font-weight="600">theo XSD?</text>
+    <text x="566" y="174" fill="#64748B" font-size="13">XmlSchemaSet: kiểu, mẫu, xs:key, xs:unique</text>
+    <text x="812" y="72" font-weight="600">④ Ghi file tạm</text>
+    <text x="812" y="98" font-family="Consolas" font-size="13.5">NhanVien.xml.tmp</text>
+    <text x="812" y="120" fill="#64748B" font-size="13">UTF-8, thụt lề 2 khoảng</text>
+    <text x="1064" y="72" font-weight="600">⑤ File.Replace</text>
+    <text x="1064" y="98" font-family="Consolas" font-size="13.5">.tmp → NhanVien.xml</text>
+    <text x="1064" y="120" fill="#64748B" font-size="13">giữ bản cũ NhanVien.xml.bak</text>
+    <text x="1334" y="72" font-weight="600">⑥ Cập nhật bộ đệm</text>
+    <text x="1334" y="96">phát sự kiện</text>
+    <text x="1334" y="118" font-family="Consolas" font-size="13.5">DuLieuThayDoi</text>
+    <text x="566" y="282" font-weight="600">Hủy thay đổi dở dang</text>
+    <text x="566" y="306">bỏ cây DOM khỏi bộ đệm</text>
+    <text x="566" y="328" fill="#64748B" font-size="13">lần đọc sau nạp lại từ đĩa</text>
+    <text x="875" y="282" font-weight="600">Ném XmlValidationException</text>
+    <text x="875" y="306">giao diện hiển thị lỗi</text>
+    <text x="875" y="328" fill="#64748B" font-size="13">file trên đĩa giữ nguyên</text>
+  </g>
+  <g stroke="#64748B" stroke-width="2" fill="none">
+    <path d="M190,88 H228" marker-end="url(#m)"/>
+    <path d="M432,88 H462" marker-end="url(#m)"/>
+    <path d="M666,88 H708" marker-end="url(#m)"/>
+    <path d="M912,88 H950" marker-end="url(#m)"/>
+    <path d="M1174,88 H1212" marker-end="url(#m)"/>
+    <path d="M566,152 V246" marker-end="url(#m)"/>
+    <path d="M692,298 H736" marker-end="url(#m)"/>
+  </g>
+  <text x="684" y="78" font-size="14" font-weight="600" fill="#16A34A">Có</text>
+  <text x="578" y="214" font-size="14" font-weight="600" fill="#DC2626">Không</text>
+</svg>
+</div></body></html>

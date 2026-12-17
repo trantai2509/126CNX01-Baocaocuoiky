@@ -1,0 +1,7 @@
+html, body { margin: 0; background: #ffffff; font-family: "Segoe UI", Arial, sans-serif; color: #0F172A; }
+.khung { padding: 28px 32px; box-sizing: border-box; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px 0; text-align: center; }
+.phu { text-align: center; color: #64748B; font-size: 15px; margin-bottom: 22px; }
+.ma { font-family: Consolas, "Courier New", monospace; }
+.chip { display: inline-block; padding: 3px 10px; margin: 3px 4px 3px 0; border-radius: 999px; border: 1px solid #E2E8F0;
+        background: #F8FAFC; font-family: Consolas, monospace; font-size: 13px; color: #334155; white-space: nowrap; }

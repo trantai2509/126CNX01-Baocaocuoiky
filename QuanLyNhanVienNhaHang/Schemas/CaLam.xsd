@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CaLam.xsd — Lược đồ cho Data/CaLam.xml (danh mục ca làm việc: sáng, chiều, tối...).
+  GioKetThuc nhỏ hơn hoặc bằng GioBatDau nghĩa là ca qua đêm (kết thúc ngày hôm sau).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:include schemaLocation="KieuChung.xsd"/>
+
+  <xs:element name="DanhSachCaLam">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="CaLam" type="CaLamType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="KhoaCaLam">
+      <xs:selector xpath="CaLam"/>
+      <xs:field xpath="@MaCa"/>
+    </xs:key>
+    <xs:unique name="DuyNhatTenCa">
+      <xs:selector xpath="CaLam"/>
+      <xs:field xpath="TenCa"/>
+    </xs:unique>
+  </xs:element>
+
+  <xs:complexType name="CaLamType">
+    <xs:sequence>
+      <xs:element name="TenCa" type="Chuoi50Type"/>
+      <xs:element name="GioBatDau" type="GioPhutType"/>
+      <xs:element name="GioKetThuc" type="GioPhutType"/>
+      <xs:element name="HeSoLuong" type="HeSoType"/>
+      <xs:element name="SoNguoiToiDa">
+        <xs:simpleType>
+          <xs:restriction base="xs:int">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="100"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="MauHienThi" type="MauHexType"/>
+      <xs:element name="MoTa" type="MoTaType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="MaCa" type="MaCaType" use="required"/>
+  </xs:complexType>
+</xs:schema>

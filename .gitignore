@@ -1,0 +1,15 @@
+.vs/
+**/bin/
+**/obj/
+**/node_modules/
+*.user
+*.suo
+*.bak
+*.tmp
+~$*
+QuanLyNhanVienNhaHang.Web/App_Data/Database/*.mdf
+QuanLyNhanVienNhaHang.Web/App_Data/Database/*.ldf
+QuanLyNhanVienNhaHang.Web/App_Data/Exports/
+QuanLyNhanVienNhaHang.Web/App_Data/SaoLuu/
+QuanLyNhanVienNhaHang.Web/App_Data/Backups/
+QuanLyNhanVienNhaHang.Web/GoiNopBaiCuoiKy/

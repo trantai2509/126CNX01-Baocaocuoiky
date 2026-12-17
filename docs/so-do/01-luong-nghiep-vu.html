@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="chung.css">
+<style>
+  .hang { display: flex; align-items: stretch; justify-content: center; margin-bottom: 26px; }
+  .the { width: 300px; border: 1px solid #E2E8F0; border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(15,23,42,.08);
+         overflow: hidden; display: flex; flex-direction: column; }
+  .vien { height: 8px; }
+  .dau { display: flex; align-items: center; gap: 12px; padding: 16px 18px 8px 18px; }
+  .so { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 700; }
+  .ten { font-size: 22px; font-weight: 600; }
+  .tep { padding: 4px 18px 10px 18px; }
+  ul { margin: 0; padding: 8px 18px 16px 36px; font-size: 16px; color: #334155; line-height: 1.7; border-top: 1px dashed #E2E8F0; }
+  .mui { width: 54px; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 34px; }
+  .xuong { text-align: center; color: #94A3B8; font-size: 15px; margin: -14px 0 12px 0; }
+  .chantrang { margin-top: 6px; text-align: center; font-size: 15px; color: #475569; }
+  .chantrang b { color: #EA580C; }
+</style></head>
+<body><div class="khung" style="width:1120px">
+  <h1>Luồng hoạt động của hệ thống</h1>
+  <div class="phu">Nhân viên → Phân ca → Chấm công → Tính lương → Thống kê → Lưu trữ bằng XML</div>
+  <div class="hang">
+    <div class="the"><div class="vien" style="background:#EA580C"></div>
+      <div class="dau"><div class="so" style="background:#FFF7ED;color:#EA580C">1</div><div class="ten">Nhân viên</div></div>
+      <div class="tep"><span class="chip">NhanVien.xml</span><span class="chip">BoPhan.xml</span></div>
+      <ul><li>Hồ sơ nhân viên, bộ phận</li><li>Tìm kiếm không dấu</li><li>Chặn trùng CCCD, số điện thoại</li></ul></div>
+    <div class="mui">➜</div>
+    <div class="the"><div class="vien" style="background:#2563EB"></div>
+      <div class="dau"><div class="so" style="background:#DBEAFE;color:#2563EB">2</div><div class="ten">Phân ca</div></div>
+      <div class="tep"><span class="chip">CaLam.xml</span><span class="chip">PhanCa.xml</span></div>
+      <ul><li>Ca sáng · chiều · tối (qua đêm)</li><li>Chặn trùng giờ, vượt định biên</li><li>Lịch tuần, phân hàng loạt</li></ul></div>
+    <div class="mui">➜</div>
+    <div class="the"><div class="vien" style="background:#16A34A"></div>
+      <div class="dau"><div class="so" style="background:#DCFCE7;color:#16A34A">3</div><div class="ten">Chấm công</div></div>
+      <div class="tep"><span class="chip">ChamCong.xml</span></div>
+      <ul><li>Giờ vào / giờ ra</li><li>Đi muộn, về sớm, nghỉ</li><li>Tự tính giờ làm, tăng ca</li></ul></div>
+  </div>
+  <div class="xuong">▼ cuối tháng</div>
+  <div class="hang">
+    <div class="the"><div class="vien" style="background:#7C3AED"></div>
+      <div class="dau"><div class="so" style="background:#EDE9FE;color:#7C3AED">4</div><div class="ten">Tính lương</div></div>
+      <div class="tep"><span class="chip">Luong.xml</span><span class="chip">CauHinh.xml</span></div>
+      <ul><li>Ngày công, tăng ca, phụ cấp</li><li>Thưởng, khấu trừ, bảo hiểm</li><li>Tạm tính → Đã chốt → Đã trả</li></ul></div>
+    <div class="mui">➜</div>
+    <div class="the"><div class="vien" style="background:#DB2777"></div>
+      <div class="dau"><div class="so" style="background:#FCE7F3;color:#DB2777">5</div><div class="ten">Thống kê</div></div>
+      <div class="tep"><span class="chip">LINQ to XML</span><span class="chip">XSLT</span></div>
+      <ul><li>Số lượng, tình trạng nhân sự</li><li>Giờ công, tổng quỹ lương</li><li>Biểu đồ, báo cáo in, Excel</li></ul></div>
+    <div class="mui">➜</div>
+    <div class="the"><div class="vien" style="background:#0891B2"></div>
+      <div class="dau"><div class="so" style="background:#CFFAFE;color:#0891B2">6</div><div class="ten">Lưu trữ XML</div></div>
+      <div class="tep"><span class="chip">*.xsd · *.dtd</span><span class="chip">*.bak · *.zip</span></div>
+      <ul><li>Kiểm tra XSD trước khi ghi</li><li>Ghi an toàn (tmp → thay thế)</li><li>Sao lưu &amp; phục hồi</li></ul></div>
+  </div>
+  <div class="chantrang">Mọi thao tác thêm, sửa, xóa đều đọc/ghi <b>trực tiếp trên các file XML</b> trong thư mục <span class="ma">Data</span>, sau khi được kiểm tra theo lược đồ XSD.</div>
+</div></body></html>

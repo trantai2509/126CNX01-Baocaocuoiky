@@ -1,0 +1,375 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7C1A2B3D-4E5F-4A6B-9C8D-0E1F2A3B4C5D}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>QuanLyNhanVienNhaHang</RootNamespace>
+    <AssemblyName>QuanLyNhanVienNhaHang</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>QuanLyNhanVienNhaHang.Program</StartupObject>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BUS\BaoCaoBUS.cs" />
+    <Compile Include="BUS\BoPhanBUS.cs" />
+    <Compile Include="BUS\CaLamBUS.cs" />
+    <Compile Include="BUS\CauHinhBUS.cs" />
+    <Compile Include="BUS\ChamCongBUS.cs" />
+    <Compile Include="BUS\CongCuXmlBUS.cs" />
+    <Compile Include="BUS\DuLieuMauBUS.cs" />
+    <Compile Include="BUS\LuongBUS.cs" />
+    <Compile Include="BUS\NhanVienBUS.cs" />
+    <Compile Include="BUS\PhanCaBUS.cs" />
+    <Compile Include="BUS\PhienDangNhap.cs" />
+    <Compile Include="BUS\QuyTac.cs" />
+    <Compile Include="BUS\SaoLuuBUS.cs" />
+    <Compile Include="BUS\TaiKhoanBUS.cs" />
+    <Compile Include="BUS\ThongKeBUS.cs" />
+    <Compile Include="BUS\TichHopXmlBUS.cs" />
+    <Compile Include="BUS\TienIchBUS.cs" />
+    <Compile Include="DAL\BoPhanDAL.cs" />
+    <Compile Include="DAL\CaLamDAL.cs" />
+    <Compile Include="DAL\CauHinhDAL.cs" />
+    <Compile Include="DAL\ChamCongDAL.cs" />
+    <Compile Include="DAL\LuongDAL.cs" />
+    <Compile Include="DAL\NhanVienDAL.cs" />
+    <Compile Include="DAL\PhanCaDAL.cs" />
+    <Compile Include="DAL\SqlDbManager.cs" />
+    <Compile Include="DAL\TaiKhoanDAL.cs" />
+    <Compile Include="DAL\TepXml.cs" />
+    <Compile Include="DAL\XmlDataContext.cs" />
+    <Compile Include="DAL\XmlExceptions.cs" />
+    <Compile Include="DAL\XmlHelper.cs" />
+    <Compile Include="DAL\XmlRepository.cs" />
+    <Compile Include="DAL\XmlSafeResolver.cs" />
+    <Compile Include="DTO\BangLuong.cs" />
+    <Compile Include="DTO\BoPhan.cs" />
+    <Compile Include="DTO\CaLam.cs" />
+    <Compile Include="DTO\CauHinh.cs" />
+    <Compile Include="DTO\ChamCong.cs" />
+    <Compile Include="DTO\CongCuXml.cs" />
+    <Compile Include="DTO\Enums.cs" />
+    <Compile Include="DTO\HienThi.cs" />
+    <Compile Include="DTO\KetQua.cs" />
+    <Compile Include="DTO\NhanVien.cs" />
+    <Compile Include="DTO\PhanCa.cs" />
+    <Compile Include="DTO\TaiKhoan.cs" />
+    <Compile Include="DTO\ThongKe.cs" />
+    <Compile Include="DTO\TichHopXmlDTO.cs" />
+    <Compile Include="DTO\ViewModels.cs" />
+    <Compile Include="GUI\ChartHelper.cs" />
+    <Compile Include="GUI\Controls\AvatarBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\Controls\BadgeLabel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\Controls\CardPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\Controls\KhungNhap.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\Controls\LogoBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\Controls\PlaceholderTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\Controls\RoundedButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\Controls\SidebarButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\Controls\StatCard.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\Controls\ThanhTab.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\FrmDangNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FrmDangNhap.Designer.cs">
+      <DependentUpon>FrmDangNhap.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\FrmDoiMatKhau.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FrmDoiMatKhau.Designer.cs">
+      <DependentUpon>FrmDoiMatKhau.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\FrmHopThoai.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FrmHopThoai.Designer.cs">
+      <DependentUpon>FrmHopThoai.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\FrmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FrmMain.Designer.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\FrmToast.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FrmToast.Designer.cs">
+      <DependentUpon>FrmToast.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\FrmXemBaoCao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FrmXemBaoCao.Designer.cs">
+      <DependentUpon>FrmXemBaoCao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\GridHelper.cs" />
+    <Compile Include="GUI\ManHinh\FrmNhanVienChiTiet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\FrmNhanVienChiTiet.Designer.cs">
+      <DependentUpon>FrmNhanVienChiTiet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\FrmPhanCaHangLoat.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\FrmPhanCaHangLoat.Designer.cs">
+      <DependentUpon>FrmPhanCaHangLoat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcBoPhan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcBoPhan.Designer.cs">
+      <DependentUpon>UcBoPhan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcCaiDat.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcCaiDat.Designer.cs">
+      <DependentUpon>UcCaiDat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcCaLam.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcCaLam.Designer.cs">
+      <DependentUpon>UcCaLam.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcCaLam_ThanhThoiGian.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcChamCong.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcChamCong.Designer.cs">
+      <DependentUpon>UcChamCong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcChamCong_Thang.cs" />
+    <Compile Include="GUI\ManHinh\UcCongCuXml.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcCongCuXml.Designer.cs">
+      <DependentUpon>UcCongCuXml.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcCongCuXml_TabPhu.cs" />
+    <Compile Include="GUI\ManHinh\UcLuong.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcLuong.Designer.cs">
+      <DependentUpon>UcLuong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcNhanVien.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcNhanVien.Designer.cs">
+      <DependentUpon>UcNhanVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcNhanVien_BangThongTin.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcNhanVien_ComboBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcNhanVien_TienIch.cs" />
+    <Compile Include="GUI\ManHinh\UcPhanCa.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcPhanCa.Designer.cs">
+      <DependentUpon>UcPhanCa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcPhanCa_HoTro.cs" />
+    <Compile Include="GUI\ManHinh\UcThongKe.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcThongKe.Designer.cs">
+      <DependentUpon>UcThongKe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcTongQuan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ManHinh\UcTongQuan.Designer.cs">
+      <DependentUpon>UcTongQuan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Theme.cs" />
+    <Compile Include="GUI\ThongBao.cs" />
+    <Compile Include="GUI\UcBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="app.manifest" />
+    <Content Include="Resources\app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Data\BoPhan.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\CaLam.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\CauHinh.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\ChamCong.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\Luong.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\NhanVien.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\PhanCa.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TaiKhoan.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\BoPhan.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\CaLam.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\CauHinh.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\ChamCong.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\KieuChung.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\Luong.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\NhanVien.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\PhanCa.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\TaiKhoan.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\DTD\BoPhan.dtd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\DTD\CaLam.dtd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\DTD\CauHinh.dtd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\DTD\ChamCong.dtd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\DTD\Luong.dtd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\DTD\NhanVien.dtd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\DTD\PhanCa.dtd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Schemas\DTD\TaiKhoan.dtd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\BangChamCong.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\BangLuong.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\BangLuongExcel.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\BaoCaoNhanSuPhanCap.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\DanhSachNhanVien.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\DanhSachNhanVienExcel.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\KieuChung.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\LichPhanCa.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\PhieuLuong.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
