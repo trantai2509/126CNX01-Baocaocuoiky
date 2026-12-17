@@ -1,0 +1,112 @@
+@model NhanVienFormViewModel
+@{
+    ViewData["Title"] = Model.LaThemMoi ? "Thêm nhân viên mới" : $"Sửa hồ sơ {Model.NhanVien.MaNV}";
+    ViewData["Subtitle"] = "Kiểm tra tuổi ≥ 15, CCCD/SĐT/Email duy nhất, lương tối thiểu vùng";
+}
+
+
+<div class="card" style="max-width:900px;">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="validation-summary-errors"></div>
+    }
+
+    <form asp-action="@(Model.LaThemMoi ? "TaoMoi" : "Sua")" method="post">
+        @Html.AntiForgeryToken()
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Mã nhân viên <span class="req">*</span></label>
+                <input asp-for="NhanVien.MaNV" class="form-control" readonly="@(!Model.LaThemMoi)" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Họ và tên <span class="req">*</span></label>
+                <input asp-for="NhanVien.HoTen" class="form-control" placeholder="Nguyễn Văn An" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Bộ phận <span class="req">*</span></label>
+                <select asp-for="NhanVien.MaBP" class="form-control">
+                    <option value="">-- Chọn bộ phận --</option>
+                    @foreach (var bp in Model.DanhSachBoPhan)
+                    {
+                        <option value="@bp.MaBP">@bp.MaBP – @bp.TenBoPhan</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Chức vụ <span class="req">*</span></label>
+                <input asp-for="NhanVien.ChucVu" class="form-control" placeholder="Nhân viên phục vụ / Đầu bếp..." />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Giới tính <span class="req">*</span></label>
+                <select asp-for="NhanVien.GioiTinh" class="form-control">
+                    @foreach (GioiTinh g in Enum.GetValues(typeof(GioiTinh)))
+                    {
+                        <option value="@g">@g.Ten()</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Ngày sinh (≥ 15 tuổi khi vào làm) <span class="req">*</span></label>
+                <input asp-for="NhanVien.NgaySinh" type="date" value="@Model.NhanVien.NgaySinh.ToString("yyyy-MM-dd")" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số CCCD (12 chữ số) <span class="req">*</span></label>
+                <input asp-for="NhanVien.CCCD" class="form-control" maxlength="20" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số điện thoại (10 số 03/05/07/08/09) <span class="req">*</span></label>
+                <input asp-for="NhanVien.SoDienThoai" class="form-control" maxlength="20" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input asp-for="NhanVien.Email" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Ngày vào làm <span class="req">*</span></label>
+                <input asp-for="NhanVien.NgayVaoLam" type="date" value="@Model.NhanVien.NgayVaoLam.ToString("yyyy-MM-dd")" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Loại hình làm việc <span class="req">*</span></label>
+                <select asp-for="NhanVien.LoaiHinh" id="selLoaiHinh" class="form-control">
+                    @foreach (LoaiHinhLamViec lh in Enum.GetValues(typeof(LoaiHinhLamViec)))
+                    {
+                        <option value="@lh">@lh.Ten()</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Trạng thái làm việc <span class="req">*</span></label>
+                <select asp-for="NhanVien.TrangThai" class="form-control">
+                    @foreach (TrangThaiNhanVien tt in Enum.GetValues(typeof(TrangThaiNhanVien)))
+                    {
+                        <option value="@tt">@tt.Ten()</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Lương cơ bản (Toàn thời gian ≥ @DinhDang.Tien(Model.LuongToiThieuVung))</label>
+                <input asp-for="NhanVien.LuongCoBan" type="number" step="1000" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Lương theo giờ (Bán thời gian 20.000–1.000.000 đ)</label>
+                <input asp-for="NhanVien.LuongTheoGio" type="number" step="1000" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phụ cấp hằng tháng (đ)</label>
+                <input asp-for="NhanVien.PhuCap" type="number" step="1000" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Địa chỉ</label>
+                <input asp-for="NhanVien.DiaChi" class="form-control" />
+            </div>
+            <div class="form-group full">
+                <label class="form-label">Ghi chú</label>
+                <textarea asp-for="NhanVien.GhiChu" rows="2" class="form-control"></textarea>
+            </div>
+        </div>
+        <div class="btn-group" style="margin-top:16px;">
+            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+        </div>
+    </form>
+</div>

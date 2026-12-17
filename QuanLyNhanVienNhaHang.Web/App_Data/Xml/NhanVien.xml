@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachNhanVien xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../Schemas/NhanVien.xsd">
+  <NhanVien MaNV="NV001" MaBP="BP07">
+    <HoTen>Phạm Gia Thắng</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1981-10-01</NgaySinh>
+    <CCCD>048081663742</CCCD>
+    <SoDienThoai>0856650424</SoDienThoai>
+    <Email>thang.pham81@senvang.vn</Email>
+    <DiaChi>142 Lý Thường Kiệt, Phường Gò Vấp, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Quản lý nhà hàng</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2021-10-10</NgayVaoLam>
+    <LuongCoBan>18000000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>2000000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV002" MaBP="BP07">
+    <HoTen>Võ Hoàng Trung</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1994-12-27</NgaySinh>
+    <CCCD>087094745230</CCCD>
+    <SoDienThoai>0394572405</SoDienThoai>
+    <Email>trung.vo94@senvang.vn</Email>
+    <DiaChi>32 Trường Chinh, Phường Thủ Đức, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Trợ lý quản lý</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2021-09-06</NgayVaoLam>
+    <LuongCoBan>12000000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>1000000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV003" MaBP="BP02">
+    <HoTen>Trần Hoàng Bình</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1975-12-04</NgaySinh>
+    <CCCD>075075738321</CCCD>
+    <SoDienThoai>0834443928</SoDienThoai>
+    <Email>binh.tran75@senvang.vn</Email>
+    <DiaChi>221 Lê Văn Sỹ, Phường Gia Định, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Bếp trưởng</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2022-06-10</NgayVaoLam>
+    <LuongCoBan>15000000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>1500000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV004" MaBP="BP02">
+    <HoTen>Bùi Bảo Hân</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1992-11-30</NgaySinh>
+    <CCCD>075192329772</CCCD>
+    <SoDienThoai>0365918704</SoDienThoai>
+    <Email>han.bui92@senvang.vn</Email>
+    <DiaChi>11 Hai Bà Trưng, Phường Thủ Đức, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Bếp phó</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2024-12-17</NgayVaoLam>
+    <LuongCoBan>11000000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>1000000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV005" MaBP="BP02">
+    <HoTen>Võ Thu Dung</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1990-04-26</NgaySinh>
+    <CCCD>079190768619</CCCD>
+    <SoDienThoai>0837213492</SoDienThoai>
+    <Email>dung.vo90@senvang.vn</Email>
+    <DiaChi>63 Cách Mạng Tháng Tám, Phường Tân Bình, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Đầu bếp</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2024-01-16</NgayVaoLam>
+    <LuongCoBan>9000000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>500000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV006" MaBP="BP02">
+    <HoTen>Hoàng Hồng Nhung</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1992-05-25</NgaySinh>
+    <CCCD>079192699670</CCCD>
+    <SoDienThoai>0936098045</SoDienThoai>
+    <Email>nhung.hoang92@senvang.vn</Email>
+    <DiaChi>121 Huỳnh Văn Bánh, Phường Bình Thạnh, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Đầu bếp</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2026-03-31</NgayVaoLam>
+    <LuongCoBan>9300000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>500000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV007" MaBP="BP02">
+    <HoTen>Dương Gia Tuấn</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1990-10-12</NgaySinh>
+    <CCCD>075090013188</CCCD>
+    <SoDienThoai>0377649004</SoDienThoai>
+    <Email>tuan.duong90@senvang.vn</Email>
+    <DiaChi>291 Phan Xích Long, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Đầu bếp</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2024-01-22</NgayVaoLam>
+    <LuongCoBan>9300000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>500000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV008" MaBP="BP02">
+    <HoTen>Lê Kim Vy</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2000-12-05</NgaySinh>
+    <CCCD>052300664026</CCCD>
+    <SoDienThoai>0336403850</SoDienThoai>
+    <Email>vy.le00@senvang.vn</Email>
+    <DiaChi>154 Nguyễn Kiệm, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Phụ bếp</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2024-10-31</NgayVaoLam>
+    <LuongCoBan>6800000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV009" MaBP="BP02">
+    <HoTen>Trần Ngọc Hương</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2004-02-08</NgaySinh>
+    <CCCD>087304579849</CCCD>
+    <SoDienThoai>0374858351</SoDienThoai>
+    <Email>huong.tran04@senvang.vn</Email>
+    <DiaChi>18 Phan Xích Long, Phường Bến Thành, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Phụ bếp</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2026-10-05</NgayVaoLam>
+    <LuongCoBan>6600000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+    <GhiChu>Nhân viên mới, thử việc 2 tháng</GhiChu>
+  </NhanVien>
+  <NhanVien MaNV="NV010" MaBP="BP01">
+    <HoTen>Đỗ Khánh Hương</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1992-09-17</NgaySinh>
+    <CCCD>001192662575</CCCD>
+    <SoDienThoai>0354937557</SoDienThoai>
+    <Email>huong.do92@senvang.vn</Email>
+    <DiaChi>223 Phan Đình Phùng, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Trưởng bộ phận phục vụ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2021-07-05</NgayVaoLam>
+    <LuongCoBan>9000000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>800000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV011" MaBP="BP01">
+    <HoTen>Nguyễn Công Cường</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2003-01-08</NgaySinh>
+    <CCCD>052203596595</CCCD>
+    <SoDienThoai>0794914706</SoDienThoai>
+    <Email>cuong.nguyen03@senvang.vn</Email>
+    <DiaChi>55 Điện Biên Phủ, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên phục vụ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2024-06-15</NgayVaoLam>
+    <LuongCoBan>6400000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV012" MaBP="BP01">
+    <HoTen>Lê Tuấn Lộc</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2001-01-22</NgaySinh>
+    <CCCD>049201217224</CCCD>
+    <SoDienThoai>0868035532</SoDienThoai>
+    <Email>loc.le01@senvang.vn</Email>
+    <DiaChi>159 Hoàng Văn Thụ, Phường Thủ Đức, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên phục vụ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2023-09-25</NgayVaoLam>
+    <LuongCoBan>6900000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV013" MaBP="BP01">
+    <HoTen>Vũ Mỹ Thảo</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2004-07-28</NgaySinh>
+    <CCCD>079304703291</CCCD>
+    <SoDienThoai>0883678993</SoDienThoai>
+    <Email>thao.vu04@senvang.vn</Email>
+    <DiaChi>48 Võ Văn Tần, Phường Thủ Đức, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên phục vụ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2025-08-18</NgayVaoLam>
+    <LuongCoBan>6400000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV014" MaBP="BP01">
+    <HoTen>Nguyễn Công Dũng</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2003-11-15</NgaySinh>
+    <CCCD>094203845162</CCCD>
+    <SoDienThoai>0987757061</SoDienThoai>
+    <Email>dung.nguyen03@senvang.vn</Email>
+    <DiaChi>122 Cách Mạng Tháng Tám, Phường Gò Vấp, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên phục vụ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2023-10-21</NgayVaoLam>
+    <LuongCoBan>6600000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV015" MaBP="BP01">
+    <HoTen>Nguyễn Văn Đạt</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1997-01-07</NgaySinh>
+    <CCCD>052097452568</CCCD>
+    <SoDienThoai>0823953613</SoDienThoai>
+    <Email>dat.nguyen97@senvang.vn</Email>
+    <DiaChi>70 Huỳnh Văn Bánh, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên phục vụ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2025-06-27</NgayVaoLam>
+    <LuongCoBan>6400000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DaNghiViec</TrangThai>
+    <GhiChu>Nghỉ việc từ 16/09/2026 (chuyển công tác)</GhiChu>
+  </NhanVien>
+  <NhanVien MaNV="NV016" MaBP="BP01">
+    <HoTen>Phạm Thanh Ngân</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2004-02-17</NgaySinh>
+    <CCCD>075304125037</CCCD>
+    <SoDienThoai>0822282865</SoDienThoai>
+    <DiaChi>111 Hoàng Văn Thụ, Phường An Khánh, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Phục vụ bán thời gian</ChucVu>
+    <LoaiHinh>BanThoiGian</LoaiHinh>
+    <NgayVaoLam>2022-02-17</NgayVaoLam>
+    <LuongCoBan>0</LuongCoBan>
+    <LuongTheoGio>29000</LuongTheoGio>
+    <PhuCap>0</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV017" MaBP="BP01">
+    <HoTen>Dương Hữu Hiếu</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2006-11-30</NgaySinh>
+    <CCCD>074206890479</CCCD>
+    <SoDienThoai>0374418848</SoDienThoai>
+    <Email>hieu.duong06@senvang.vn</Email>
+    <DiaChi>4 Phan Xích Long, Phường Phú Nhuận, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Phục vụ bán thời gian</ChucVu>
+    <LoaiHinh>BanThoiGian</LoaiHinh>
+    <NgayVaoLam>2024-11-30</NgayVaoLam>
+    <LuongCoBan>0</LuongCoBan>
+    <LuongTheoGio>25000</LuongTheoGio>
+    <PhuCap>0</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV018" MaBP="BP01">
+    <HoTen>Đặng Bảo Mai</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2006-12-08</NgaySinh>
+    <CCCD>091306922143</CCCD>
+    <SoDienThoai>0829144942</SoDienThoai>
+    <DiaChi>54 Hai Bà Trưng, Phường Tân Định, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Phục vụ bán thời gian</ChucVu>
+    <LoaiHinh>BanThoiGian</LoaiHinh>
+    <NgayVaoLam>2024-12-08</NgayVaoLam>
+    <LuongCoBan>0</LuongCoBan>
+    <LuongTheoGio>25000</LuongTheoGio>
+    <PhuCap>0</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV019" MaBP="BP01">
+    <HoTen>Ngô Khánh Hương</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2007-10-28</NgaySinh>
+    <CCCD>074307031132</CCCD>
+    <SoDienThoai>0885338843</SoDienThoai>
+    <Email>huong.ngo07@senvang.vn</Email>
+    <DiaChi>7 Lê Văn Sỹ, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Phục vụ bán thời gian</ChucVu>
+    <LoaiHinh>BanThoiGian</LoaiHinh>
+    <NgayVaoLam>2025-12-14</NgayVaoLam>
+    <LuongCoBan>0</LuongCoBan>
+    <LuongTheoGio>25000</LuongTheoGio>
+    <PhuCap>0</PhuCap>
+    <TrangThai>TamNghi</TrangThai>
+    <GhiChu>Tạm nghỉ từ 24/10/2026 (ôn thi học kỳ)</GhiChu>
+  </NhanVien>
+  <NhanVien MaNV="NV020" MaBP="BP03">
+    <HoTen>Lý Hồng Yến</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1987-02-28</NgaySinh>
+    <CCCD>091187469706</CCCD>
+    <SoDienThoai>0353878307</SoDienThoai>
+    <Email>yen.ly87@senvang.vn</Email>
+    <DiaChi>277 Hoàng Văn Thụ, Phường Phú Nhuận, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Trưởng thu ngân</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2019-11-04</NgayVaoLam>
+    <LuongCoBan>9500000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>700000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV021" MaBP="BP03">
+    <HoTen>Bùi Gia Hùng</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2003-09-20</NgaySinh>
+    <CCCD>079203512535</CCCD>
+    <SoDienThoai>0988555247</SoDienThoai>
+    <Email>hung.bui03@senvang.vn</Email>
+    <DiaChi>54 Phan Đình Phùng, Phường Tân Định, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Thu ngân</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2023-05-11</NgayVaoLam>
+    <LuongCoBan>7400000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV022" MaBP="BP03">
+    <HoTen>Phạm Quốc Lộc</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1997-02-12</NgaySinh>
+    <CCCD>091097391624</CCCD>
+    <SoDienThoai>0334491578</SoDienThoai>
+    <Email>loc.pham97@senvang.vn</Email>
+    <DiaChi>38 Hoàng Văn Thụ, Phường An Khánh, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Thu ngân</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2020-12-01</NgayVaoLam>
+    <LuongCoBan>7500000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV023" MaBP="BP06">
+    <HoTen>Trần Mỹ Giang</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1991-09-11</NgaySinh>
+    <CCCD>038191109691</CCCD>
+    <SoDienThoai>0845224423</SoDienThoai>
+    <Email>giang.tran91@senvang.vn</Email>
+    <DiaChi>14 Nguyễn Văn Trỗi, Phường Tân Bình, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Trưởng quầy pha chế</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2025-03-03</NgayVaoLam>
+    <LuongCoBan>10000000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>700000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV024" MaBP="BP06">
+    <HoTen>Nguyễn Kim Vy</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2000-11-19</NgaySinh>
+    <CCCD>040300025199</CCCD>
+    <SoDienThoai>0814780567</SoDienThoai>
+    <Email>vy.nguyen00@senvang.vn</Email>
+    <DiaChi>70 Nguyễn Kiệm, Phường Phú Nhuận, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên pha chế</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2026-06-03</NgayVaoLam>
+    <LuongCoBan>7500000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV025" MaBP="BP06">
+    <HoTen>Đỗ Thanh Linh</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2004-04-21</NgaySinh>
+    <CCCD>087304349675</CCCD>
+    <SoDienThoai>0906413074</SoDienThoai>
+    <DiaChi>188 Hoàng Văn Thụ, Phường Phú Nhuận, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Pha chế bán thời gian</ChucVu>
+    <LoaiHinh>BanThoiGian</LoaiHinh>
+    <NgayVaoLam>2023-10-15</NgayVaoLam>
+    <LuongCoBan>0</LuongCoBan>
+    <LuongTheoGio>28000</LuongTheoGio>
+    <PhuCap>0</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV026" MaBP="BP04">
+    <HoTen>Nguyễn Đức Khoa</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1981-10-14</NgaySinh>
+    <CCCD>079081871709</CCCD>
+    <SoDienThoai>0945344986</SoDienThoai>
+    <Email>khoa.nguyen81@senvang.vn</Email>
+    <DiaChi>136 Huỳnh Văn Bánh, Phường Chợ Lớn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Trưởng bảo vệ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2022-07-11</NgayVaoLam>
+    <LuongCoBan>7500000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>500000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV027" MaBP="BP04">
+    <HoTen>Nguyễn Công Vinh</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1990-08-27</NgaySinh>
+    <CCCD>040090321441</CCCD>
+    <SoDienThoai>0391627908</SoDienThoai>
+    <Email>vinh.nguyen90@senvang.vn</Email>
+    <DiaChi>250 Nguyễn Trãi, Phường Tân Định, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên bảo vệ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2023-06-16</NgayVaoLam>
+    <LuongCoBan>6700000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV028" MaBP="BP04">
+    <HoTen>Đỗ Thành Cường</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1986-07-09</NgaySinh>
+    <CCCD>049086959442</CCCD>
+    <SoDienThoai>0397229043</SoDienThoai>
+    <Email>cuong.do86@senvang.vn</Email>
+    <DiaChi>250 Phan Xích Long, Phường Chợ Lớn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên bảo vệ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2023-07-10</NgayVaoLam>
+    <LuongCoBan>6800000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV029" MaBP="BP04">
+    <HoTen>Dương Hữu Đạt</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1998-03-20</NgaySinh>
+    <CCCD>052098650041</CCCD>
+    <SoDienThoai>0341597019</SoDienThoai>
+    <Email>dat.duong98@senvang.vn</Email>
+    <DiaChi>38 Hoàng Văn Thụ, Phường Bình Tây, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên bảo vệ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2025-06-24</NgayVaoLam>
+    <LuongCoBan>6900000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV030" MaBP="BP05">
+    <HoTen>Phan Thị Lan</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1978-11-17</NgaySinh>
+    <CCCD>074178315628</CCCD>
+    <SoDienThoai>0919036066</SoDienThoai>
+    <Email>lan.phan78@senvang.vn</Email>
+    <DiaChi>120 Lê Văn Sỹ, Phường Tân Định, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên tạp vụ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2021-10-18</NgayVaoLam>
+    <LuongCoBan>5500000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>200000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV031" MaBP="BP05">
+    <HoTen>Trần Khánh Xuân</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1987-04-10</NgaySinh>
+    <CCCD>074187358543</CCCD>
+    <SoDienThoai>0343053018</SoDienThoai>
+    <Email>xuan.tran87@senvang.vn</Email>
+    <DiaChi>78 Lý Thường Kiệt, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên tạp vụ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2022-01-26</NgayVaoLam>
+    <LuongCoBan>5500000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>200000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV032" MaBP="BP05">
+    <HoTen>Dương Tuấn Khang</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1996-03-27</NgaySinh>
+    <CCCD>074096416875</CCCD>
+    <SoDienThoai>0838074096</SoDienThoai>
+    <Email>khang.duong96@senvang.vn</Email>
+    <DiaChi>93 Lý Thường Kiệt, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên tạp vụ</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2022-12-15</NgayVaoLam>
+    <LuongCoBan>5800000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>200000</PhuCap>
+    <TrangThai>TamNghi</TrangThai>
+    <GhiChu>Tạm nghỉ từ 24/10/2026 (việc gia đình)</GhiChu>
+  </NhanVien>
+  <NhanVien MaNV="NV033" MaBP="BP08">
+    <HoTen>Nguyễn Thanh Yến</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1994-06-13</NgaySinh>
+    <CCCD>048194285241</CCCD>
+    <SoDienThoai>0382062369</SoDienThoai>
+    <Email>yen.nguyen94@senvang.vn</Email>
+    <DiaChi>55 Điện Biên Phủ, Phường Bến Thành, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Trưởng nhóm tiệc &amp; sự kiện</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2021-12-29</NgayVaoLam>
+    <LuongCoBan>10800000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>800000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV034" MaBP="BP08">
+    <HoTen>Đỗ Kim Hương</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2003-10-18</NgaySinh>
+    <CCCD>091303364653</CCCD>
+    <SoDienThoai>0357521054</SoDienThoai>
+    <Email>huong.do03@senvang.vn</Email>
+    <DiaChi>162 Nguyễn Trãi, Phường Tân Bình, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên điều phối tiệc</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2026-05-04</NgayVaoLam>
+    <LuongCoBan>7900000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>400000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV035" MaBP="BP08">
+    <HoTen>Lý Hoàng Hùng</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2005-09-08</NgaySinh>
+    <CCCD>080205265295</CCCD>
+    <SoDienThoai>0788257823</SoDienThoai>
+    <DiaChi>235 Phan Xích Long, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Phục vụ tiệc bán thời gian</ChucVu>
+    <LoaiHinh>BanThoiGian</LoaiHinh>
+    <NgayVaoLam>2025-06-21</NgayVaoLam>
+    <LuongCoBan>0</LuongCoBan>
+    <LuongTheoGio>31000</LuongTheoGio>
+    <PhuCap>0</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV036" MaBP="BP01">
+    <HoTen>Trần Phương Mai</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2005-11-13</NgaySinh>
+    <CCCD>079305498443</CCCD>
+    <SoDienThoai>0909433818</SoDienThoai>
+    <Email>mai.tran05@senvang.vn</Email>
+    <DiaChi>281 Nguyễn Văn Trỗi, Phường Tân Bình, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên đón tiếp (Hostess)</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2023-11-13</NgayVaoLam>
+    <LuongCoBan>7100000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>350000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV037" MaBP="BP01">
+    <HoTen>Hồ Ngọc Uyên</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>2005-08-31</NgaySinh>
+    <CCCD>040305304947</CCCD>
+    <SoDienThoai>0828306800</SoDienThoai>
+    <Email>uyen.ho05@senvang.vn</Email>
+    <DiaChi>189 Võ Văn Tần, Phường Bình Thạnh, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Phục vụ bàn cao điểm</ChucVu>
+    <LoaiHinh>BanThoiGian</LoaiHinh>
+    <NgayVaoLam>2025-02-11</NgayVaoLam>
+    <LuongCoBan>0</LuongCoBan>
+    <LuongTheoGio>28000</LuongTheoGio>
+    <PhuCap>0</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV038" MaBP="BP02">
+    <HoTen>Nguyễn Thành Khang</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1996-12-04</NgaySinh>
+    <CCCD>040096574976</CCCD>
+    <SoDienThoai>0889434881</SoDienThoai>
+    <Email>khang.nguyen96@senvang.vn</Email>
+    <DiaChi>69 Hoàng Văn Thụ, Phường Bình Tây, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Đầu bếp bếp bánh &amp; tráng miệng</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2021-02-27</NgayVaoLam>
+    <LuongCoBan>8600000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>450000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV039" MaBP="BP02">
+    <HoTen>Nguyễn Bảo Diệp</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1994-06-08</NgaySinh>
+    <CCCD>048194584008</CCCD>
+    <SoDienThoai>0342936240</SoDienThoai>
+    <Email>diep.nguyen94@senvang.vn</Email>
+    <DiaChi>191 Võ Văn Tần, Phường Chợ Lớn, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Phụ bếp sơ chế</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2026-04-11</NgayVaoLam>
+    <LuongCoBan>7000000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>300000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+  <NhanVien MaNV="NV040" MaBP="BP06">
+    <HoTen>Phạm Thu Quỳnh</HoTen>
+    <GioiTinh>Nu</GioiTinh>
+    <NgaySinh>1998-08-17</NgaySinh>
+    <CCCD>079198130858</CCCD>
+    <SoDienThoai>0817261922</SoDienThoai>
+    <Email>quynh.pham98@senvang.vn</Email>
+    <DiaChi>30 Hoàng Văn Thụ, Phường Phú Nhuận, TP. Hồ Chí Minh</DiaChi>
+    <ChucVu>Nhân viên pha chế (Bartender)</ChucVu>
+    <LoaiHinh>ToanThoiGian</LoaiHinh>
+    <NgayVaoLam>2022-10-31</NgayVaoLam>
+    <LuongCoBan>8100000</LuongCoBan>
+    <LuongTheoGio>0</LuongTheoGio>
+    <PhuCap>400000</PhuCap>
+    <TrangThai>DangLam</TrangThai>
+  </NhanVien>
+</DanhSachNhanVien>

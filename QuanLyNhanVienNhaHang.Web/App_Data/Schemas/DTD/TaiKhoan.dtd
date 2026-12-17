@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TaiKhoan.dtd - DTD (Document Type Definition) cho Data/TaiKhoan.xml (tài khoản đăng nhập, phân quyền).
+
+  Tương đương về CẤU TRÚC với lược đồ Schemas/TaiKhoan.xsd:
+    xs:sequence → dấu phẩy (đúng thứ tự); minOccurs="0" → ?; maxOccurs="unbounded" → *;
+    use="required" → #REQUIRED.
+    @TenDangNhap là khóa chính nhưng khai báo CDATA (không phải ID): mẫu [a-z0-9_.]{3,30} cho phép
+    bắt đầu bằng chữ số (ví dụ "2024nv"), trong khi giá trị ID bắt buộc là một XML Name.
+
+  DTD so với XSD - vì sao ứng dụng kiểm tra dữ liệu bằng XSD trước MỌI lần ghi file:
+    • DTD chỉ mô tả cấu trúc; mọi nội dung đều là chuỗi. DTD không biểu diễn được kiểu dữ liệu,
+      mẫu (pattern), miền giá trị, độ dài hay danh mục giá trị cho nội dung phần tử.
+    • DTD không có xs:key: tính duy nhất của @TenDangNhap chỉ được XSD bảo đảm (xs:key KhoaTaiKhoan).
+    • DTD không hiểu không gian tên: xmlns:xsi được khai báo như thuộc tính thường.
+  DTD chỉ dùng để đối chiếu trong màn hình "Công cụ XML" (CongCuXmlBUS.KiemTraDtd).
+
+  Ràng buộc của XSD mà DTD này KHÔNG diễn đạt được:
+    • @TenDangNhap khớp [a-z0-9_.]{3,30} và duy nhất; HoTen 2..50 chữ cái.
+    • VaiTro ∈ {QuanTri, QuanLy, KeToan}; MatKhauHash, Muoi kiểu xs:base64Binary; HoatDong kiểu xs:boolean.
+    • MaNV khớp NV[0-9]{3,6}; LanDangNhapCuoi kiểu xs:dateTime.
+-->
+
+<!ELEMENT DanhSachTaiKhoan (TaiKhoan*)>
+<!ATTLIST DanhSachTaiKhoan
+  xmlns:xsi                     CDATA #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation CDATA #IMPLIED>
+
+<!ELEMENT TaiKhoan (HoTen, VaiTro, MatKhauHash, Muoi, HoatDong, MaNV?, LanDangNhapCuoi?)>
+<!ATTLIST TaiKhoan
+  TenDangNhap CDATA #REQUIRED>
+
+<!ELEMENT HoTen           (#PCDATA)>
+<!ELEMENT VaiTro          (#PCDATA)>
+<!ELEMENT MatKhauHash     (#PCDATA)>
+<!ELEMENT Muoi            (#PCDATA)>
+<!ELEMENT HoatDong        (#PCDATA)>
+<!ELEMENT MaNV            (#PCDATA)>
+<!ELEMENT LanDangNhapCuoi (#PCDATA)>

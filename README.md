@@ -1,74 +1,96 @@
-# Quản lý nhân viên nhà hàng quy mô vừa và nhỏ
+# Hệ thống Quản lý Nhân viên Nhà hàng Sen Vàng (WinForms + ASP.NET Core MVC Web + SQL Server ADO.NET + XML)
 
-Ứng dụng Windows Forms (C#, .NET Framework 4.8) quản lý nhân sự cho một nhà hàng: nhân viên, bộ phận, ca làm, phân ca, chấm công, tính lương và thống kê. **Toàn bộ dữ liệu lưu trong các file XML**; mọi thao tác thêm, sửa, xóa, tìm kiếm thực hiện trực tiếp trên XML (DOM + XPath) và luôn được kiểm tra bằng lược đồ XSD trước khi ghi.
+> **Học phần Công nghệ XML (`126CNX01_CS2_304`)**  
+> **Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng (UTE) · Khoa Công nghệ số**
 
-Luồng nghiệp vụ: **Nhân viên → Phân ca → Chấm công → Tính lương → Thống kê → Lưu trữ XML**.
+Dự án xây dựng hoàn chỉnh hệ thống quản lý nhân sự nhà hàng theo quy mô vừa và nhỏ, bảo toàn 100% phiên bản **Windows Forms (.NET Framework 4.8)** lưu trữ thuần XML gốc và phát triển nâng cấp song song ứng dụng **Web ASP.NET Core MVC (.NET 10)** kết hợp **SQL Server (ADO.NET)** với đầy đủ kỹ thuật **XML, XSD, DTD, XPath 1.0, LINQ to XML, XSLT 1.0, FOR XML AUTO, DataSet.ReadXml** và **Đồng bộ 2 CSDL SQL Server qua XML trung gian**.
 
-![Màn hình tổng quan](docs/hinh/man-hinh/tong-quan.png)
+---
 
-## Chức năng
+## Nhóm sinh viên thực hiện (Chia đều 3 thành viên: 33,34% / 33,33% / 33,33%)
 
-| Phân hệ | Nội dung |
+| MSSV | Họ và tên | Vai trò | Tỉ lệ | Phần việc phụ trách chính |
+|---|---|---|---|---|
+| `23115053122139` | **Trần Thanh Tài** | Nhóm trưởng | **33,34%** | Kiến trúc Solution song song WinForms + Web MVC (`.NET 10`), tầng SQL Server ADO.NET 2 CSDL (`Primary`, `BranchSync`, tự mở rộng dữ liệu theo ngày); Phân hệ Nhân viên, Bộ phận, Live Search AJAX không dấu (`/NhanVien/TimKiemNhanh`), xuất XML/HTML/Excel lọc; Phân hệ Tiền lương (`LuongWebService`, khớp 10/2026 `39` NV – `288.061.412 đ`), Phiếu & Bảng lương XSLT; GitHub, đóng gói nộp bài & Video Demo HD |
+| `23115141122125` | **Nguyễn Thiện Tới** | Thành viên | **33,33%** | Phân tích thiết kế hệ thống, mô hình `8 XML + 9 XSD + 8 DTD + 9 XSLT`; Phân hệ Ca làm (biểu đồ trục thời gian 24 giờ, ca qua đêm `+1`) & Phân ca tuần/hàng loạt 7 quy tắc + khóa đồng thời (`SemaphoreSlim` + `SERIALIZABLE SQL`); Phân hệ Chấm công 3 tab (`Theo ngày` + `Vào ngay`/`Ra ngay`, `Tổng hợp tháng`, `Bảng công tháng` ký hiệu) & Chương 1–3 báo cáo UTE |
+| `2415053122133` | **Trần Công Sơn** | Thành viên | **33,33%** | Trung tâm XML (`XmlMirrorService`, CRUD `CaLam.xml`, Trình xem/sửa **34 tệp** kiểm tra XSD kèm Dòng/Cột, Nhập XML→SQL, `20` XPath 1.0 + Whitelist bảo mật, `FOR XML AUTO`, `DataSet.ReadXml`, Đồng bộ 2 CSDL SQL qua XML), Thống kê `LINQ to XML`, Cookie Auth RBAC HTTP `403`, Sao lưu/Phục hồi `.ZIP`, Responsive Mobile, bộ test `43/43 ĐẠT`, 20 ảnh thực tế & Chương 4–5 báo cáo UTE |
+
+---
+
+## Giao diện vận hành thực tế (Phiên bản Web ASP.NET Core MVC)
+
+| Tổng quan vận hành (tự mở rộng theo ngày thực tế) | Tìm kiếm không dấu Live Search AJAX & Xuất XML lọc |
 |---|---|
-| Nhân viên | Thêm, sửa, xóa, xem hồ sơ; tìm kiếm không dấu khi gõ; lọc theo bộ phận, trạng thái, loại hình; kiểm tra CCCD, số điện thoại, email, tuổi lao động, lương tối thiểu vùng; xuất danh sách ra HTML/Excel |
-| Bộ phận | Phục vụ, Bếp, Thu ngân, Bảo vệ, Tạp vụ, Pha chế, Quản lý; chọn trưởng bộ phận; chặn xóa bộ phận còn nhân viên |
-| Ca làm | Ca sáng, chiều, tối (có ca qua đêm), định biên tối đa, hệ số phụ cấp ca đêm, biểu đồ 24 giờ |
-| Phân ca | Lịch tuần dạng lưới nhân viên × ngày, phân ca từng ô hoặc hàng loạt; 7 quy tắc kiểm tra (nhân viên phải đang làm, ca tồn tại, không trước ngày vào làm, tháng chưa chốt lương, không phân trùng ca, không trùng giờ kể cả ca qua đêm, không vượt định biên) |
-| Chấm công | Giờ vào/ra, tự xác định đi muộn, về sớm, tăng ca (làm tròn 0,5 giờ), nghỉ có phép/không phép; xem trước kết quả trước khi lưu; tổng hợp và bảng chấm công tháng dạng ký hiệu |
-| Tính lương | Ngày công, tăng ca (×1,5 ngày thường, ×2 Chủ nhật, ×3 ngày lễ), phụ cấp, phụ cấp ca đêm, thưởng chuyên cần, phạt, bảo hiểm 10,5%; vòng đời Tạm tính → Đã chốt → Đã thanh toán; giải thích cách tính từng nhân viên; phiếu lương, bảng lương HTML/Excel |
-| Thống kê | Số lượng nhân viên theo bộ phận/tình trạng/giới tính/loại hình/độ tuổi; tình hình đi làm; tổng giờ làm; quỹ lương và xu hướng 6 tháng (LINQ to XML) |
-| Công cụ XML | Xem/sửa file XML có tô màu và kiểm tra XSD trước khi lưu; chạy XPath (20 câu mẫu); kiểm tra hợp lệ theo XSD hoặc DTD (báo dòng, cột); áp dụng XSLT |
-| Cài đặt | Thông tin nhà hàng, quy định chấm công – lương, ngày lễ, tài khoản và phân quyền, sao lưu – phục hồi, tạo lại dữ liệu mẫu |
+| ![Tổng quan Web](QuanLyNhanVienNhaHang.Web/docs/screenshots/02_tong_quan_laptop.png) | ![Live Search Nhân viên](QuanLyNhanVienNhaHang.Web/docs/screenshots/03_nhan_vien_loc_nguyen_bp01.png) |
 
-## Kỹ thuật XML
+| Biểu đồ Ca làm 24h & Ca qua đêm (`+1`) | Tổng hợp Chấm công tháng (3 tab đầy đủ) |
+|---|---|
+| ![Biểu đồ 24h Ca làm](QuanLyNhanVienNhaHang.Web/docs/screenshots/18_ca_lam_bieu_do_24h.png) | ![Tổng hợp chấm công](QuanLyNhanVienNhaHang.Web/docs/screenshots/19_cham_cong_tong_hop_thang.png) |
 
-- **DOM + XPath** (`XmlDocument`, `SelectNodes`) cho CRUD qua lớp tổng quát `XmlRepository<T>`; truy vấn khoảng ngày bằng `number(translate(@Ngay,'-',''))`, chống chèn XPath bằng `concat()`.
-- **XSD**: 8 lược đồ + `KieuChung.xsd` dùng chung (`xs:include`), ràng buộc `xs:pattern`, `xs:enumeration`, `xs:key`, `xs:unique` (kể cả khóa ghép `MaNV + MaCa + Ngay`). Mọi lần ghi đều kiểm tra lược đồ; dữ liệu sai bị từ chối và file không đổi.
-- **DTD** tương đương cho từng file (`Schemas\DTD`) để đối chiếu và kiểm tra minh họa.
-- **Ghi an toàn**: ghi file tạm → `File.Replace` (giữ `.bak`) → không bao giờ để file XML dở dang; bộ đệm tự nạp lại khi file bị sửa từ bên ngoài.
-- **LINQ to XML** (`XDocument`) cho thống kê.
-- **XSLT 1.0** (`XslCompiledTransform`): phiếu lương, bảng lương (nhóm Muenchian), danh sách nhân viên (`document()`), bảng chấm công, lịch phân ca, xuất Excel SpreadsheetML.
+| Xem 34 tệp & Sửa XML kiểm tra XSD theo Dòng/Cột | Đồng bộ 2 CSDL SQL Server qua XML (`NV201` 3/3 nơi) |
+|---|---|
+| ![Sửa XML 34 tệp](QuanLyNhanVienNhaHang.Web/docs/screenshots/20_xml_xem_sua_33_tep_loi_xsd.png) | ![Đồng bộ 2 CSDL](QuanLyNhanVienNhaHang.Web/docs/screenshots/12_dong_bo_2_csdl_lan1_nv201.png) |
 
-## Cài đặt và chạy
+---
 
-1. Visual Studio 2022 với workload **.NET desktop development** (Windows 10/11 đã có .NET Framework 4.8).
-2. Mở `QuanLyNhanVienNhaHang.sln`, nhấn **F5**. Các thư mục `Data`, `Schemas`, `Reports` được chép cạnh file `.exe`.
-3. Đăng nhập bằng tài khoản mẫu:
+## Chức năng nghiệp vụ & Kỹ thuật XML đã hoàn thiện
 
-| Tài khoản | Mật khẩu | Vai trò |
-|---|---|---|
-| `admin` | `admin123` | Quản trị – toàn quyền |
-| `quanly` | `quanly123` | Quản lý – nhân sự, ca, chấm công, thống kê, công cụ XML |
-| `ketoan` | `ketoan123` | Kế toán – bảng lương, thống kê, xem chấm công |
+| Phân hệ / Kỹ thuật | Mô tả triển khai xác thực |
+|---|---|
+| **Nhân sự & Bộ phận** | CRUD đầy đủ, kiểm tra CCCD 12 số, SĐT di động, tuổi lao động $\ge 15$, lương tối thiểu vùng 5.310.000 đ; Live Search AJAX không dấu (`/NhanVien/TimKiemNhanh`) tự đồng bộ link tải XML/HTML/Excel; chặn xóa NV đã chấm công / BP còn nhân viên |
+| **Ca làm & Phân ca tuần** | Biểu đồ 24 giờ tương tác (tách 2 đoạn cho ca qua đêm `22:00–06:00`); lịch tuần & phân hàng loạt kiểm tra 7 quy tắc; khóa đồng thời `SemaphoreSlim` + `SERIALIZABLE WITH (UPDLOCK, HOLDLOCK)` chống 2 quản lý phân vượt định biên |
+| **Chấm công 3 tab** | **Theo ngày** (có nút bấm nhanh *Vào ngay* / *Ra ngay* hôm nay, tự tính đi muộn, về sớm, tăng ca làm tròn 0,5h); **Tổng hợp tháng** (`DongTongHopChamCong`); **Bảng công tháng** ký hiệu `X / M / S / MS / P / K`; khóa sửa khi Kế toán hoặc kỳ lương đã chốt |
+| **Tiền lương & XSLT** | Vòng đời *Tạm tính → Đã chốt → Đã thanh toán*; chỉ Quản trị được mở khóa; khớp 100% kỳ chuẩn `10/2026` (**39 NV – 288.061.412 đ**); xuất Phiếu lương, Bảng lương (nhóm Muenchian), Excel SpreadsheetML bằng `XslCompiledTransform` |
+| **XML & ADO.NET chuyên sâu** | - Sửa trực tiếp `CaLam.xml` (LINQ to XML + `CaLam.xsd`, tách biệt thao tác XML với SQL)<br>- **Trình xem 34 tệp** (`8 XML · 9 XSD · 8 DTD · 9 XSLT`) & sửa trực tiếp 8 tệp XML dữ liệu kiểm tra XSD kèm **Dòng/Cột** (giữ `.bak`, tự hoàn tác nếu lỗi khóa ngoại SQL)<br>- Nhập XML → SQL báo Thêm mới / Cập nhật / Bỏ qua-lỗi; Live Search xem trước XML trích từ SQL (`/Xml/LocSqlNhanh`)<br>- **20 câu mẫu XPath 1.0**, kiểm tra 8 XSD & 8 DTD, Whitelist chặn Path Traversal, tắt DTD chống XXE<br>- `FOR XML AUTO, ELEMENTS`, `DataSet.ReadXml`, **Đồng bộ 2 CSDL SQL (`BranchSync ↔ XML ↔ Primary`)** có hậu kiểm 3 nơi, phát hiện trùng lần 2 & giả lập mất kết nối SQL |
+| **Bảo mật & Phân quyền** | Cookie Authentication độc lập từng phiên (`QLNV.SenVang.WebAuth`), băm mật khẩu `PBKDF2-SHA256` kèm muối 16 byte, bộ lọc `[YeuCauQuyen]` trả mã HTTP `403` phía máy chủ |
 
-Dữ liệu mẫu (32 nhân viên, 7 bộ phận, 3 ca, chấm công và lương 3 tháng gần nhất) được sinh theo ngày hiện tại. Khi chạy chương trình vào thời điểm sau đó, vào **Cài đặt → Sao lưu & dữ liệu → Tạo lại dữ liệu mẫu** để có lịch phân ca, chấm công đến đúng ngày hôm nay (hệ thống sao lưu trước khi tạo lại). Nếu thư mục `Data` trống, chương trình tự tạo dữ liệu mẫu khi khởi động.
+---
 
-## Cấu trúc thư mục
+## Cấu trúc thư mục Solution
 
-```
+```text
 QuanLyNhanVienNhaHang.sln
-QuanLyNhanVienNhaHang/
-├── DTO/        Lớp dữ liệu, enum, view model
-├── DAL/        XmlDataContext (nạp, kiểm tra XSD, ghi an toàn), XmlRepository<T>, các DAL theo file
-├── BUS/        Quy tắc nghiệp vụ: nhân viên, phân ca, chấm công, lương, thống kê, báo cáo, sao lưu, công cụ XML
-├── GUI/        FrmMain, đăng nhập, hộp thoại, theme; Controls/ (nút bo góc, thẻ số liệu, thanh tab...); ManHinh/ (10 màn hình)
-├── Data/       NhanVien.xml, BoPhan.xml, CaLam.xml, PhanCa.xml, ChamCong.xml, Luong.xml, TaiKhoan.xml, CauHinh.xml
-├── Schemas/    *.xsd (+ DTD/*.dtd)
-└── Reports/    *.xslt (báo cáo HTML và Excel)
-tools/          KiemTraBuild.ps1, TaoCsproj.ps1, KiemThu.ps1, ChupManHinh.ps1, XuatSoDo.ps1, TaoIcon.ps1
-docs/           Báo cáo Word/PDF, sơ đồ, ảnh màn hình, kết quả kiểm thử
+├── QuanLyNhanVienNhaHang/              # Bản WinForms (.NET Framework 4.8) nguyên vẹn
+│   ├── DTO/ BUS/ DAL/ GUI/             # Tái sử dụng DTO, QuyTac, TepXml sang bản Web
+│   ├── Data/                           # 8 tệp XML mẫu gốc
+│   ├── Schemas/                        # KieuChung.xsd + 8 XSD + DTD/*.dtd
+│   └── Reports/                        # Bộ *.xslt
+├── QuanLyNhanVienNhaHang.Web/          # Bản Web ASP.NET Core MVC (.NET 10) hoàn thiện
+│   ├── Controllers/ Services/ Models/  # Cookie Auth, ADO.NET SQL, LINQ to XML, XSLT, XPath
+│   ├── Data/                           # SqlConnectionFactory, WebDatabaseInitializer, WebStoragePaths
+│   ├── Views/ wwwroot/                 # Razor Responsive UI + Live Search AJAX (site.js)
+│   ├── App_Data/                       # Bản sao cô lập XML/XSD/DTD/XSLT & 2 CSDL LocalDB tự khởi tạo
+│   ├── tests/ChayKiemThuWeb.ps1        # Bộ kiểm thử tự động 43 kịch bản HTTP + LocalDB cô lập
+│   └── docs/                           # Báo cáo chuẩn UTE (.docx), bảng phân công 50/50, 20 ảnh & video script
+├── Database/                           # Script SQL & LocalDB mẫu WinForms
+├── docs/ & tools/                      # Báo cáo & công cụ kiểm thử WinForms
+└── README.md & .gitignore
 ```
 
-## Kiểm thử
+---
 
-`tools\KiemThu.ps1` chạy 30 tình huống trên một bản sao dữ liệu mẫu (thêm/sửa/xóa, dữ liệu sai bị XSD hoặc nghiệp vụ chặn, phân ca trùng giờ, ca qua đêm, tính lương đối chiếu số tính tay, khóa tháng, sao lưu – phục hồi, XPath, XSLT, DTD):
+## Cài đặt, Chạy chương trình (F5) & Kiểm thử
 
-```bash
-powershell -ExecutionPolicy Bypass -File tools\KiemThu.ps1 -AppDir QuanLyNhanVienNhaHang\bin\Debug
+### 1. Chạy ứng dụng Web (Khuyến nghị)
+1. Mở `QuanLyNhanVienNhaHang.sln` bằng **Visual Studio 2022/2026** (có sẵn **.NET 10 SDK** và **SQL Server Express LocalDB**).
+2. Nhấp chuột phải vào **`QuanLyNhanVienNhaHang.Web`** → chọn **Set as Startup Project** → chọn hồ sơ **`http`**.
+3. Nhấn **F5** để khởi chạy tại `http://localhost:5188`. Hệ thống tự động tạo `App_Data\`, gắn 2 CSDL LocalDB, mở rộng dữ liệu mẫu đến đúng ngày hiện tại mà giữ nguyên mốc `10/2026`.
+
+| Tài khoản mẫu | Mật khẩu | Vai trò & Quyền hạn |
+|---|---|---|
+| `admin` | `admin123` | Quản trị viên — toàn quyền, mở khóa kỳ lương, quản lý tài khoản & sao lưu `.ZIP` |
+| `quanly` | `quanly123` | Quản lý nhà hàng — nhân sự, bộ phận, ca làm, phân ca, chấm công, công cụ XML (chặn HTTP 403 Lương/Quản trị) |
+| `ketoan` | `ketoan123` | Kế toán — tính/chốt/thanh toán bảng lương, thống kê, chỉ xem chấm công (chặn HTTP 403 khi ghi công/Nhân sự/XML) |
+
+### 2. Chạy bộ kiểm thử tự động (43 / 43 kịch bản ĐẠT)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\QuanLyNhanVienNhaHang.Web\tests\ChayKiemThuWeb.ps1
 ```
+Kết quả mới nhất được xuất ra `QuanLyNhanVienNhaHang.Web/docs/kiem-thu-web.json` (**43 / 43 kịch bản ĐẠT** gồm `TC01..TC30` và `WEB01..WEB13`).
 
-Kết quả được ghi vào `docs\kiem-thu.json` và đưa vào chương 4 của báo cáo.
+---
 
-## Báo cáo
+## Cấu trúc nhánh Git của kho lưu trữ
 
-`docs\BaoCao_QuanLyNhanVienNhaHang.docx` (và bản `.pdf`): cơ sở lý thuyết XML, phân tích – thiết kế (sơ đồ luồng, kiến trúc, mô hình dữ liệu, cây XML, lược đồ XSD), cài đặt, giao diện, kiểm thử. Bộ sinh báo cáo nằm trong `docs\bao-cao-src` (`node tao-bao-cao.js`).
+- **`main`**: Nhánh chính đã tích hợp đầy đủ bản nâng cấp **Web ASP.NET Core MVC + SQL Server ADO.NET + XML chuyên sâu** (giữ nguyên song song mã nguồn WinForms gốc không thay đổi), kèm bộ kiểm thử `43/43`, `20` ảnh thực tế, Báo cáo chuẩn UTE & Bảng phân công 3 thành viên chia đều.
+- **`final-web-xml-hoan-thien`**: Nhánh phát triển hoàn thiện trước khi merge chính thức vào `main`.

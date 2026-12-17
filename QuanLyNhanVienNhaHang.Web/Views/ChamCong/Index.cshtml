@@ -1,0 +1,173 @@
+@model ChamCongNgayViewModel
+@{
+    ViewData["Title"] = "Chấm công theo ngày";
+    ViewData["Subtitle"] = $"Ngày {Model.Ngay:dd/MM/yyyy} · Tự tính đi muộn, về sớm, ca qua đêm & tăng ca (làm tròn 0,5h)";
+    string curDay = Model.Ngay.ToString("yyyy-MM-dd");
+}
+
+<div class="subtabs">
+    <a asp-action="Index" asp-route-ngay="@curDay" class="subtab active">Chấm công theo ngày</a>
+    <a asp-action="TongHopThang" asp-route-thang="@Model.Ngay.Month" asp-route-nam="@Model.Ngay.Year" asp-route-maBP="@Model.MaBP" class="subtab">Tổng hợp tháng</a>
+    <a asp-action="BangThang" asp-route-thang="@Model.Ngay.Month" asp-route-nam="@Model.Ngay.Year" asp-route-maBP="@Model.MaBP" class="subtab">Bảng công tháng (Ký hiệu X/M/S/MS/P/K)</a>
+</div>
+
+@if (!Model.CoQuyenSua)
+{
+    <div class="alert alert-info">
+        <strong>Quyền của kế toán.</strong> Bạn có thể tra cứu và in bảng công tháng. Liên hệ quản lý nếu cần điều chỉnh giờ làm.
+    </div>
+}
+else if (Model.ThangDaKhoa)
+{
+    <div class="alert alert-warning">
+        <strong>Tháng @Model.Ngay.ToString("MM/yyyy") đã chốt bảng lương:</strong> Để điều chỉnh giờ làm, hãy liên hệ quản trị viên mở lại kỳ lương.
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <form method="get" asp-action="Index" class="filter-bar" style="margin:0;flex:1;">
+            <input type="date" name="ngay" value="@curDay" class="form-control" />
+            <select name="maCa" class="form-control">
+                <option value="">-- Tất cả ca --</option>
+                @foreach (var ca in Model.DanhSachCaLam)
+                {
+                    <option value="@ca.MaCa" selected="@(string.Equals(Model.MaCa, ca.MaCa, StringComparison.OrdinalIgnoreCase))">@ca.TenCa (@ca.KhungGio)</option>
+                }
+            </select>
+            <select name="maBP" class="form-control">
+                <option value="">-- Tất cả bộ phận --</option>
+                @foreach (var bp in Model.DanhSachBoPhan)
+                {
+                    <option value="@bp.MaBP" selected="@(string.Equals(Model.MaBP, bp.MaBP, StringComparison.OrdinalIgnoreCase))">@bp.TenBoPhan</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-sql">Xem ngày</button>
+        </form>
+
+        @if (Model.CoQuyenSua && !Model.ThangDaKhoa)
+        {
+            <form asp-action="DienDungGio" method="post" style="margin:0;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ngayQuayLai" value="@curDay" />
+                <input type="hidden" name="maCaLoc" value="@Model.MaCa" />
+                <input type="hidden" name="maBPLoc" value="@Model.MaBP" />
+                <button type="submit" class="btn btn-success">Điền "Đúng giờ" cho ca đã kết thúc</button>
+            </form>
+        }
+    </div>
+
+    @if (Model.DanhSachChamCong.Count == 0)
+    {
+        <div class="empty-state">
+            <h4>Ngày @Model.Ngay.ToString("dd/MM/yyyy") chưa có ca phân công nào</h4>
+            <p>Hãy chuyển sang ngày khác hoặc phân ca trước khi chấm công.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nhân viên</th>
+                        <th>Ca làm</th>
+                        <th>Trạng thái</th>
+                        <th class="num">Giờ làm / tăng ca</th>
+                        <th>Chấm công / Cập nhật</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.DanhSachChamCong)
+                    {
+                        string cls = !d.DaChamCong ? "badge-slate"
+                            : d.TrangThai == TrangThaiChamCong.DungGio ? "badge-green"
+                            : d.TrangThai.Value.LaCoMat() ? "badge-amber" : "badge-red";
+                        <tr>
+                            <td>
+                                <div style="font-weight:700;">@d.HoTen</div>
+                                <div style="font-size:11.5px;color:var(--text-muted);">@d.MaNV · @d.TenBoPhan · @d.MaPC</div>
+                            </td>
+                            <td>
+                                <span class="shift-chip" style="background:@d.MauCa;">@d.TenCa</span>
+                                <div style="font-size:11.5px;color:var(--text-muted);">@d.KhungGio</div>
+                            </td>
+                            <td>
+                                <span class="badge @cls">@d.TenTrangThai</span>
+                                @if (d.SoPhutMuon > 0) { <div style="font-size:11.5px;color:var(--red);">Muộn @d.SoPhutMuon phút</div> }
+                                @if (d.SoPhutVeSom > 0) { <div style="font-size:11.5px;color:var(--amber);">Về sớm @d.SoPhutVeSom phút</div> }
+                            </td>
+                            <td class="num">
+                                <strong>@DinhDang.So(d.SoGioLam)h</strong>
+                                @if (d.SoGioTangCa > 0) { <div style="font-size:11.5px;color:var(--blue);">+@DinhDang.So(d.SoGioTangCa)h tăng ca</div> }
+                            </td>
+                            <td>
+                                @if (Model.CoQuyenSua)
+                                {
+                                    <form asp-action="GhiNhan" method="post" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="maPC" value="@d.MaPC" />
+                                        <input type="hidden" name="ngayQuayLai" value="@curDay" />
+                                        <input type="hidden" name="maCaLoc" value="@Model.MaCa" />
+                                        <input type="hidden" name="maBPLoc" value="@Model.MaBP" />
+
+                                        <input type="text" name="gioVao" value="@d.GioVaoText" placeholder="Vào HH:mm" class="form-control" style="width:76px;padding:4px 7px;" />
+                                        <input type="text" name="gioRa" value="@d.GioRaText" placeholder="Ra HH:mm" class="form-control" style="width:76px;padding:4px 7px;" />
+                                        <select name="cheDoNghi" class="form-control" style="width:125px;padding:4px 6px;">
+                                            <option value="">Đi làm</option>
+                                            <option value="NghiCoPhep" selected="@(d.TrangThai == TrangThaiChamCong.NghiCoPhep)">Nghỉ có phép</option>
+                                            <option value="NghiKhongPhep" selected="@(d.TrangThai == TrangThaiChamCong.NghiKhongPhep)">Nghỉ không phép</option>
+                                        </select>
+                                        <input type="number" name="soGioTangCa" step="0.5" min="0" max="12" value="" placeholder="Tăng ca" class="form-control" style="width:70px;padding:4px 7px;" title="Để trống để tính tự động" />
+                                        <input type="text" name="ghiChu" value="@d.GhiChu" placeholder="Ghi chú" class="form-control" style="width:110px;padding:4px 7px;" />
+                                        <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                                    </form>
+                                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+                                        @if (!Model.ThangDaKhoa && Model.Ngay.Date == DateTime.Today)
+                                        {
+                                            if (!d.GioVao.HasValue)
+                                            {
+                                                <form asp-action="ChamVaoNhanh" method="post" style="display:inline;margin:0;">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="maPC" value="@d.MaPC" />
+                                                    <input type="hidden" name="ngayQuayLai" value="@curDay" />
+                                                    <input type="hidden" name="maCaLoc" value="@Model.MaCa" />
+                                                    <input type="hidden" name="maBPLoc" value="@Model.MaBP" />
+                                                    <button type="submit" class="btn btn-sm btn-success">Vào ngay</button>
+                                                </form>
+                                            }
+                                            else if (!d.GioRa.HasValue && (d.TrangThai == null || d.TrangThai.Value.LaCoMat()))
+                                            {
+                                                <form asp-action="ChamRaNhanh" method="post" style="display:inline;margin:0;">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="maPC" value="@d.MaPC" />
+                                                    <input type="hidden" name="ngayQuayLai" value="@curDay" />
+                                                    <input type="hidden" name="maCaLoc" value="@Model.MaCa" />
+                                                    <input type="hidden" name="maBPLoc" value="@Model.MaBP" />
+                                                    <button type="submit" class="btn btn-sm btn-sql">Ra ngay</button>
+                                                </form>
+                                            }
+                                        }
+                                        @if (d.DaChamCong && !Model.ThangDaKhoa)
+                                        {
+                                            <form asp-action="Xoa" method="post" style="display:inline;margin:0;">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="maPC" value="@d.MaPC" />
+                                                <input type="hidden" name="ngayQuayLai" value="@curDay" />
+                                                <button type="submit" class="btn btn-sm btn-secondary">Xóa chấm</button>
+                                            </form>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span>@(d.GioVao.HasValue ? $"{d.GioVaoText} – {d.GioRaText}" : "—") @d.GhiChu</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

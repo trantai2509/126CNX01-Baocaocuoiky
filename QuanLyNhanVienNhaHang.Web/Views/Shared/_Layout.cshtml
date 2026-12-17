@@ -1,0 +1,211 @@
+@inject WebPermissionGuard Guard
+@{
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    string pageTitle = ViewData["Title"]?.ToString() ?? "Nhà hàng Sen Vàng";
+    string pageSub = ViewData["Subtitle"]?.ToString() ?? "Nhà hàng Sen Vàng";
+    bool isAuth = Guard.DaDangNhap;
+    string initials = isAuth && Guard.HoTen.Length > 0
+        ? string.Concat(Guard.HoTen.Split(' ', StringSplitOptions.RemoveEmptyEntries).TakeLast(2).Select(s => char.ToUpperInvariant(s[0])))
+        : "SV";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle — Nhà hàng Sen Vàng</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+@if (!isAuth)
+{
+    <main>
+        @RenderBody()
+    </main>
+}
+else
+{
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <div class="app-shell">
+        <aside id="appSidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">SV</div>
+                <div>
+                    <div class="brand-title">Nhà hàng Sen Vàng</div>
+                    <div class="brand-sub">Quản lý nhân sự</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menu chính">
+                @if (Guard.CoQuyenXem(ChucNangWeb.TongQuan))
+                {
+                    <a asp-controller="Home" asp-action="Index"
+                       class="nav-item @(currentController == "Home" ? "active" : "")">
+                        <span>Tổng quan</span>
+                    </a>
+                }
+
+                @if (Guard.CoQuyenXem(ChucNangWeb.NhanVien) || Guard.CoQuyenXem(ChucNangWeb.BoPhan))
+                {
+                    <div class="nav-group-label">Nhân sự</div>
+                    @if (Guard.CoQuyenXem(ChucNangWeb.NhanVien))
+                    {
+                        <a asp-controller="NhanVien" asp-action="Index"
+                           class="nav-item @(currentController == "NhanVien" ? "active" : "")">
+                            <span>Nhân viên</span>
+                        </a>
+                    }
+                    @if (Guard.CoQuyenXem(ChucNangWeb.BoPhan))
+                    {
+                        <a asp-controller="BoPhan" asp-action="Index"
+                           class="nav-item @(currentController == "BoPhan" ? "active" : "")">
+                            <span>Bộ phận</span>
+                        </a>
+                    }
+                }
+
+                @if (Guard.CoQuyenXem(ChucNangWeb.CaLam) || Guard.CoQuyenXem(ChucNangWeb.PhanCa) || Guard.CoQuyenXem(ChucNangWeb.ChamCong))
+                {
+                    <div class="nav-group-label">Ca làm &amp; chấm công</div>
+                    @if (Guard.CoQuyenXem(ChucNangWeb.CaLam))
+                    {
+                        <a asp-controller="CaLam" asp-action="Index"
+                           class="nav-item @(currentController == "CaLam" ? "active" : "")">
+                            <span>Ca làm việc</span>
+                        </a>
+                    }
+                    @if (Guard.CoQuyenXem(ChucNangWeb.PhanCa))
+                    {
+                        <a asp-controller="PhanCa" asp-action="Index"
+                           class="nav-item @(currentController == "PhanCa" ? "active" : "")">
+                            <span>Phân ca tuần</span>
+                        </a>
+                    }
+                    @if (Guard.CoQuyenXem(ChucNangWeb.ChamCong))
+                    {
+                        <a asp-controller="ChamCong" asp-action="Index"
+                           class="nav-item @(currentController == "ChamCong" ? "active" : "")">
+                            <span>Chấm công</span>
+                            @if (!Guard.CoQuyenSua(ChucNangWeb.ChamCong))
+                            {
+                                <span class="nav-tag">Chỉ xem</span>
+                            }
+                        </a>
+                    }
+                }
+
+                @if (Guard.CoQuyenXem(ChucNangWeb.Luong))
+                {
+                    <div class="nav-group-label">Tiền lương</div>
+                    <a asp-controller="Luong" asp-action="Index"
+                       class="nav-item @(currentController == "Luong" ? "active" : "")">
+                        <span>Bảng lương &amp; phiếu lương</span>
+                    </a>
+                }
+
+                @if (Guard.CoQuyenXem(ChucNangWeb.ThongKe) || Guard.CoQuyenXem(ChucNangWeb.CongCuXml))
+                {
+                    <div class="nav-group-label">Báo cáo</div>
+                    @if (Guard.CoQuyenXem(ChucNangWeb.ThongKe))
+                    {
+                        <a asp-controller="ThongKe" asp-action="Index"
+                           class="nav-item @(currentController == "ThongKe" ? "active" : "")">
+                            <span>Thống kê tổng hợp</span>
+                        </a>
+                    }
+                    @if (Guard.CoQuyenXem(ChucNangWeb.CongCuXml))
+                    {
+                        <div class="nav-group-label">Công cụ dữ liệu quản trị</div>
+                        <a asp-controller="Xml" asp-action="DanhMucXml"
+                           class="nav-item @(currentController == "Xml" && currentAction == "DanhMucXml" ? "active" : "")">
+                            <span>Sửa XML trực tiếp (Ca làm)</span>
+                        </a>
+                        <a asp-controller="Xml" asp-action="XemSuaXml"
+                           class="nav-item @(currentController == "Xml" && (currentAction == "XemSuaXml" || currentAction == "LuuNoiDungXml") ? "active" : "")">
+                            <span>Xem &amp; Sửa nguồn XML / XSD / XSLT</span>
+                        </a>
+                        <a asp-controller="Xml" asp-action="NhapXuatSql"
+                           class="nav-item @(currentController == "Xml" && currentAction == "NhapXuatSql" ? "active" : "")">
+                            <span>Nhập/Xuất XML ↔ SQL</span>
+                        </a>
+                        <a asp-controller="Xml" asp-action="XPathVaKiemTra"
+                           class="nav-item @(currentController == "Xml" && currentAction == "XPathVaKiemTra" ? "active" : "")">
+                            <span>XPath &amp; Kiểm tra XSD/DTD</span>
+                        </a>
+                        <a asp-controller="Xml" asp-action="BaoCaoXslt"
+                           class="nav-item @(currentController == "Xml" && currentAction == "BaoCaoXslt" ? "active" : "")">
+                            <span>Báo cáo XSLT &amp; FOR XML</span>
+                        </a>
+                        <a asp-controller="Xml" asp-action="DongBo"
+                           class="nav-item @(currentController == "Xml" && currentAction == "DongBo" ? "active" : "")">
+                            <span>Đồng bộ 2 CSDL SQL</span>
+                        </a>
+                    }
+                }
+
+                @if (Guard.CoQuyenXem(ChucNangWeb.CaiDat))
+                {
+                    <div class="nav-group-label">Quản trị</div>
+                    <a asp-controller="QuanTri" asp-action="Index"
+                       class="nav-item @(currentController == "QuanTri" ? "active" : "")">
+                        <span>Cấu hình, Tài khoản &amp; Sao lưu</span>
+                    </a>
+                }
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-row">
+                    <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                        <div class="user-avatar">@initials</div>
+                        <div style="min-width:0;">
+                            <div class="user-name">@Guard.HoTen</div>
+                            <div class="user-role">@Guard.VaiTroHienTai?.Ten() · @Guard.TenDangNhap</div>
+                        </div>
+                    </div>
+                    <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post" style="margin:0;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-secondary" title="Đăng xuất">Thoát</button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-col">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="btnToggleMenu" type="button" class="btn-menu-mobile" aria-label="Mở menu">☰ Menu</button>
+                    <div>
+                        <h1 class="page-title">@pageTitle</h1>
+                        <p class="page-subtitle">@pageSub</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <a asp-controller="TaiKhoan" asp-action="DoiMatKhau" class="btn btn-sm btn-secondary">Đổi mật khẩu</a>
+                </div>
+            </header>
+
+            <main class="content-body">
+                @if (TempData["Success"] is string msgOk && !string.IsNullOrWhiteSpace(msgOk))
+                {
+                    <div class="alert alert-success" data-autohide="true">@msgOk</div>
+                }
+                @if (TempData["Error"] is string msgErr && !string.IsNullOrWhiteSpace(msgErr))
+                {
+                    <div class="alert alert-error">@msgErr</div>
+                }
+                @if (TempData["Warning"] is string msgWarn && !string.IsNullOrWhiteSpace(msgWarn))
+                {
+                    <div class="alert alert-warning">@msgWarn</div>
+                }
+
+                @RenderBody()
+            </main>
+
+        </div>
+    </div>
+}
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

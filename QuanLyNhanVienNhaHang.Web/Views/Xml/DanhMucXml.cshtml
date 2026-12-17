@@ -1,0 +1,142 @@
+@model XmlDanhMucCaViewModel
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Thao tác trực tiếp trên CaLam.xml (LINQ to XML)";
+    ViewData["Subtitle"] = "Đọc, thêm, sửa, xóa trực tiếp tệp XML danh mục ca làm việc · Kiểm tra CaLam.xsd trước khi ghi";
+    bool coQuyenSua = Guard.CoQuyenSua(ChucNangWeb.CongCuXml);
+}
+
+<div class="scope-banner scope-xml">
+    <div>
+        <strong>[CHỈ SỬA TỆP XML TRÊN ĐĨA — KHÔNG TỰ ĐỘNG SỬA SQL SERVER]</strong>
+        Các nút <strong>Thêm / Sửa / Xóa trên XML</strong> dưới đây thao tác trực tiếp lên tệp <code>@Model.DuongDanFileXml</code>
+        bằng <strong>LINQ to XML (<code>XDocument</code>)</strong> và kiểm tra <code>CaLam.xsd</code> trước khi ghi.
+        Bảng <code>dbo.CaLam</code> trong SQL Server <strong>chỉ thay đổi</strong> khi bạn chủ động bấm nút
+        <strong>"Đẩy thay đổi từ CaLam.xml vào SQL Server"</strong>.
+    </div>
+</div>
+
+@if (Model.LoiChiTietXsd.Count > 0)
+{
+    <div class="alert alert-error">
+        <strong>Lỗi kiểm tra lược đồ CaLam.xsd (Tệp CaLam.xml trên đĩa KHÔNG bị ghi đè):</strong>
+        <ul style="margin:6px 0 0 18px;">
+            @foreach (var err in Model.LoiChiTietXsd)
+            {
+                <li>@err</li>
+            }
+        </ul>
+    </div>
+}
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Trạng thái XSD</div>
+        <div class="kpi-value" style="font-size:18px;">@(Model.HopLeXsd ? "Hợp lệ CaLam.xsd" : "Không hợp lệ")</div>
+        <div class="kpi-sub">@Model.DanhSachXml.Count thẻ &lt;CaLam&gt; trong tệp</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Dung lượng &amp; giờ sửa file</div>
+        <div class="kpi-value" style="font-size:18px;">@Model.KichThuocBytes bytes</div>
+        <div class="kpi-sub">@Model.LanSuaCuoi.ToString("dd/MM/yyyy HH:mm:ss")</div>
+    </div>
+    <div class="kpi-card" style="grid-column:span 2;">
+        <div class="kpi-label">Hàm băm SHA-256 hiện tại của tệp XML trên đĩa</div>
+        <div style="font-family:Consolas,monospace;font-size:12px;word-break:break-all;margin-top:4px;font-weight:700;">@Model.HashSha256</div>
+        @if (Model.KetQuaThaoTac != null)
+        {
+            <div class="kpi-sub" style="color:var(--green);font-weight:600;">
+                Trước: @Model.KetQuaThaoTac.HashTruoc.Substring(0, 16)… → Sau: @Model.KetQuaThaoTac.HashSau.Substring(0, 16)…
+                (Đổi đĩa: @(Model.KetQuaThaoTac.DaThayDoiTrenDia ? "CÓ" : "KHÔNG"))
+            </div>
+        }
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Biểu mẫu CRUD trực tiếp trên <code>CaLam.xml</code></h3>
+            @if (coQuyenSua)
+            {
+                <form asp-action="DongBoCaLamVaoSql" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-sql" title="Nhập toàn bộ ca từ CaLam.xml vào dbo.CaLam">Đẩy từ CaLam.xml ──▶ SQL Server</button>
+                </form>
+            }
+        </div>
+
+        <form asp-action="LuuCaLamXml" method="post">
+            @Html.AntiForgeryToken()
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Mã ca (định dạng CAxx) <span class="req">*</span></label>
+                    <input name="MaCa" value="@Model.BieuMau.MaCa" class="form-control" placeholder="CA05" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tên ca <span class="req">*</span></label>
+                    <input name="TenCa" value="@Model.BieuMau.TenCa" class="form-control" placeholder="Ca thử nghiệm XML" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Giờ bắt đầu (HH:mm) <span class="req">*</span></label>
+                    <input name="GioBatDau" value="@Model.BieuMau.GioBatDau" class="form-control" placeholder="10:00 (thử 99:99 để test XSD)" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Giờ kết thúc (HH:mm) <span class="req">*</span></label>
+                    <input name="GioKetThuc" value="@Model.BieuMau.GioKetThuc" class="form-control" placeholder="14:00" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Hệ số lương (1.0 – 3.0)</label>
+                    <input name="HeSoLuong" value="@Model.BieuMau.HeSoLuong" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Số người tối đa (1 – 100)</label>
+                    <input name="SoNguoiToiDa" value="@Model.BieuMau.SoNguoiToiDa" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Màu (#RRGGBB)</label>
+                    <input name="MauHienThi" value="@Model.BieuMau.MauHienThi" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mô tả</label>
+                    <input name="MoTa" value="@Model.BieuMau.MoTa" class="form-control" />
+                </div>
+            </div>
+            @if (coQuyenSua)
+            {
+                <div class="btn-group" style="margin-top:14px;">
+                    <button type="submit" name="thaoTac" value="Them" class="btn btn-xml">+ Thêm vào CaLam.xml</button>
+                    <button type="submit" name="thaoTac" value="Sua" class="btn btn-success">Sửa trong CaLam.xml</button>
+                    <button type="submit" name="thaoTac" value="Xoa" class="btn btn-danger">Xóa khỏi CaLam.xml</button>
+                </div>
+            }
+        </form>
+
+        <h4 style="margin:18px 0 8px;font-size:14px;">Đối chiếu trạng thái <code>CaLam.xml</code> vs SQL <code>dbo.CaLam</code></h4>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Mã</th><th>Tên ca (XML)</th><th>Khung giờ</th><th>Đối chiếu SQL Server</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model.BangDoiChieuSql)
+                    {
+                        string cls = item.KhopNoiDung ? "badge-green" : "badge-amber";
+                        <tr>
+                            <td><strong>@item.CaXml.MaCa</strong></td>
+                            <td>@item.CaXml.TenCa</td>
+                            <td>@item.CaXml.KhungGio</td>
+                            <td><span class="badge @cls">@item.TrangThaiText</span></td>
+                            <td><a asp-action="DanhMucXml" asp-route-chonMa="@item.CaXml.MaCa" class="btn btn-sm btn-secondary">Nạp sửa</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Nội dung thực tế đang lưu trong tệp <code>CaLam.xml</code></h3>
+        </div>
+        <pre class="xml-box" style="max-height:560px;">@Model.NoiDungXmlThucTe</pre>
+    </div>
+</div>

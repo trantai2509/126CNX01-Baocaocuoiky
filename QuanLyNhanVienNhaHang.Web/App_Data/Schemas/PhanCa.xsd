@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PhanCa.xsd — Lược đồ cho Data/PhanCa.xml (lịch phân nhân viên vào từng ca theo ngày).
+  Ràng buộc định danh: MaPC là khóa chính; bộ ba (MaNV, MaCa, Ngay) là duy nhất —
+  một nhân viên không thể được phân hai lần vào cùng một ca trong cùng một ngày.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:include schemaLocation="KieuChung.xsd"/>
+
+  <xs:element name="DanhSachPhanCa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="PhanCa" type="PhanCaType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="KhoaPhanCa">
+      <xs:selector xpath="PhanCa"/>
+      <xs:field xpath="@MaPC"/>
+    </xs:key>
+    <xs:unique name="DuyNhatNhanVienCaNgay">
+      <xs:selector xpath="PhanCa"/>
+      <xs:field xpath="@MaNV"/>
+      <xs:field xpath="@MaCa"/>
+      <xs:field xpath="@Ngay"/>
+    </xs:unique>
+  </xs:element>
+
+  <xs:complexType name="PhanCaType">
+    <xs:sequence>
+      <xs:element name="GhiChu" type="MoTaType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="MaPC" type="MaPhanCaType" use="required"/>
+    <xs:attribute name="MaNV" type="MaNhanVienType" use="required"/>
+    <xs:attribute name="MaCa" type="MaCaType" use="required"/>
+    <xs:attribute name="Ngay" type="xs:date" use="required"/>
+  </xs:complexType>
+</xs:schema>

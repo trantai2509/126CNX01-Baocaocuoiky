@@ -1,0 +1,152 @@
+@model XmlXemSuaViewModel
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Trình xem tệp XML/XSD/DTD/XSLT & Sửa trực tiếp theo XSD";
+    ViewData["Subtitle"] = "Trình diễn kho tệp chuẩn hệ thống (XML · XSD · DTD · XSLT) và kiểm tra lược đồ XSD kèm số dòng, cột";
+    bool coQuyenSua = Guard.CoQuyenSua(ChucNangWeb.CongCuXml) && Model.ChoPhepSua;
+    bool batCheDoSua = coQuyenSua && (Model.LoiXsd.Count > 0 || Model.DaLuuThanhCong);
+    string[] nhomOrder = new[] { "XML", "XSD", "DTD", "XSLT" };
+    int cXml = Model.DanhSachTep.Count(x => x.Nhom == "XML");
+    int cXsd = Model.DanhSachTep.Count(x => x.Nhom == "XSD");
+    int cDtd = Model.DanhSachTep.Count(x => x.Nhom == "DTD");
+    int cXslt = Model.DanhSachTep.Count(x => x.Nhom == "XSLT");
+}
+
+<div class="two-col" style="grid-template-columns:minmax(270px, 0.9fr) minmax(0, 2.1fr);align-items:start;">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Kho hệ thống (@Model.DanhSachTep.Count tệp)</h3>
+            <span class="badge badge-blue">@cXml XML · @cXsd XSD · @cDtd DTD · @cXslt XSLT</span>
+        </div>
+
+        @foreach (string nhom in nhomOrder)
+        {
+            var items = Model.DanhSachTep.Where(x => x.Nhom == nhom).ToList();
+            string nhomTitle = nhom switch
+            {
+                "XML" => $"Dữ liệu XML ({items.Count} tệp · cho phép sửa)",
+                "XSD" => $"Lược đồ XSD ({items.Count} tệp · chỉ đọc)",
+                "DTD" => $"Khuôn dạng DTD ({items.Count} tệp · chỉ đọc)",
+                _ => $"Biểu định kiểu XSLT ({items.Count} tệp · chỉ đọc)"
+            };
+            <div style="margin-bottom:14px;">
+                <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">@nhomTitle</div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                    @foreach (var item in items)
+                    {
+                        bool dangChon = string.Equals(item.Nhom, Model.NhomDangChon, StringComparison.OrdinalIgnoreCase)
+                            && string.Equals(item.TenFile, Model.TenFileDangChon, StringComparison.OrdinalIgnoreCase);
+                        <a asp-action="XemSuaXml" asp-route-nhom="@item.Nhom" asp-route-tenFile="@item.TenFile"
+                           style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;border:1px solid @(dangChon ? "var(--brand)" : "var(--border-color)");background:@(dangChon ? "var(--brand-soft)" : "#fff");color:var(--text-main);font-size:12.5px;text-decoration:none;">
+                            <span>
+                                <strong>@item.TenFile</strong>
+                                @if (item.SoBanGhi >= 0)
+                                {
+                                    <span style="color:var(--text-muted);font-size:11px;">(@item.SoBanGhi)</span>
+                                }
+                            </span>
+                            @if (item.HopLeXsd.HasValue)
+                            {
+                                <span class="badge @(item.HopLeXsd.Value ? "badge-green" : "badge-red")">@(item.HopLeXsd.Value ? "XSD ✓" : "Lỗi XSD")</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:11px;color:var(--text-muted);">@item.KichThuocBytes B</span>
+                            }
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3 class="card-title">@Model.TenFileDangChon <span class="badge @(Model.ChoPhepSua ? "badge-purple" : "badge-slate")">@Model.NhomDangChon</span></h3>
+                <div style="font-size:12px;color:var(--text-muted);">
+                    @Model.SoDong dòng · SHA-256: <code style="font-size:11px;">@(string.IsNullOrEmpty(Model.HashSha256) ? "—" : Model.HashSha256.Substring(0, Math.Min(16, Model.HashSha256.Length)))…</code>
+                </div>
+            </div>
+            @if (coQuyenSua)
+            {
+                <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;cursor:pointer;">
+                    <input id="chkChoPhepSuaXml" type="checkbox" checked="@batCheDoSua" />
+                    Cho phép sửa trực tiếp
+                </label>
+            }
+            else
+            {
+                <span class="badge badge-slate">Chỉ đọc (@Model.NhomDangChon)</span>
+            }
+        </div>
+
+        @if (Model.ChoPhepSua)
+        {
+            <div class="scope-banner scope-xml" style="margin-bottom:12px;">
+                <div><strong>[SỬA NGUỒN XML TRỰC TIẾP CÓ KIỂM TRA XSD]</strong> Mọi thay đổi được kiểm tra chặt chẽ theo lược đồ <code>Schemas\*.xsd</code> (tạo bản sao <code>.bak</code>) trước khi ghi xuống đĩa; sai cấu trúc sẽ giữ nguyên SHA-256 trên đĩa và báo rõ số Dòng, Cột.</div>
+            </div>
+        }
+
+        <form id="frmXemSuaXml" asp-action="LuuNoiDungXml" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="tenFile" value="@Model.TenFileDangChon" />
+            <textarea id="txtNoiDungXml" name="noiDung" class="form-control" rows="20"
+                      readonly="@(!batCheDoSua)"
+                      style="width:100%;display:block;box-sizing:border-box;font-family:Consolas,monospace;font-size:12px;line-height:1.45;background:#F8FAFC;white-space:pre;overflow:auto;">@Model.NoiDung</textarea>
+
+            @if (coQuyenSua)
+            {
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;">
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;">
+                        <input type="checkbox" name="dongBoLaiSql" value="true" checked="@Model.DongBoLaiSql" />
+                        Đồng bộ lại SQL Server (Primary) sau khi lưu XML hợp lệ
+                    </label>
+                    <button id="btnLuuXmlTrucTiep" type="submit" class="btn btn-xml">Kiểm tra XSD &amp; Lưu tệp XML</button>
+                </div>
+            }
+        </form>
+
+        @if (Model.LoiXsd.Count > 0)
+        {
+            <div class="alert alert-error" style="margin-top:14px;">
+                <strong>Phát hiện @Model.LoiXsd.Count lỗi cấu trúc / lược đồ XSD (file trên đĩa giữ nguyên không đổi):</strong>
+            </div>
+            <div class="table-wrap" style="margin-top:8px;">
+                <table class="data-table">
+                    <thead>
+                        <tr><th class="num">Dòng</th><th class="num">Cột</th><th>Mức độ</th><th>Nội dung lỗi chi tiết</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var err in Model.LoiXsd)
+                        {
+                            <tr>
+                                <td class="num"><strong>@err.Dong</strong></td>
+                                <td class="num"><strong>@err.Cot</strong></td>
+                                <td><span class="badge badge-red">@err.MucDo</span></td>
+                                <td>@err.NoiDung</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@if (coQuyenSua)
+{
+    <script>
+        (function () {
+            var chk = document.getElementById('chkChoPhepSuaXml');
+            var txt = document.getElementById('txtNoiDungXml');
+            if (!chk || !txt) return;
+            function syncReadOnly() {
+                txt.readOnly = !chk.checked;
+                txt.style.background = chk.checked ? '#FFFFFF' : '#F8FAFC';
+            }
+            chk.addEventListener('change', syncReadOnly);
+            syncReadOnly();
+        })();
+    </script>
+}

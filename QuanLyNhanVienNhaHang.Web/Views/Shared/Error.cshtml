@@ -1,0 +1,12 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Đã xảy ra lỗi";
+}
+<div class="card">
+    <h3>Rất tiếc, hệ thống gặp sự cố khi xử lý yêu cầu.</h3>
+    @if (Model.ShowRequestId)
+    {
+        <p>Mã yêu cầu: <code>@Model.RequestId</code></p>
+    }
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Quay lại Tổng quan</a>
+</div>

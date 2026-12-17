@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ChamCong.xsd — Lược đồ cho Data/ChamCong.xml (giờ vào, giờ ra, đi muộn, về sớm, nghỉ).
+  Ràng buộc định danh: MaCC là khóa chính; mỗi phân ca (MaPC) chỉ có tối đa một bản ghi chấm công.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:include schemaLocation="KieuChung.xsd"/>
+
+  <xs:element name="DanhSachChamCong">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ChamCong" type="ChamCongType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="KhoaChamCong">
+      <xs:selector xpath="ChamCong"/>
+      <xs:field xpath="@MaCC"/>
+    </xs:key>
+    <xs:unique name="DuyNhatPhanCa">
+      <xs:selector xpath="ChamCong"/>
+      <xs:field xpath="@MaPC"/>
+    </xs:unique>
+  </xs:element>
+
+  <xs:complexType name="ChamCongType">
+    <xs:sequence>
+      <xs:element name="GioVao" type="GioPhutType" minOccurs="0"/>
+      <xs:element name="GioRa" type="GioPhutType" minOccurs="0"/>
+      <xs:element name="TrangThai" type="TrangThaiChamCongType"/>
+      <xs:element name="SoPhutMuon" type="SoPhutType"/>
+      <xs:element name="SoPhutVeSom" type="SoPhutType"/>
+      <xs:element name="SoGioLam" type="SoGioCaType"/>
+      <xs:element name="SoGioTangCa" type="SoGioCaType"/>
+      <xs:element name="GhiChu" type="MoTaType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="MaCC" type="MaChamCongType" use="required"/>
+    <xs:attribute name="MaPC" type="MaPhanCaType" use="required"/>
+    <xs:attribute name="MaNV" type="MaNhanVienType" use="required"/>
+    <xs:attribute name="MaCa" type="MaCaType" use="required"/>
+    <xs:attribute name="Ngay" type="xs:date" use="required"/>
+  </xs:complexType>
+</xs:schema>

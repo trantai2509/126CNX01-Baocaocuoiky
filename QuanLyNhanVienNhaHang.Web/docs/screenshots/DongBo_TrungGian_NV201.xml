@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<GoiDongBoNhaHangSenVang ThoiGian="2026-12-17T21:34:34" Chieu="BranchToPrimary" TruongDongBoBoPhan="MaBP,TenBoPhan,MoTa,MaTruongBoPhan" TruongDongBoCaLam="MaCa,TenCa,GioBatDau,GioKetThuc,HeSoLuong,SoNguoiToiDa,MauHienThi,MoTa" TruongDongBoNhanVien="MaNV,MaBP,HoTen,GioiTinh,NgaySinh,CCCD,SoDienThoai,Email,DiaChi,ChucVu,LoaiHinh,NgayVaoLam,LuongCoBan,LuongTheoGio,PhuCap,TrangThai,GhiChu">
+  <BoPhans>
+    <BoPhan MaBP="BP01">
+      <TenBoPhan>Phục vụ</TenBoPhan>
+      <MoTa>Đón khách, phục vụ sảnh chi nhánh Quận 3</MoTa>
+      <MaTruongBoPhan>NV201</MaTruongBoPhan>
+    </BoPhan>
+    <BoPhan MaBP="BP02">
+      <TenBoPhan>Bếp</TenBoPhan>
+      <MoTa>Bếp nóng, sơ chế chi nhánh Quận 3</MoTa>
+      <MaTruongBoPhan>NV202</MaTruongBoPhan>
+    </BoPhan>
+    <BoPhan MaBP="BP06">
+      <TenBoPhan>Pha chế</TenBoPhan>
+      <MoTa>Quầy bar, trà, nước ép chi nhánh Quận 3</MoTa>
+      <MaTruongBoPhan></MaTruongBoPhan>
+    </BoPhan>
+  </BoPhans>
+  <CaLams>
+    <CaLam MaCa="CA01">
+      <TenCa>Ca sáng</TenCa>
+      <GioBatDau>06:00</GioBatDau>
+      <GioKetThuc>14:00</GioKetThuc>
+      <HeSoLuong>1</HeSoLuong>
+      <SoNguoiToiDa>12</SoNguoiToiDa>
+      <MauHienThi>#F59E0B</MauHienThi>
+      <MoTa>Ca sáng chi nhánh 2</MoTa>
+    </CaLam>
+    <CaLam MaCa="CA02">
+      <TenCa>Ca chiều</TenCa>
+      <GioBatDau>14:00</GioBatDau>
+      <GioKetThuc>22:00</GioKetThuc>
+      <HeSoLuong>1</HeSoLuong>
+      <SoNguoiToiDa>12</SoNguoiToiDa>
+      <MauHienThi>#2563EB</MauHienThi>
+      <MoTa>Ca chiều chi nhánh 2</MoTa>
+    </CaLam>
+  </CaLams>
+  <NhanViens>
+    <NhanVien MaNV="NV201" MaBP="BP01">
+      <HoTen>Phan Nhật Minh</HoTen>
+      <GioiTinh>Nam</GioiTinh>
+      <NgaySinh>1997-04-11</NgaySinh>
+      <CCCD>079201100201</CCCD>
+      <SoDienThoai>0908882011</SoDienThoai>
+      <Email>minh.phan2@senvang.vn</Email>
+      <DiaChi>22 Võ Văn Tần, Quận 3, TP.HCM</DiaChi>
+      <ChucVu>Tổ trưởng phục vụ CN2</ChucVu>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <NgayVaoLam>2024-03-01</NgayVaoLam>
+      <LuongCoBan>9200000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <PhuCap>500000</PhuCap>
+      <TrangThai>DangLam</TrangThai>
+      <GhiChu>Nhân sự chi nhánh Quận 3</GhiChu>
+    </NhanVien>
+    <NhanVien MaNV="NV202" MaBP="BP02">
+      <HoTen>Lâm Thanh Sơn</HoTen>
+      <GioiTinh>Nam</GioiTinh>
+      <NgaySinh>1995-09-19</NgaySinh>
+      <CCCD>079201100202</CCCD>
+      <SoDienThoai>0908882012</SoDienThoai>
+      <Email>son.lam2@senvang.vn</Email>
+      <DiaChi>58 Bà Huyện Thanh Quan, Quận 3, TP.HCM</DiaChi>
+      <ChucVu>Đầu bếp chính CN2</ChucVu>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <NgayVaoLam>2023-08-15</NgayVaoLam>
+      <LuongCoBan>11500000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <PhuCap>700000</PhuCap>
+      <TrangThai>DangLam</TrangThai>
+      <GhiChu>Nhân sự chi nhánh Quận 3</GhiChu>
+    </NhanVien>
+    <NhanVien MaNV="NV203" MaBP="BP06">
+      <HoTen>Vương Ngọc Diệp</HoTen>
+      <GioiTinh>Nu</GioiTinh>
+      <NgaySinh>2001-12-03</NgaySinh>
+      <CCCD>079201100203</CCCD>
+      <SoDienThoai>0908882013</SoDienThoai>
+      <Email>diep.vuong2@senvang.vn</Email>
+      <DiaChi>144 Cách Mạng Tháng 8, Quận 3, TP.HCM</DiaChi>
+      <ChucVu>Pha chế trưởng CN2</ChucVu>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <NgayVaoLam>2024-11-10</NgayVaoLam>
+      <LuongCoBan>8400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <PhuCap>400000</PhuCap>
+      <TrangThai>DangLam</TrangThai>
+      <GhiChu>Nhân sự chi nhánh Quận 3</GhiChu>
+    </NhanVien>
+    <NhanVien MaNV="NV204" MaBP="BP01">
+      <HoTen>Trịnh Khánh Vy</HoTen>
+      <GioiTinh>Nu</GioiTinh>
+      <NgaySinh>2003-06-21</NgaySinh>
+      <CCCD>079201100204</CCCD>
+      <SoDienThoai>0908882014</SoDienThoai>
+      <Email>vy.trinh2@senvang.vn</Email>
+      <DiaChi>19 Trương Định, Quận 3, TP.HCM</DiaChi>
+      <ChucVu>Nhân viên phục vụ CN2</ChucVu>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <NgayVaoLam>2025-02-01</NgayVaoLam>
+      <LuongCoBan>6900000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <PhuCap>300000</PhuCap>
+      <TrangThai>DangLam</TrangThai>
+      <GhiChu>Nhân sự chi nhánh Quận 3</GhiChu>
+    </NhanVien>
+    <NhanVien MaNV="NV205" MaBP="BP02">
+      <HoTen>Bùi Quang Khải</HoTen>
+      <GioiTinh>Nam</GioiTinh>
+      <NgaySinh>2002-01-14</NgaySinh>
+      <CCCD>079201100205</CCCD>
+      <SoDienThoai>0908882015</SoDienThoai>
+      <Email>khai.bui2@senvang.vn</Email>
+      <DiaChi>88 Lê Quý Đôn, Quận 3, TP.HCM</DiaChi>
+      <ChucVu>Phụ bếp CN2</ChucVu>
+      <LoaiHinh>BanThoiGian</LoaiHinh>
+      <NgayVaoLam>2025-05-12</NgayVaoLam>
+      <LuongCoBan>0</LuongCoBan>
+      <LuongTheoGio>34000</LuongTheoGio>
+      <PhuCap>0</PhuCap>
+      <TrangThai>DangLam</TrangThai>
+      <GhiChu>Nhân sự chi nhánh Quận 3</GhiChu>
+    </NhanVien>
+    <NhanVien MaNV="NV206" MaBP="BP01">
+      <HoTen>Tạ Minh Thư</HoTen>
+      <GioiTinh>Nu</GioiTinh>
+      <NgaySinh>2004-07-30</NgaySinh>
+      <CCCD>079201100206</CCCD>
+      <SoDienThoai>0908882016</SoDienThoai>
+      <Email>thu.ta2@senvang.vn</Email>
+      <DiaChi>310 Nguyễn Đình Chiểu, Quận 3, TP.HCM</DiaChi>
+      <ChucVu>Lễ tân sảnh CN2</ChucVu>
+      <LoaiHinh>ToanThoiGian</LoaiHinh>
+      <NgayVaoLam>2025-09-01</NgayVaoLam>
+      <LuongCoBan>7300000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <PhuCap>350000</PhuCap>
+      <TrangThai>DangLam</TrangThai>
+      <GhiChu>Nhân sự chi nhánh Quận 3</GhiChu>
+    </NhanVien>
+  </NhanViens>
+</GoiDongBoNhaHangSenVang>

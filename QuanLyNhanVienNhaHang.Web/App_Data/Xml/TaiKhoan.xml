@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachTaiKhoan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../Schemas/TaiKhoan.xsd">
+  <TaiKhoan TenDangNhap="admin">
+    <HoTen>Quản Trị Viên</HoTen>
+    <VaiTro>QuanTri</VaiTro>
+    <MatKhauHash>kg8SJz6hLBlXM9pkG7cwvoT2WZ/pDnqfEXsT8Nxk7RU=</MatKhauHash>
+    <Muoi>oZMQ4vrkERqcFGc660aFrA==</Muoi>
+    <HoatDong>true</HoatDong>
+  </TaiKhoan>
+  <TaiKhoan TenDangNhap="quanly">
+    <HoTen>Phạm Gia Thắng</HoTen>
+    <VaiTro>QuanLy</VaiTro>
+    <MatKhauHash>O3SQuXRUbNhFhcPsQoYRccwlKCH4gghrdQKPshNBv/Y=</MatKhauHash>
+    <Muoi>gmk2mbTfw4ICz6MzkRRgyw==</Muoi>
+    <HoatDong>true</HoatDong>
+    <MaNV>NV001</MaNV>
+  </TaiKhoan>
+  <TaiKhoan TenDangNhap="ketoan">
+    <HoTen>Kế Toán Viên</HoTen>
+    <VaiTro>KeToan</VaiTro>
+    <MatKhauHash>pBqnHSNB017LJeeAuw0XGI4BfLE9ABFcl14ksX3dYc0=</MatKhauHash>
+    <Muoi>LbQftuvO2rZfjyC+1V5Xew==</Muoi>
+    <HoatDong>true</HoatDong>
+  </TaiKhoan>
+</DanhSachTaiKhoan>

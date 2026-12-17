@@ -1,0 +1,131 @@
+@model XmlXPathViewModel
+@{
+    ViewData["Title"] = "Truy vấn XPath 1.0 & Kiểm tra XSD / DTD";
+    ViewData["Subtitle"] = "Kho 8 tệp XML, 20 biểu thức XPath mẫu và kiểm chứng lược đồ XSD / DTD kèm số dòng, cột";
+}
+
+<div class="two-col">
+    <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">Kho dữ liệu XML (<code>App_Data\Xml\</code>)</h3>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Tệp XML</th><th class="num">Bản ghi</th><th class="num">Kích thước</th><th>Trạng thái XSD</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var f in Model.KhoTepXml)
+                    {
+                        <tr>
+                            <td><strong>@f.Ten</strong></td>
+                            <td class="num">@f.SoBanGhiHienThi</td>
+                            <td class="num">@f.KichThuoc bytes</td>
+                            <td><span class="badge @(f.HopLe == true ? "badge-green" : "badge-red")">@f.TrangThai</span></td>
+                            <td>
+                                <a asp-action="XPathVaKiemTra" asp-route-tenFile="@f.Ten" asp-route-bieuThuc="@Model.BieuThuc"
+                                   asp-route-kiemTra="true" asp-route-cheDo="XSD" class="btn btn-sm btn-secondary">Kiểm tra</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <h4 style="margin:16px 0 8px;font-size:14px;">20 câu XPath mẫu của hệ thống</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;">
+            @foreach (var m in Model.CauMau)
+            {
+                <a asp-action="XPathVaKiemTra" asp-route-tenFile="@m.TenFile" asp-route-bieuThuc="@m.BieuThuc" asp-route-chayXPath="true"
+                   class="btn btn-sm btn-secondary" title="@m.BieuThuc">@m.MoTa (@m.TenFile)</a>
+            }
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">Thực thi XPath 1.0 &amp; Kiểm tra XSD / DTD</h3>
+        <form method="get" asp-action="XPathVaKiemTra">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Tệp dữ liệu XML</label>
+                    <select name="tenFile" class="form-control">
+                        @foreach (var f in Model.KhoTepXml)
+                        {
+                            <option value="@f.Ten" selected="@(string.Equals(Model.TenFile, f.Ten, StringComparison.OrdinalIgnoreCase))">@f.Ten</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Chế độ kiểm tra lược đồ</label>
+                    <select name="cheDo" class="form-control">
+                        <option value="XSD" selected="@(Model.CheDoKiemTra == "XSD")">Lược đồ XSD (Schemas\*.xsd)</option>
+                        <option value="DTD" selected="@(Model.CheDoKiemTra == "DTD")">Khuôn dạng DTD (Schemas\DTD\*.dtd)</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label class="form-label">Biểu thức XPath 1.0</label>
+                    <input type="text" name="bieuThuc" value="@Model.BieuThuc" class="form-control" style="font-family:Consolas,monospace;" />
+                </div>
+            </div>
+            <div class="btn-group" style="margin-top:12px;">
+                <button type="submit" name="chayXPath" value="true" class="btn btn-xml">Chạy truy vấn XPath</button>
+                <button type="submit" name="kiemTra" value="true" class="btn btn-sql">Kiểm tra XSD / DTD</button>
+            </div>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.ThongBaoLoiXPath))
+        {
+            <div class="alert alert-error" style="margin-top:14px;">@Model.ThongBaoLoiXPath</div>
+        }
+
+        @if (Model.KetQuaXPath != null)
+        {
+            var k = Model.KetQuaXPath;
+            <div style="margin-top:14px;">
+                <div class="alert alert-info">
+                    Kiểu kết quả: <strong>@k.KieuKetQua</strong> · Thời gian: @k.ThoiGianMs.ToString("0.00") ms
+                    @if (k.LaGiaTriDon) { <span>· Giá trị: <strong>@k.GiaTriDon</strong></span> }
+                    else { <span>· Tìm thấy: <strong>@k.CacNut.Count nút</strong></span> }
+                </div>
+                @if (!k.LaGiaTriDon && k.CacNut.Count == 0)
+                {
+                    <div class="empty-state">Không tìm thấy nút nào khớp biểu thức XPath.</div>
+                }
+                else if (k.CacNut.Count > 0)
+                {
+                    <div class="table-wrap" style="max-height:360px;">
+                        <table class="data-table">
+                            <thead><tr><th>#</th><th>Loại</th><th>Tên nút</th><th>Giá trị / XML</th></tr></thead>
+                            <tbody>
+                                @foreach (var n in k.CacNut.Take(50))
+                                {
+                                    <tr>
+                                        <td>@n.STT</td>
+                                        <td>@n.LoaiNut</td>
+                                        <td><strong>@n.Ten</strong></td>
+                                        <td><div style="font-size:12px;">@n.GiaTri</div><code style="font-size:11px;color:var(--text-muted);">@n.XmlNgoai</code></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (Model.DaChayKiemTra)
+        {
+            <div style="margin-top:14px;">
+                @if (Model.LoiKiemTra.Count == 0)
+                {
+                    <div class="alert alert-success">✓ Tệp <strong>@Model.TenFile</strong> hợp lệ hoàn toàn theo <strong>@Model.CheDoKiemTra</strong> (0 lỗi).</div>
+                }
+                else
+                {
+                    <div class="alert alert-error">
+                        Phát hiện @Model.LoiKiemTra.Count lỗi theo @Model.CheDoKiemTra:
+                        <ul style="margin:6px 0 0 18px;">
+                            @foreach (var err in Model.LoiKiemTra) { <li>@err</li> }
+                        </ul>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

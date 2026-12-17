@@ -1,0 +1,30 @@
+@model DoiMatKhauViewModel
+@{
+    ViewData["Title"] = "Đổi mật khẩu";
+    ViewData["Subtitle"] = "Nhập mật khẩu hiện tại để đặt mật khẩu mới.";
+}
+<div class="card" style="max-width:520px;">
+
+    <form asp-action="DoiMatKhau" method="post">
+        @Html.AntiForgeryToken()
+        <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label" asp-for="MatKhauCu">Mật khẩu hiện tại <span class="req">*</span></label>
+            <input asp-for="MatKhauCu" type="password" class="form-control" />
+            <span asp-validation-for="MatKhauCu"></span>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label" asp-for="MatKhauMoi">Mật khẩu mới (6–50 ký tự) <span class="req">*</span></label>
+            <input asp-for="MatKhauMoi" type="password" class="form-control" />
+            <span asp-validation-for="MatKhauMoi"></span>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+            <label class="form-label" asp-for="XacNhanMatKhauMoi">Xác nhận mật khẩu mới <span class="req">*</span></label>
+            <input asp-for="XacNhanMatKhauMoi" type="password" class="form-control" />
+            <span asp-validation-for="XacNhanMatKhauMoi"></span>
+        </div>
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Lưu mật khẩu mới</button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Hủy</a>
+        </div>
+    </form>
+</div>

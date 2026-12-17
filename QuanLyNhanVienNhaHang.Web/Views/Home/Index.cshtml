@@ -1,0 +1,158 @@
+@model TongQuanWebViewModel
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Tổng quan vận hành";
+    ViewData["Subtitle"] = $"{Model.CauHinh.TenNhaHang} · Ngày {Model.DuLieu.Ngay:dd/MM/yyyy}";
+    var d = Model.DuLieu;
+    decimal maxGio7Ngay = d.GioCong7Ngay.Count > 0 ? Math.Max(1m, d.GioCong7Ngay.Max(x => x.GiaTri + x.GiaTri2)) : 1m;
+    decimal maxNvBp = d.NhanVienTheoBoPhan.Count > 0 ? Math.Max(1m, d.NhanVienTheoBoPhan.Max(x => x.GiaTri2)) : 1m;
+}
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Nhân viên đang làm / Tổng</div>
+        <div class="kpi-value">@d.DangLam / @d.TongNhanVien</div>
+        <div class="kpi-sub">@d.NhanVienTheoBoPhan.Count bộ phận đang hoạt động</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Ca làm hôm nay (@d.Ngay.ToString("dd/MM"))</div>
+        <div class="kpi-value">@d.SoCaHomNay ca</div>
+        <div class="kpi-sub">Đã chấm @d.SoDaChamCong · Đi muộn @d.SoDiMuon · Nghỉ @d.SoNghi</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Quỹ lương tháng @d.ThangTruoc.ToString("00")/@d.NamTruoc</div>
+        <div class="kpi-value" style="font-size:21px;">@DinhDang.Tien(d.QuyLuongThangTruoc)</div>
+        <div class="kpi-sub">Tổng lương của kỳ trước</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Chờ chấm công hôm nay</div>
+        <div class="kpi-value">@Math.Max(0, d.SoCaHomNay - d.SoDaChamCong)</div>
+        <div class="kpi-sub">Lượt phân ca chưa ghi nhận công</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Lối tắt thao tác nhanh</h3>
+        <div class="btn-group">
+            @if (Guard.CoQuyenXem(ChucNangWeb.NhanVien))
+            {
+                <a asp-controller="NhanVien" asp-action="Index" class="btn btn-primary">Danh sách Nhân viên</a>
+            }
+            @if (Guard.CoQuyenXem(ChucNangWeb.PhanCa))
+            {
+                <a asp-controller="PhanCa" asp-action="Index" class="btn btn-secondary">Phân ca tuần</a>
+            }
+            @if (Guard.CoQuyenXem(ChucNangWeb.ChamCong))
+            {
+                <a asp-controller="ChamCong" asp-action="Index" class="btn btn-secondary">Chấm công hôm nay</a>
+            }
+            @if (Guard.CoQuyenXem(ChucNangWeb.Luong))
+            {
+                <a asp-controller="Luong" asp-action="Index" class="btn btn-secondary">Bảng lương @d.ThangTruoc.ToString("00")/@d.NamTruoc</a>
+            }
+            @if (Guard.CoQuyenXem(ChucNangWeb.CongCuXml))
+            {
+                <a asp-controller="Xml" asp-action="DanhMucXml" class="btn btn-xml">Sửa XML trực tiếp</a>
+                <a asp-controller="Xml" asp-action="DongBo" class="btn btn-sql">Đồng bộ 2 CSDL SQL</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Giờ công &amp; tăng ca 7 ngày gần nhất</h3>
+        </div>
+        @foreach (var g in d.GioCong7Ngay)
+        {
+            int pct = (int)Math.Round((g.GiaTri + g.GiaTri2) * 100m / maxGio7Ngay);
+            <div class="bar-row">
+                <span class="bar-label">@g.Nhan</span>
+                <div class="bar-track"><div class="bar-fill" style="width:@(pct)%;"></div></div>
+                <span class="bar-val">@DinhDang.So(g.GiaTri)h (+@DinhDang.So(g.GiaTri2)h tăng ca)</span>
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Cơ cấu nhân sự theo bộ phận</h3>
+        </div>
+        @foreach (var b in d.NhanVienTheoBoPhan)
+        {
+            int pct = (int)Math.Round(b.GiaTri2 * 100m / maxNvBp);
+            <div class="bar-row">
+                <span class="bar-label">@b.Nhan</span>
+                <div class="bar-track"><div class="bar-fill" style="width:@(pct)%;background:#2563EB;"></div></div>
+                <span class="bar-val">@b.GiaTri / @b.GiaTri2 NV</span>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Ca làm việc hôm nay (@d.LichHomNay.Count lượt)</h3>
+        </div>
+        @if (d.LichHomNay.Count == 0)
+        {
+            <div class="empty-state">
+                <h4>Chưa có ca phân công hôm nay</h4>
+                <p>Lịch làm việc sẽ xuất hiện sau khi quản lý xếp ca.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrap" style="max-height:320px;">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Nhân viên</th><th>Ca</th><th>Giờ</th><th>Trạng thái</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in d.LichHomNay.Take(15))
+                        {
+                            <tr>
+                                <td><strong>@row.HoTen</strong> <span style="color:var(--text-muted);">(@row.TenBoPhan)</span></td>
+                                <td><span class="shift-chip" style="background:@row.MauCa;">@row.TenCa</span></td>
+                                <td>@(row.GioVao.HasValue ? $"{row.GioVaoText} - {row.GioRaText}" : row.KhungGio)</td>
+                                <td><span class="badge @(row.DaChamCong ? "badge-green" : "badge-slate")">@row.TenTrangThai</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Sinh nhật trong tháng @DateTime.Today.Month (@d.SinhNhatThangNay.Count nhân viên)</h3>
+        </div>
+        @if (d.SinhNhatThangNay.Count == 0)
+        {
+            <div class="empty-state">Không có nhân viên sinh nhật tháng này.</div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Mã</th><th>Họ tên</th><th>Ngày sinh</th><th>Chức vụ</th></tr></thead>
+                    <tbody>
+                        @foreach (var nv in d.SinhNhatThangNay)
+                        {
+                            <tr>
+                                <td><strong>@nv.MaNV</strong></td>
+                                <td>@nv.HoTen</td>
+                                <td>@DinhDang.Ngay(nv.NgaySinh)</td>
+                                <td>@nv.ChucVu</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

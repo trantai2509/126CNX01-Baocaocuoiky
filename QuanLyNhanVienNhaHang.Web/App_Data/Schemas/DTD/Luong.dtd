@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Luong.dtd - DTD (Document Type Definition) cho Data/Luong.xml (bảng lương theo tháng).
+  Cấu trúc lồng: DanhSachBangLuong > BangLuong (Thang, Nam, TrangThai) > ChiTietLuong (MaNV).
+
+  Tương đương về CẤU TRÚC với lược đồ Schemas/Luong.xsd:
+    xs:sequence → dấu phẩy (đúng thứ tự); minOccurs="0" → ?; maxOccurs="unbounded" → *;
+    use="required" → #REQUIRED; xs:enumeration trên THUỘC TÍNH @TrangThai → kiểu liệt kê (A | B | C).
+    ChiTietLuong/@MaNV chỉ là CDATA, KHÔNG thể là ID: cùng một nhân viên xuất hiện ở bảng lương của
+    nhiều tháng, trong khi giá trị ID phải duy nhất trên toàn tài liệu.
+
+  DTD so với XSD - vì sao ứng dụng kiểm tra dữ liệu bằng XSD trước MỌI lần ghi file:
+    • DTD chỉ mô tả cấu trúc; mọi nội dung đều là chuỗi. DTD không biểu diễn được kiểu dữ liệu,
+      mẫu (pattern), miền giá trị, độ dài hay danh mục giá trị cho nội dung phần tử.
+    • DTD không có khóa ghép (Thang, Nam) cho BangLuong, cũng không có ràng buộc "MaNV duy nhất trong
+      phạm vi một BangLuong" - XSD làm được nhờ xs:key / xs:unique khai báo theo phạm vi phần tử.
+    • DTD không hiểu không gian tên: xmlns:xsi được khai báo như thuộc tính thường.
+  DTD chỉ dùng để đối chiếu trong màn hình "Công cụ XML" (CongCuXmlBUS.KiemTraDtd).
+
+  Ràng buộc của XSD mà DTD này KHÔNG diễn đạt được:
+    • @Thang là số nguyên 1..12; @Nam là số nguyên 2000..2100; NgayTinh, NgayChot kiểu xs:dateTime.
+    • NguoiChot là tên đăng nhập hợp lệ; HoTen 2..50 chữ cái; LoaiHinh ∈ {ToanThoiGian, BanThoiGian}.
+    • Các khoản tiền là số nguyên không âm; ngày công, giờ làm là số thập phân không âm (2 chữ số lẻ);
+      số lần/số phút/số ngày là số nguyên không âm.
+-->
+
+<!ELEMENT DanhSachBangLuong (BangLuong*)>
+<!ATTLIST DanhSachBangLuong
+  xmlns:xsi                     CDATA #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation CDATA #IMPLIED>
+
+<!ELEMENT BangLuong (NgayTinh, NgayChot?, NguoiChot?, ChiTietLuong*)>
+<!ATTLIST BangLuong
+  Thang     CDATA                           #REQUIRED
+  Nam       CDATA                           #REQUIRED
+  TrangThai (TamTinh | DaChot | DaThanhToan) #REQUIRED>
+
+<!ELEMENT NgayTinh  (#PCDATA)>
+<!ELEMENT NgayChot  (#PCDATA)>
+<!ELEMENT NguoiChot (#PCDATA)>
+
+<!ELEMENT ChiTietLuong (HoTen, TenBoPhan, LoaiHinh, LuongCoBan, LuongTheoGio, NgayCongChuan,
+                        NgayCong, SoGioLam, SoGioTangCa, SoLanDiMuon, SoPhutDiMuon,
+                        SoNgayNghiCoPhep, SoNgayNghiKhongPhep,
+                        LuongNgayCong, TienTangCa, PhuCap, PhuCapCaDem, ThuongChuyenCan, ThuongKhac,
+                        PhatDiMuon, PhatNghiKhongPhep, BaoHiem, KhauTruKhac,
+                        TongThuNhap, TongKhauTru, ThucLinh, GhiChu?)>
+<!ATTLIST ChiTietLuong
+  MaNV CDATA #REQUIRED>
+
+<!-- Ảnh chụp thông tin nhân viên tại thời điểm tính lương -->
+<!ELEMENT HoTen         (#PCDATA)>
+<!ELEMENT TenBoPhan     (#PCDATA)>
+<!ELEMENT LoaiHinh      (#PCDATA)>
+<!ELEMENT LuongCoBan    (#PCDATA)>
+<!ELEMENT LuongTheoGio  (#PCDATA)>
+<!ELEMENT NgayCongChuan (#PCDATA)>
+<!-- Số liệu chấm công -->
+<!ELEMENT NgayCong            (#PCDATA)>
+<!ELEMENT SoGioLam            (#PCDATA)>
+<!ELEMENT SoGioTangCa         (#PCDATA)>
+<!ELEMENT SoLanDiMuon         (#PCDATA)>
+<!ELEMENT SoPhutDiMuon        (#PCDATA)>
+<!ELEMENT SoNgayNghiCoPhep    (#PCDATA)>
+<!ELEMENT SoNgayNghiKhongPhep (#PCDATA)>
+<!-- Thu nhập -->
+<!ELEMENT LuongNgayCong   (#PCDATA)>
+<!ELEMENT TienTangCa      (#PCDATA)>
+<!ELEMENT PhuCap          (#PCDATA)>
+<!ELEMENT PhuCapCaDem     (#PCDATA)>
+<!ELEMENT ThuongChuyenCan (#PCDATA)>
+<!ELEMENT ThuongKhac      (#PCDATA)>
+<!-- Khấu trừ -->
+<!ELEMENT PhatDiMuon        (#PCDATA)>
+<!ELEMENT PhatNghiKhongPhep (#PCDATA)>
+<!ELEMENT BaoHiem           (#PCDATA)>
+<!ELEMENT KhauTruKhac       (#PCDATA)>
+<!-- Tổng hợp -->
+<!ELEMENT TongThuNhap (#PCDATA)>
+<!ELEMENT TongKhauTru (#PCDATA)>
+<!ELEMENT ThucLinh    (#PCDATA)>
+<!ELEMENT GhiChu      (#PCDATA)>

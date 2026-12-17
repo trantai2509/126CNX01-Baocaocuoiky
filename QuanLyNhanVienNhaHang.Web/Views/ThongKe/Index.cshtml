@@ -1,0 +1,167 @@
+@model ThongKeWebViewModel
+@{
+    ViewData["Title"] = "Thống kê theo tháng";
+    ViewData["Subtitle"] = $"Tổng hợp từ dữ liệu nhân sự, chấm công và quỹ lương tháng {Model.Thang:00}/{Model.Nam}";
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="subtabs" style="margin:0;">
+            <a asp-action="Index" asp-route-tab="nhansu" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" class="subtab @(Model.Tab == "nhansu" ? "active" : "")">Nhân sự</a>
+            <a asp-action="Index" asp-route-tab="chamcong" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" class="subtab @(Model.Tab == "chamcong" ? "active" : "")">Chấm công &amp; Đi muộn</a>
+            <a asp-action="Index" asp-route-tab="luong" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" class="subtab @(Model.Tab == "luong" ? "active" : "")">Quỹ lương 6 tháng</a>
+        </div>
+
+        <form method="get" asp-action="Index" class="btn-group" style="margin:0;">
+            <input type="hidden" name="tab" value="@Model.Tab" />
+            <input type="number" name="thang" min="1" max="12" value="@Model.Thang" class="form-control" style="width:74px;" />
+            <input type="number" name="nam" min="2020" max="2100" value="@Model.Nam" class="form-control" style="width:88px;" />
+            <button type="submit" class="btn btn-sql">Xem kỳ</button>
+            <a asp-action="XuatXml" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" class="btn btn-xml">Tải số liệu thống kê</a>
+        </form>
+    </div>
+</div>
+
+@if (Model.Tab == "chamcong")
+{
+    var cc = Model.ChamCong;
+    decimal maxGio = cc.GioLamTheoBoPhan.Count > 0 ? Math.Max(1m, cc.GioLamTheoBoPhan.Max(x => x.GiaTri)) : 1m;
+    <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Tổng ca phân / Đã chấm</div><div class="kpi-value">@cc.TongCaPhan / @cc.SoCaDaCham</div><div class="kpi-sub">Chưa chấm: @cc.SoCaChuaCham</div></div>
+        <div class="kpi-card"><div class="kpi-label">Tỷ lệ đúng giờ</div><div class="kpi-value">@DinhDang.So(cc.TyLeDungGio)%</div><div class="kpi-sub">Đúng @cc.DungGio · Muộn @cc.DiMuon · Sớm @cc.VeSom</div></div>
+        <div class="kpi-card"><div class="kpi-label">Tổng giờ làm / OT</div><div class="kpi-value">@DinhDang.So(cc.TongGioLam)h</div><div class="kpi-sub">Tăng ca: @DinhDang.So(cc.TongGioTangCa)h</div></div>
+        <div class="kpi-card"><div class="kpi-label">Chuyên cần</div><div class="kpi-value">@DinhDang.So(cc.TyLeChuyenCan)%</div><div class="kpi-sub">Phép: @cc.NghiCoPhep · K.phép: @cc.NghiKhongPhep</div></div>
+    </div>
+
+    <div class="two-col">
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Giờ làm &amp; tăng ca theo bộ phận</h3>
+            @foreach (var b in cc.GioLamTheoBoPhan)
+            {
+                int pct = (int)Math.Round(b.GiaTri * 100m / maxGio);
+                <div class="bar-row">
+                    <span class="bar-label">@b.Nhan</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:@(pct)%;"></div></div>
+                    <span class="bar-val">@DinhDang.So(b.GiaTri)h (+@DinhDang.So(b.GiaTri2)h)</span>
+                </div>
+            }
+        </div>
+
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Top 10 nhân viên đi muộn tháng @Model.Thang.ToString("00")/@Model.Nam</h3>
+            @if (cc.TopDiMuon.Count == 0)
+            {
+                <div class="empty-state">Không có nhân viên đi muộn trong tháng này.</div>
+            }
+            else
+            {
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Mã</th><th>Họ tên</th><th class="num">Số lần</th><th class="num">Tổng phút</th></tr></thead>
+                        <tbody>
+                            @foreach (var m in cc.TopDiMuon)
+                            {
+                                <tr><td><strong>@m.Ma</strong></td><td>@m.Nhan</td><td class="num">@m.GiaTri</td><td class="num">@m.GiaTri2 phút</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+}
+else if (Model.Tab == "luong")
+{
+    var l = Model.Luong;
+    decimal maxTrend = Model.XuHuong6Thang.Count > 0 ? Math.Max(1m, Model.XuHuong6Thang.Max(x => x.GiaTri)) : 1m;
+    decimal maxBp = l.TheoBoPhan.Count > 0 ? Math.Max(1m, l.TheoBoPhan.Max(x => x.GiaTri)) : 1m;
+
+    @if (!l.CoDuLieu)
+    {
+        <div class="empty-state">Tháng @Model.Thang.ToString("00")/@Model.Nam chưa có dữ liệu bảng lương để thống kê.</div>
+    }
+    else
+    {
+        <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Tổng thực lĩnh kỳ</div><div class="kpi-value" style="font-size:20px;">@DinhDang.Tien(l.TongThucLinh)</div><div class="kpi-sub">@l.SoNhanVien nhân viên · @l.TrangThai?.Ten()</div></div>
+            <div class="kpi-card"><div class="kpi-label">Thu nhập bình quân</div><div class="kpi-value" style="font-size:20px;">@DinhDang.Tien(l.TrungBinh)</div><div class="kpi-sub">Cao nhất: @DinhDang.Tien(l.CaoNhat)</div></div>
+            <div class="kpi-card"><div class="kpi-label">Tổng tiền tăng ca</div><div class="kpi-value" style="font-size:20px;">@DinhDang.Tien(l.TongTienTangCa)</div><div class="kpi-sub">Tổng thưởng: @DinhDang.Tien(l.TongThuong)</div></div>
+            <div class="kpi-card"><div class="kpi-label">Tổng bảo hiểm (10,5%)</div><div class="kpi-value" style="font-size:20px;">@DinhDang.Tien(l.TongBaoHiem)</div><div class="kpi-sub">Tổng khấu trừ: @DinhDang.Tien(l.TongKhauTru)</div></div>
+        </div>
+    }
+
+    <div class="two-col">
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Xu hướng quỹ lương 6 tháng gần nhất</h3>
+            @foreach (var x in Model.XuHuong6Thang)
+            {
+                int pct = (int)Math.Round(x.GiaTri * 100m / maxTrend);
+                <div class="bar-row">
+                    <span class="bar-label">@x.Nhan</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:@(pct)%;background:#16A34A;"></div></div>
+                    <span class="bar-val" style="min-width:115px;">@DinhDang.Tien(x.GiaTri)</span>
+                </div>
+            }
+        </div>
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Quỹ lương thực lĩnh theo bộ phận</h3>
+            @foreach (var b in l.TheoBoPhan)
+            {
+                int pct = (int)Math.Round(b.GiaTri * 100m / maxBp);
+                <div class="bar-row">
+                    <span class="bar-label">@b.Nhan</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:@(pct)%;"></div></div>
+                    <span class="bar-val" style="min-width:115px;">@DinhDang.Tien(b.GiaTri)</span>
+                </div>
+            }
+        </div>
+    </div>
+}
+else
+{
+    var ns = Model.NhanSu;
+    decimal maxBp = ns.TheoBoPhan.Count > 0 ? Math.Max(1m, ns.TheoBoPhan.Max(x => x.GiaTri2)) : 1m;
+    <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Tổng hồ sơ nhân sự</div><div class="kpi-value">@ns.TongSo</div><div class="kpi-sub">@ns.TheoBoPhan.Count bộ phận</div></div>
+        <div class="kpi-card"><div class="kpi-label">Đang làm việc</div><div class="kpi-value">@ns.DangLam</div><div class="kpi-sub">Tạm nghỉ: @ns.TamNghi · Đã nghỉ: @ns.DaNghiViec</div></div>
+        <div class="kpi-card"><div class="kpi-label">Toàn / Bán thời gian</div><div class="kpi-value">@ns.ToanThoiGian / @ns.BanThoiGian</div><div class="kpi-sub">Nam @ns.Nam · Nữ @ns.Nu</div></div>
+        <div class="kpi-card"><div class="kpi-label">Độ tuổi trung bình</div><div class="kpi-value">@ns.TuoiTrungBinh tuổi</div><div class="kpi-sub">Tính trên nhân sự chưa nghỉ</div></div>
+    </div>
+
+    <div class="two-col">
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Nhân sự theo bộ phận (Đang làm / Tổng)</h3>
+            @foreach (var b in ns.TheoBoPhan)
+            {
+                int pct = (int)Math.Round(b.GiaTri2 * 100m / maxBp);
+                <div class="bar-row">
+                    <span class="bar-label">@b.Nhan</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:@(pct)%;"></div></div>
+                    <span class="bar-val">@b.GiaTri / @b.GiaTri2</span>
+                </div>
+            }
+        </div>
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Phân bổ độ tuổi &amp; thâm niên</h3>
+            @foreach (var g in ns.TheoDoTuoi)
+            {
+                int pct = ns.TongSo > 0 ? (int)Math.Round(g.GiaTri * 100m / ns.TongSo) : 0;
+                <div class="bar-row">
+                    <span class="bar-label">Tuổi @g.Nhan</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:@(pct)%;background:#2563EB;"></div></div>
+                    <span class="bar-val">@g.GiaTri NV</span>
+                </div>
+            }
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:12px 0;" />
+            @foreach (var g in ns.TheoThamNien)
+            {
+                int pct = ns.TongSo > 0 ? (int)Math.Round(g.GiaTri * 100m / ns.TongSo) : 0;
+                <div class="bar-row">
+                    <span class="bar-label">@g.Nhan</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:@(pct)%;background:#7C3AED;"></div></div>
+                    <span class="bar-val">@g.GiaTri NV</span>
+                </div>
+            }
+        </div>
+    </div>
+}

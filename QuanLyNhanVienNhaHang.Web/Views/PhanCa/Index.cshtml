@@ -1,0 +1,240 @@
+@model PhanCaTuanViewModel
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Phân ca theo tuần";
+    ViewData["Subtitle"] = $"Tuần {Model.Lich.TuNgay:dd/MM/yyyy} – {Model.Lich.DenNgay:dd/MM/yyyy} · Kiểm tra 7 quy tắc (qua đêm, trùng giờ hai ngày, định biên)";
+    bool coQuyenSua = Guard.CoQuyenSua(ChucNangWeb.PhanCa);
+    string prevWeek = Model.Lich.TuNgay.AddDays(-7).ToString("yyyy-MM-dd");
+    string nextWeek = Model.Lich.TuNgay.AddDays(7).ToString("yyyy-MM-dd");
+    string curDay = Model.NgayChon.ToString("yyyy-MM-dd");
+}
+
+
+@if (Model.ThangDaKhoaLuong)
+{
+    <div class="alert alert-warning">
+        <strong>Cảnh báo khóa kỳ lương:</strong> Tuần này thuộc tháng đã chốt bảng lương nên các thao tác thêm/hủy phân ca sẽ bị chặn ở phía máy chủ.
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="btn-group">
+            <a asp-action="Index" asp-route-ngay="@prevWeek" asp-route-maBP="@Model.MaBP" class="btn btn-secondary">◀ Tuần trước</a>
+            <a asp-action="Index" asp-route-ngay="@DateTime.Today.ToString("yyyy-MM-dd")" asp-route-maBP="@Model.MaBP" class="btn btn-secondary">Hôm nay</a>
+            <a asp-action="Index" asp-route-ngay="@nextWeek" asp-route-maBP="@Model.MaBP" class="btn btn-secondary">Tuần sau ▶</a>
+        </div>
+
+        <form method="get" asp-action="Index" class="btn-group" style="margin:0;">
+            <input type="date" name="ngay" value="@curDay" class="form-control" />
+            <select name="maBP" class="form-control">
+                <option value="">-- Tất cả bộ phận --</option>
+                @foreach (var bp in Model.DanhSachBoPhan)
+                {
+                    <option value="@bp.MaBP" selected="@(string.Equals(Model.MaBP, bp.MaBP, StringComparison.OrdinalIgnoreCase))">@bp.MaBP – @bp.TenBoPhan</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-sql">Xem tuần</button>
+            <a asp-action="XuatLichTuan" asp-route-ngay="@curDay" asp-route-maBP="@Model.MaBP" target="_blank" class="btn btn-secondary">In lịch tuần</a>
+        </form>
+    </div>
+
+    @if (coQuyenSua)
+    {
+        <div class="btn-group" style="margin-bottom:12px;">
+            <form asp-action="SaoChepTuan" method="post" style="margin:0;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ngayTuanDich" value="@curDay" />
+                <input type="hidden" name="maBP" value="@Model.MaBP" />
+                <button type="submit" class="btn btn-sm btn-secondary">Sao chép từ tuần trước</button>
+            </form>
+            <form asp-action="XoaLichTuan" method="post" style="margin:0;" onsubmit="return confirm('Xóa các ca chưa chấm công trong tuần này?');">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ngayChon" value="@curDay" />
+                <input type="hidden" name="maBP" value="@Model.MaBP" />
+                <button type="submit" class="btn btn-sm btn-danger">Xóa lịch chưa chấm trong tuần</button>
+            </form>
+        </div>
+    }
+
+    @if (Model.Lich.Dong.Count == 0)
+    {
+        <div class="empty-state">
+            <h4>Không có nhân viên hoặc phân ca trong tuần này</h4>
+            <p>Hãy chuyển bộ chọn tuần hoặc phân ca mới bằng biểu mẫu phía dưới.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nhân viên</th>
+                        @for (int i = 0; i < 7; i++)
+                        {
+                            var ng = Model.Lich.TuNgay.AddDays(i);
+                            <th>@HienThi.TenThuNgan(ng.DayOfWeek) @ng.ToString("dd/MM")</th>
+                        }
+                        <th class="num">Tổng ca</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var dong in Model.Lich.Dong)
+                    {
+                        <tr>
+                            <td>
+                                <div style="font-weight:700;">@dong.NhanVien.HoTen</div>
+                                <div style="font-size:11.5px;color:var(--text-muted);">@dong.NhanVien.MaNV · @dong.TenBoPhan</div>
+                            </td>
+                            @for (int i = 0; i < 7; i++)
+                            {
+                                var o = dong.O[i];
+                                <td>
+                                    @foreach (var c in o.Ca)
+                                    {
+                                        <span class="shift-chip" style="background:@c.MauCa;">
+                                            @c.TenCa @(c.DaChamCong ? "✓" : "")
+                                            @if (coQuyenSua && !c.DaChamCong)
+                                            {
+                                                <form asp-action="HuyPhanCa" method="post" style="display:inline;margin:0 0 0 3px;">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="maPC" value="@c.MaPC" />
+                                                    <input type="hidden" name="ngayChon" value="@curDay" />
+                                                    <input type="hidden" name="maBP" value="@Model.MaBP" />
+                                                    <button type="submit" title="Hủy phân ca @c.MaPC"
+                                                            style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:0 2px;">×</button>
+                                                </form>
+                                            }
+                                        </span>
+                                    }
+                                </td>
+                            }
+                            <td class="num"><strong>@dong.TongSoCa</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<div class="card">
+    <h3 class="card-title" style="margin-bottom:10px;">Định biên nhân sự theo ca (Đã phân / Tối đa)</h3>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Ca làm</th>
+                    @for (int i = 0; i < 7; i++)
+                    {
+                        var ng = Model.Lich.TuNgay.AddDays(i);
+                        <th class="num">@HienThi.TenThuNgan(ng.DayOfWeek) @ng.ToString("dd/MM")</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ca in Model.Lich.DanhSachCa)
+                {
+                    <tr>
+                        <td><span class="shift-chip" style="background:@ca.MauHienThi;">@ca.TenCa</span> <span style="font-size:12px;color:var(--text-muted);">@ca.KhungGio</span></td>
+                        @for (int i = 0; i < 7; i++)
+                        {
+                            var ng = Model.Lich.TuNgay.AddDays(i);
+                            int so = Model.Lich.SoNguoiTheoNgayCa.TryGetValue(LichTuan.Khoa(ng, ca.MaCa), out int x) ? x : 0;
+                            string cls = so >= ca.SoNguoiToiDa ? "badge-red" : so * 10 >= ca.SoNguoiToiDa * 8 ? "badge-amber" : "badge-green";
+                            <td class="num"><span class="badge @cls">@so/@ca.SoNguoiToiDa</span></td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (coQuyenSua)
+{
+    <div class="two-col">
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Phân ca đơn lẻ (Kiểm tra trùng giờ qua đêm &amp; định biên)</h3>
+            <form asp-action="PhanCong" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="returnMaBP" value="@Model.MaBP" />
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Nhân viên đang làm <span class="req">*</span></label>
+                        <select name="maNV" class="form-control" required>
+                            @foreach (var nv in Model.NhanVienDangLam)
+                            {
+                                <option value="@nv.MaNV">@nv.MaNV – @nv.HoTen (@nv.TenBoPhan)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ca làm việc <span class="req">*</span></label>
+                        <select name="maCa" class="form-control" required>
+                            @foreach (var ca in Model.Lich.DanhSachCa)
+                            {
+                                <option value="@ca.MaCa">@ca.MaCa – @ca.TenCa (@ca.KhungGio · tối đa @ca.SoNguoiToiDa)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ngày làm việc <span class="req">*</span></label>
+                        <input type="date" name="ngay" value="@curDay" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ghi chú</label>
+                        <input type="text" name="ghiChu" class="form-control" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:12px;">Phân ca ngay</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Phân ca hàng loạt theo khoảng ngày &amp; thứ</h3>
+            <form asp-action="PhanHangLoat" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="MaBP" value="@Model.MaBP" />
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Từ ngày</label>
+                        <input type="date" name="TuNgay" value="@Model.Lich.TuNgay.ToString("yyyy-MM-dd")" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Đến ngày</label>
+                        <input type="date" name="DenNgay" value="@Model.Lich.DenNgay.ToString("yyyy-MM-dd")" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Chọn nhân viên (giữ Ctrl chọn nhiều)</label>
+                        <select name="DanhSachMaNV" multiple size="5" class="form-control" required>
+                            @foreach (var nv in Model.NhanVienDangLam)
+                            {
+                                <option value="@nv.MaNV">@nv.MaNV – @nv.HoTen</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Chọn ca &amp; thứ áp dụng</label>
+                        <select name="DanhSachMaCa" multiple size="3" class="form-control" required style="margin-bottom:6px;">
+                            @foreach (var ca in Model.Lich.DanhSachCa)
+                            {
+                                <option value="@ca.MaCa">@ca.MaCa – @ca.TenCa</option>
+                            }
+                        </select>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px;">
+                            @foreach (int dow in new[] { 1, 2, 3, 4, 5, 6, 0 })
+                            {
+                                <label style="display:inline-flex;align-items:center;gap:3px;">
+                                    <input type="checkbox" name="CacThu" value="@dow" checked /> @HienThi.TenThuNgan((DayOfWeek)dow)
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:12px;">Chạy phân ca hàng loạt</button>
+            </form>
+        </div>
+    </div>
+}

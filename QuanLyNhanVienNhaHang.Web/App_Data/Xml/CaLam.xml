@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachCaLam xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../Schemas/CaLam.xsd">
+  <CaLam MaCa="CA01">
+    <TenCa>Ca sáng</TenCa>
+    <GioBatDau>06:00</GioBatDau>
+    <GioKetThuc>14:00</GioKetThuc>
+    <HeSoLuong>1</HeSoLuong>
+    <SoNguoiToiDa>16</SoNguoiToiDa>
+    <MauHienThi>#F59E0B</MauHienThi>
+    <MoTa>Chuẩn bị nguyên liệu, phục vụ bữa sáng và bữa trưa</MoTa>
+  </CaLam>
+  <CaLam MaCa="CA02">
+    <TenCa>Ca chiều</TenCa>
+    <GioBatDau>14:00</GioBatDau>
+    <GioKetThuc>22:00</GioKetThuc>
+    <HeSoLuong>1</HeSoLuong>
+    <SoNguoiToiDa>16</SoNguoiToiDa>
+    <MauHienThi>#2563EB</MauHienThi>
+    <MoTa>Phục vụ bữa tối, dọn dẹp cuối ngày</MoTa>
+  </CaLam>
+  <CaLam MaCa="CA03">
+    <TenCa>Ca tối</TenCa>
+    <GioBatDau>22:00</GioBatDau>
+    <GioKetThuc>06:00</GioKetThuc>
+    <HeSoLuong>1.3</HeSoLuong>
+    <SoNguoiToiDa>3</SoNguoiToiDa>
+    <MauHienThi>#7C3AED</MauHienThi>
+    <MoTa>Trực đêm, bảo vệ tài sản (phụ cấp ca đêm 30%)</MoTa>
+  </CaLam>
+  <CaLam MaCa="CA04">
+    <TenCa>Ca gãy cao điểm</TenCa>
+    <GioBatDau>17:00</GioBatDau>
+    <GioKetThuc>22:00</GioKetThuc>
+    <HeSoLuong>1.15</HeSoLuong>
+    <SoNguoiToiDa>10</SoNguoiToiDa>
+    <MauHienThi>#10B981</MauHienThi>
+    <MoTa>Hỗ trợ khung giờ ăn tối và tiệc cao điểm</MoTa>
+  </CaLam>
+</DanhSachCaLam>

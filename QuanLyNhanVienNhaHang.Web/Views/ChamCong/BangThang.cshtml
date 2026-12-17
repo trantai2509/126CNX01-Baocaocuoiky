@@ -1,0 +1,75 @@
+@model ChamCongThangViewModel
+@{
+    ViewData["Title"] = $"Bảng chấm công tháng {Model.Thang:00}/{Model.Nam}";
+    ViewData["Subtitle"] = "Ma trận ký hiệu X (Đúng giờ), M (Muộn), S (Sớm), MS (Muộn & sớm), P (Có phép), K (Không phép), ? (Chưa chấm)";
+}
+
+<div class="subtabs">
+    <a asp-action="Index" class="subtab">Chấm công theo ngày</a>
+    <a asp-action="TongHopThang" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maBP="@Model.MaBP" class="subtab">Tổng hợp tháng</a>
+    <a asp-action="BangThang" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maBP="@Model.MaBP" class="subtab active">Bảng công tháng</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <form method="get" asp-action="BangThang" class="filter-bar" style="margin:0;flex:1;">
+            <label>Tháng:</label>
+            <input type="number" name="thang" min="1" max="12" value="@Model.Thang" class="form-control" style="width:78px;" />
+            <label>Năm:</label>
+            <input type="number" name="nam" min="2020" max="2100" value="@Model.Nam" class="form-control" style="width:92px;" />
+            <select name="maBP" class="form-control">
+                <option value="">-- Tất cả bộ phận --</option>
+                @foreach (var bp in Model.DanhSachBoPhan)
+                {
+                    <option value="@bp.MaBP" selected="@(string.Equals(Model.MaBP, bp.MaBP, StringComparison.OrdinalIgnoreCase))">@bp.TenBoPhan</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-sql">Xem bảng công</button>
+            <a asp-action="XuatBangCong" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maBP="@Model.MaBP" target="_blank" class="btn btn-secondary">In bảng công</a>
+        </form>
+    </div>
+
+    @if (Model.BangThang.Dong.Count == 0)
+    {
+        <div class="empty-state">Chưa có dữ liệu phân ca trong tháng @Model.Thang.ToString("00")/@Model.Nam.</div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table" style="font-size:12px;">
+                <thead>
+                    <tr>
+                        <th>Mã NV</th>
+                        <th>Họ tên</th>
+                        @for (int i = 1; i <= Model.BangThang.SoNgay; i++)
+                        {
+                            <th style="text-align:center;padding:6px 4px;">@i</th>
+                        }
+                        <th class="num">Công</th>
+                        <th class="num">Muộn</th>
+                        <th class="num">Nghỉ</th>
+                        <th class="num">OT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.BangThang.Dong)
+                    {
+                        <tr>
+                            <td><strong>@d.MaNV</strong></td>
+                            <td style="white-space:nowrap;">@d.HoTen</td>
+                            @for (int i = 1; i <= Model.BangThang.SoNgay; i++)
+                            {
+                                string kh = d.KyHieu != null && i < d.KyHieu.Length ? d.KyHieu[i] : "";
+                                <td style="text-align:center;padding:5px 3px;">@kh</td>
+                            }
+                            <td class="num"><strong>@DinhDang.So(d.NgayCong)</strong></td>
+                            <td class="num">@d.SoLanDiMuon</td>
+                            <td class="num">@d.SoNgayNghi</td>
+                            <td class="num">@DinhDang.So(d.SoGioTangCa)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

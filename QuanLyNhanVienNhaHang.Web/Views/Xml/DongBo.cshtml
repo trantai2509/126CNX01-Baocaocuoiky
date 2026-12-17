@@ -1,0 +1,132 @@
+@model XmlDongBoViewModel
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Đồng bộ 2 CSDL SQL Server qua XML trung gian";
+    ViewData["Subtitle"] = "Xuất XML trung gian ──▶ Giao dịch SQL CSDL đích (phát hiện trùng lần 2) ──▶ Hậu kiểm đọc lại dữ liệu";
+    bool coQuyenSua = Guard.CoQuyenSua(ChucNangWeb.CongCuXml);
+    var st = Model.KetNoiSql;
+}
+
+<div class="scope-banner @(st.SqlServerKhaDung ? "scope-sql" : "alert-error")">
+    <div style="width:100%;">
+        <div style="font-weight:700;margin-bottom:4px;">
+            Trạng thái kết nối SQL Server:
+            <span class="badge @(st.SqlServerKhaDung ? "badge-green" : "badge-red")">
+                @(st.SqlServerKhaDung ? "Sẵn sàng cả 2 CSDL" : "MẤT KẾT NỐI SQL SERVER")
+            </span>
+        </div>
+        <div>@st.MoTaTrangThai</div>
+        <div style="font-size:12px;margin-top:6px;">
+            <strong>Bảng &amp; trường đồng bộ:</strong>
+            <code>dbo.BoPhan</code> (MaBP, TenBoPhan, MoTa, MaTruongBoPhan) ·
+            <code>dbo.CaLam</code> (MaCa, TenCa, GioBatDau, GioKetThuc, HeSoLuong, SoNguoiToiDa, MauHienThi, MoTa) ·
+            <code>dbo.NhanVien</code> (MaNV, MaBP, HoTen, GioiTinh, NgaySinh, CCCD, SoDienThoai, Email, DiaChi, ChucVu, LoaiHinh, NgayVaoLam, LuongCoBan, LuongTheoGio, PhuCap, TrangThai, GhiChu).
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h3 class="card-title">Thực thi đồng bộ hai chiều qua tệp XML trung gian</h3>
+            <div style="font-size:12px;color:var(--text-muted);">
+                Chính: <code>QLNV_SenVang_Web_Primary.mdf</code> (@st.SoNhanVienChinh NV) · Chi nhánh: <code>QLNV_SenVang_Web_BranchSync.mdf</code> (@st.SoNhanVienChiNhanh NV)
+            </div>
+        </div>
+        @if (coQuyenSua)
+        {
+            <div class="btn-group">
+                <form asp-action="ThucHienDongBo" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="tuChinhSangChiNhanh" value="false" />
+                    <input type="hidden" name="maNV" value="NV201" />
+                    <button type="submit" class="btn btn-primary">Chi nhánh ──▶ XML ──▶ Chính</button>
+                </form>
+                <form asp-action="ThucHienDongBo" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="tuChinhSangChiNhanh" value="true" />
+                    <input type="hidden" name="maNV" value="NV040" />
+                    <button type="submit" class="btn btn-sql">Chính ──▶ XML ──▶ Chi nhánh</button>
+                </form>
+                <form asp-action="CheDoMatKetNoiSql" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="matKetNoi" value="@(st.SqlServerKhaDung ? "true" : "false")" />
+                    <button type="submit" class="btn btn-sm btn-secondary">
+                        @(st.SqlServerKhaDung ? "Thử giả lập mất kết nối SQL" : "Khôi phục kết nối SQL")
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+
+    @if (Model.KetQuaDongBo != null)
+    {
+        var kq = Model.KetQuaDongBo;
+        <div class="alert @(kq.ThanhCong ? "alert-success" : "alert-error")">
+            <div><strong>@kq.ChieuDongBo</strong> (@kq.ThoiGian.ToString("dd/MM/yyyy HH:mm:ss"))</div>
+            <div>Tệp XML trung gian: <code>@kq.DuongDanXmlTrungGian</code></div>
+            @foreach (var d in kq.ChiTiet.Take(10)) { <div>• @d</div> }
+        </div>
+    }
+
+    <h4 style="margin:12px 0 8px;">Đối chiếu cùng mã nhân viên ở 3 nơi: CSDL Nguồn | XML Trung Gian | CSDL Đích</h4>
+    <div class="table-wrap" style="max-height:360px;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã NV</th>
+                    <th>Tại CSDL Nguồn</th>
+                    <th>Tại Tệp XML Trung Gian</th>
+                    <th>Tại CSDL Đích (Hậu kiểm)</th>
+                    <th>Kết quả 3 nơi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.BangDoiChieu)
+                {
+                    <tr style="@(r.MaNV == Model.MaNVDoiChieu ? "background:#FFF7ED;" : "")">
+                        <td><strong>@r.MaNV</strong></td>
+                        <td>@r.HoTenNguon <span style="color:var(--text-muted);">(@r.BoPhanNguon)</span></td>
+                        <td>@(r.CoTrongXmlTrungGian ? r.HoTenXml : "Chưa có trong XML gần nhất")</td>
+                        <td>@(r.CoTrongDich ? $"{r.HoTenDich} ({r.ChucVuDich})" : "Chưa có ở CSDL đích")</td>
+                        <td><span class="badge @(r.KhopCaBaNoi ? "badge-green" : "badge-slate")">@(r.KhopCaBaNoi ? "Khớp 3/3 nơi" : "Chưa đồng bộ đủ")</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <h3 class="card-title" style="margin-bottom:8px;">Nhật ký đồng bộ (<code>dbo.LichSuDongBo</code>)</h3>
+        @if (Model.LichSu.Count == 0)
+        {
+            <div class="empty-state">Chưa có lượt đồng bộ nào được ghi nhận.</div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Thời gian</th><th>Chiều</th><th>Tệp XML</th><th>Ghi chú hậu kiểm</th></tr></thead>
+                    <tbody>
+                        @foreach (var h in Model.LichSu)
+                        {
+                            <tr>
+                                <td style="white-space:nowrap;">@h.ThoiGian.ToString("dd/MM HH:mm:ss")</td>
+                                <td>@h.ChieuDongBo</td>
+                                <td><code>@h.DuongDanXml</code></td>
+                                <td>@h.GhiChu</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <h3 class="card-title" style="margin-bottom:8px;">Nội dung tệp XML trung gian gần nhất</h3>
+        <pre class="xml-box" style="max-height:320px;">@(string.IsNullOrEmpty(Model.NoiDungXmlTrungGian) ? "(Nhấn một nút đồng bộ ở trên để sinh và kiểm tra tệp XML trung gian)" : Model.NoiDungXmlTrungGian)</pre>
+    </div>
+</div>

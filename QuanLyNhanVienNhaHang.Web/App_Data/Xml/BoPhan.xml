@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachBoPhan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../Schemas/BoPhan.xsd">
+  <BoPhan MaBP="BP01">
+    <TenBoPhan>Phục vụ</TenBoPhan>
+    <MoTa>Đón khách, order món, phục vụ bàn</MoTa>
+    <TruongBoPhan>NV010</TruongBoPhan>
+  </BoPhan>
+  <BoPhan MaBP="BP02">
+    <TenBoPhan>Bếp</TenBoPhan>
+    <MoTa>Sơ chế, chế biến món ăn, bảo đảm vệ sinh an toàn thực phẩm</MoTa>
+    <TruongBoPhan>NV003</TruongBoPhan>
+  </BoPhan>
+  <BoPhan MaBP="BP03">
+    <TenBoPhan>Thu ngân</TenBoPhan>
+    <MoTa>Thanh toán, xuất hóa đơn, quản lý quỹ tiền mặt</MoTa>
+    <TruongBoPhan>NV020</TruongBoPhan>
+  </BoPhan>
+  <BoPhan MaBP="BP04">
+    <TenBoPhan>Bảo vệ</TenBoPhan>
+    <MoTa>Giữ xe, an ninh, trực đêm</MoTa>
+    <TruongBoPhan>NV026</TruongBoPhan>
+  </BoPhan>
+  <BoPhan MaBP="BP05">
+    <TenBoPhan>Tạp vụ</TenBoPhan>
+    <MoTa>Vệ sinh khu vực ăn uống, rửa chén bát</MoTa>
+  </BoPhan>
+  <BoPhan MaBP="BP06">
+    <TenBoPhan>Pha chế</TenBoPhan>
+    <MoTa>Pha chế đồ uống, quầy bar</MoTa>
+    <TruongBoPhan>NV023</TruongBoPhan>
+  </BoPhan>
+  <BoPhan MaBP="BP07">
+    <TenBoPhan>Quản lý</TenBoPhan>
+    <MoTa>Điều hành ca, quản lý nhân sự</MoTa>
+    <TruongBoPhan>NV001</TruongBoPhan>
+  </BoPhan>
+  <BoPhan MaBP="BP08">
+    <TenBoPhan>Tiệc &amp; Sự kiện</TenBoPhan>
+    <MoTa>Tổ chức tiệc cưới, hội nghị, phục vụ bàn VIP</MoTa>
+    <TruongBoPhan>NV033</TruongBoPhan>
+  </BoPhan>
+</DanhSachBoPhan>
