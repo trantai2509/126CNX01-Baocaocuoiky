@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <RootNamespace>QuanLyNhanVienNhaHang.Web</RootNamespace>
+    <AssemblyName>QuanLyNhanVienNhaHang.Web</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.7" />
+  </ItemGroup>
+
+  <!-- Liên kết CHỈ ĐỌC tới DTO, XML helper và các hàm quy tắc thuần của project WinForms -->
+  <ItemGroup>
+    <Compile Include="..\QuanLyNhanVienNhaHang\DTO\*.cs" LinkBase="Shared\DTO" />
+    <Compile Include="..\QuanLyNhanVienNhaHang\DAL\TepXml.cs" Link="Shared\DAL\TepXml.cs" />
+    <Compile Include="..\QuanLyNhanVienNhaHang\DAL\XmlExceptions.cs" Link="Shared\DAL\XmlExceptions.cs" />
+    <Compile Include="..\QuanLyNhanVienNhaHang\DAL\XmlHelper.cs" Link="Shared\DAL\XmlHelper.cs" />
+    <Compile Include="..\QuanLyNhanVienNhaHang\BUS\QuyTac.cs" Link="Shared\BUS\QuyTac.cs" />
+  </ItemGroup>
+
+  <!-- Không sao chép tệp database vật lý ra bin để tránh khóa tệp LocalDB khi build/F5 -->
+  <ItemGroup>
+    <Content Remove="App_Data\Database\**" />
+    <None Remove="App_Data\Database\**" />
+  </ItemGroup>
+
+</Project>

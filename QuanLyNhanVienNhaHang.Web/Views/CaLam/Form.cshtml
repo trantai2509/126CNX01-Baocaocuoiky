@@ -1,0 +1,53 @@
+@model CaLamFormViewModel
+@{
+    ViewData["Title"] = Model.LaThemMoi ? "Thêm ca làm việc" : $"Sửa ca {Model.CaLam.MaCa}";
+    ViewData["Subtitle"] = "Ca có giờ kết thúc ≤ giờ bắt đầu được tính là ca qua đêm";
+}
+
+<div class="card" style="max-width:740px;">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="validation-summary-errors"></div>
+    }
+    <form asp-action="@(Model.LaThemMoi ? "TaoMoi" : "Sua")" method="post">
+        @Html.AntiForgeryToken()
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Mã ca <span class="req">*</span></label>
+                <input asp-for="CaLam.MaCa" class="form-control" readonly="@(!Model.LaThemMoi)" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Tên ca <span class="req">*</span></label>
+                <input asp-for="CaLam.TenCa" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Giờ bắt đầu (HH:mm) <span class="req">*</span></label>
+                <input asp-for="GioBatDauText" class="form-control" placeholder="06:00" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Giờ kết thúc (HH:mm) <span class="req">*</span></label>
+                <input asp-for="GioKetThucText" class="form-control" placeholder="14:00 hoặc 06:00 nếu qua đêm" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Hệ số lương (1.0 – 3.0) <span class="req">*</span></label>
+                <input asp-for="CaLam.HeSoLuong" type="number" step="0.05" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Định biên tối đa (1 – 100 người) <span class="req">*</span></label>
+                <input asp-for="CaLam.SoNguoiToiDa" type="number" min="1" max="100" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Màu hiển thị (#RRGGBB) <span class="req">*</span></label>
+                <input asp-for="CaLam.MauHienThi" class="form-control" />
+            </div>
+            <div class="form-group full">
+                <label class="form-label">Mô tả</label>
+                <textarea asp-for="CaLam.MoTa" rows="2" class="form-control"></textarea>
+            </div>
+        </div>
+        <div class="btn-group" style="margin-top:16px;">
+            <button type="submit" class="btn btn-primary">Lưu ca làm</button>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </div>
+    </form>
+</div>

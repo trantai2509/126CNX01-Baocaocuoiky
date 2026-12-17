@@ -1,0 +1,17 @@
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Không đủ quyền truy cập";
+    ViewData["Subtitle"] = "Liên hệ quản trị viên nếu bạn cần sử dụng chức năng này.";
+    string tenChucNang = ViewBag.TenChucNang as string ?? "này";
+}
+<div class="card" style="max-width:620px;">
+    <div class="alert alert-error">
+        <strong>Truy cập bị từ chối.</strong> Tài khoản <strong>@Guard.TenDangNhap</strong>
+        (vai trò <strong>@(Guard.VaiTroHienTai?.Ten() ?? "Khách")</strong>) không được phép truy cập hoặc thay đổi dữ liệu ở mục <strong>@tenChucNang</strong>.
+    </div>
+    <p style="color:var(--text-muted);margin-bottom:16px;">
+        Quy tắc phân quyền đối chiếu theo hệ thống Nhà hàng Sen Vàng:
+        Quản trị được toàn quyền; Quản lý không truy cập Bảng lương &amp; Quản trị; Kế toán chỉ được xem Chấm công (không sửa) và thao tác Bảng lương (trừ mở khóa).
+    </p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Quay về Tổng quan</a>
+</div>

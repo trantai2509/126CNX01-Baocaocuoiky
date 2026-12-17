@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+node_modules/
+GoiNopBaiCuoiKy/
+App_Data/Database/*.mdf
+App_Data/Database/*.ldf
+App_Data/Exports/
+App_Data/Backups/
+*.user
+*.suo

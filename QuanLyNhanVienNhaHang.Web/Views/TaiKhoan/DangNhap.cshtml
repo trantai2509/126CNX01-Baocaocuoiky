@@ -1,0 +1,42 @@
+@model DangNhapViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = "_Layout";
+}
+<div class="login-wrap">
+    <div class="login-card">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+            <div class="brand-logo" style="width:44px;height:44px;font-size:18px;">SV</div>
+            <div>
+                <h2 style="margin:0;font-size:20px;font-weight:800;">Nhà hàng Sen Vàng</h2>
+                <div style="font-size:12.5px;color:var(--text-muted);">Cổng quản lý nhân viên</div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ThongBaoLoi))
+        {
+            <div class="alert alert-error">@Model.ThongBaoLoi</div>
+        }
+
+        <form asp-action="DangNhap" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div class="form-group" style="margin-bottom:13px;">
+                <label class="form-label" asp-for="TenDangNhap">Tên đăng nhập <span class="req">*</span></label>
+                <input asp-for="TenDangNhap" class="form-control" placeholder="Nhập tên tài khoản" autofocus autocomplete="username" />
+                <span asp-validation-for="TenDangNhap"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:18px;">
+                <label class="form-label" asp-for="MatKhau">Mật khẩu <span class="req">*</span></label>
+                <input asp-for="MatKhau" type="password" class="form-control" placeholder="Nhập mật khẩu" autocomplete="current-password" />
+                <span asp-validation-for="MatKhau"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:10px 14px;font-size:14px;">Đăng nhập</button>
+        </form>
+
+
+    </div>
+</div>

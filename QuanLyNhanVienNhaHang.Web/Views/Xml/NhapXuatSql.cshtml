@@ -1,0 +1,93 @@
+@model XmlNhapXuatViewModel
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Nhập XML vào SQL Server & Xuất lọc LINQ to XML";
+    ViewData["Subtitle"] = "Đọc file XML nhân sự kiểm tra hợp lệ trước khi lưu SQL · Truy vấn SQL Server và xuất file XML mới";
+    bool coQuyenSua = Guard.CoQuyenSua(ChucNangWeb.CongCuXml);
+}
+
+<div class="two-col">
+    <div class="card">
+        <div class="scope-banner scope-sql">
+            <div><strong>[NHẬP THAY ĐỔI VÀO SQL SERVER]</strong> Đọc tệp XML đầu vào, kiểm tra mã bộ phận, tuổi, CCCD, SĐT, lương tối thiểu vùng rồi ghi các dòng hợp lệ vào <code>dbo.NhanVien</code>. Dòng sai hoặc trùng được liệt kê rõ ràng.</div>
+        </div>
+
+        <div class="card-header">
+            <h3 class="card-title">Nhập nhân viên từ XML ──▶ SQL Server</h3>
+            <a asp-action="TaiXmlMauNhap" class="btn btn-sm btn-secondary">Tải file XML mẫu</a>
+        </div>
+
+        <form asp-action="NhapXmlVaoSql" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
+            <input type="hidden" name="maBP" value="@Model.MaBP" />
+
+            <div class="form-group" style="margin-bottom:10px;">
+                <label class="form-label">Chọn file XML nhân viên (.xml)</label>
+                <input type="file" name="xmlFile" accept=".xml" class="form-control" />
+            </div>
+
+            <div style="display:grid;gap:6px;margin-bottom:14px;font-size:13px;">
+                <label><input type="checkbox" name="capNhatNeuTrung" value="true" checked="@Model.CapNhatNeuTrung" /> Cập nhật nếu trùng mã nhân viên (bỏ chọn sẽ bỏ qua bản ghi trùng)</label>
+            </div>
+
+            @if (coQuyenSua)
+            {
+                <div class="btn-group">
+                    <button type="submit" name="suDungMau" value="false" class="btn btn-sql">Nhập file đã chọn vào SQL</button>
+                    <button type="submit" name="suDungMau" value="true" class="btn btn-primary">Nhập nhanh bằng file XML mẫu</button>
+                </div>
+            }
+        </form>
+
+        @if (Model.KetQuaNhap != null)
+        {
+            var kq = Model.KetQuaNhap;
+            <div style="margin-top:16px;padding:12px;border-radius:8px;border:1px solid var(--border-color);background:#FAFAFA;">
+                <div style="font-weight:700;margin-bottom:6px;">@kq.ThongDiep</div>
+                <div class="btn-group" style="margin-bottom:8px;">
+                    <span class="badge badge-slate">Trong file: @kq.SoDongTrongFile</span>
+                    <span class="badge badge-green">Thêm mới: @kq.SoThemMoi</span>
+                    <span class="badge badge-blue">Cập nhật: @kq.SoCapNhat</span>
+                    <span class="badge badge-red">Bỏ qua/Lỗi: @kq.SoBoQua</span>
+                </div>
+                @if (kq.ChiTietKetQua.Count > 0)
+                {
+                    <div style="font-size:12.5px;color:#14532D;margin-bottom:6px;">
+                        @foreach (var line in kq.ChiTietKetQua) { <div>✓ @line</div> }
+                    </div>
+                }
+                @if (kq.ChiTietLoi.Count > 0)
+                {
+                    <div style="font-size:12.5px;color:#7F1D1D;">
+                        @foreach (var err in kq.ChiTietLoi) { <div>✗ @err</div> }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <div class="scope-banner scope-xml">
+            <div><strong>[TRUY VẤN SQL ──▶ XUẤT TỆP XML BẰNG LINQ TO XML]</strong> Thao tác chỉ đọc SQL và xuất tải tệp XML theo điều kiện lọc (kèm <code>&lt;ThongTinXuat&gt;</code>), không sửa đổi CSDL.</div>
+        </div>
+
+        <form id="sqlFilterForm" method="get" asp-action="NhapXuatSql" class="filter-bar">
+            <input id="sqlTuKhoaInput" type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control" style="flex:1;" placeholder="Tìm không dấu trong SQL..." />
+            <select id="sqlMaBpSelect" name="maBP" class="form-control">
+                <option value="">-- Tất cả bộ phận --</option>
+                @foreach (var bp in Model.DanhSachBoPhan)
+                {
+                    <option value="@bp.MaBP" selected="@(string.Equals(Model.MaBP, bp.MaBP, StringComparison.OrdinalIgnoreCase))">@bp.MaBP – @bp.TenBoPhan</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-sql">Lọc SQL</button>
+            <a id="btnSqlXuatXml" asp-action="XuatXmlDaLoc" asp-route-tuKhoa="@Model.TuKhoa" asp-route-maBP="@Model.MaBP" class="btn btn-xml">Tải XML đã lọc</a>
+        </form>
+
+        <div id="sqlCountInfo" style="margin-bottom:8px;font-size:12.5px;color:var(--text-muted);">
+            Khớp <strong>@Model.KetQuaSql.Count</strong> dòng từ SQL Server · Xem trước cây XML sẽ tải về:
+        </div>
+        <pre id="sqlXmlPreview" class="xml-box" style="max-height:420px;">@Model.XmlXemTruoc</pre>
+    </div>
+</div>

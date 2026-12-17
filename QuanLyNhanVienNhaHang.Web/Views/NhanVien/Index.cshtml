@@ -1,0 +1,122 @@
+@model NhanVienIndexViewModel
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Danh sách Nhân viên";
+    ViewData["Subtitle"] = "Tìm nhân viên theo tên, bộ phận hoặc tình trạng làm việc.";
+    bool coQuyenSua = Guard.CoQuyenSua(ChucNangWeb.NhanVien);
+}
+
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h3 class="card-title">Nhân sự Nhà hàng Sen Vàng</h3>
+            <div id="nvCountInfo" style="font-size:12.5px;color:var(--text-muted);">
+                Đang hiển thị <strong>@Model.DanhSachNhanVien.Count</strong> / @Model.TongSoTrongHeThong nhân viên
+            </div>
+        </div>
+        <div class="btn-group">
+            @if (coQuyenSua)
+            {
+                <a asp-action="TaoMoi" class="btn btn-primary">+ Thêm nhân viên</a>
+            }
+            <a id="btnNvXuatXml" asp-action="XuatXml"
+               asp-route-tuKhoa="@Model.TuKhoa"
+               asp-route-maBP="@Model.MaBP"
+               asp-route-trangThai="@Model.TrangThai"
+               asp-route-loaiHinh="@Model.LoaiHinh"
+               class="btn btn-xml">Tải tệp danh sách đã lọc</a>
+            <a id="btnNvXuatHtml" asp-action="XuatHtml" asp-route-trangThai="@Model.TrangThai" asp-route-loaiHinh="@Model.LoaiHinh" asp-route-maBP="@Model.MaBP" asp-route-tuKhoa="@Model.TuKhoa" target="_blank" class="btn btn-secondary">Xem bản in</a>
+            <a id="btnNvXuatExcel" asp-action="XuatExcel" asp-route-trangThai="@Model.TrangThai" asp-route-loaiHinh="@Model.LoaiHinh" asp-route-tuKhoa="@Model.TuKhoa" asp-route-maBP="@Model.MaBP" class="btn btn-secondary">Tải bảng Excel</a>
+        </div>
+    </div>
+
+    <form id="nvFilterForm" method="get" asp-action="Index" class="filter-bar">
+        <input id="nvTuKhoaInput" type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control" style="min-width:240px;flex:1;"
+               placeholder="Tìm theo mã, họ tên không dấu (vd: nguyen), SĐT, CCCD..." />
+
+        <select id="nvMaBpSelect" name="maBP" class="form-control" style="min-width:170px;">
+            <option value="">-- Tất cả bộ phận --</option>
+            @foreach (var bp in Model.DanhSachBoPhan)
+            {
+                <option value="@bp.MaBP" selected="@(string.Equals(Model.MaBP, bp.MaBP, StringComparison.OrdinalIgnoreCase))">@bp.MaBP – @bp.TenBoPhan</option>
+            }
+        </select>
+
+        <select id="nvTrangThaiSelect" name="trangThai" class="form-control" style="min-width:155px;">
+            <option value="">-- Tất cả trạng thái --</option>
+            @foreach (TrangThaiNhanVien tt in Enum.GetValues(typeof(TrangThaiNhanVien)))
+            {
+                <option value="@tt" selected="@(Model.TrangThai == tt)">@tt.Ten()</option>
+            }
+        </select>
+
+        <select id="nvLoaiHinhSelect" name="loaiHinh" class="form-control" style="min-width:165px;">
+            <option value="">-- Tất cả loại hình --</option>
+            @foreach (LoaiHinhLamViec lh in Enum.GetValues(typeof(LoaiHinhLamViec)))
+            {
+                <option value="@lh" selected="@(Model.LoaiHinh == lh)">@lh.Ten()</option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-sql">Lọc / Tìm kiếm</button>
+        <a asp-action="Index" class="btn btn-secondary">Đặt lại</a>
+    </form>
+
+    <div id="nvEmptyState" class="empty-state" style="@(Model.DanhSachNhanVien.Count == 0 ? "" : "display:none;")">
+        <h4>Không tìm thấy nhân viên phù hợp</h4>
+        <p>Hãy thử xóa bớt bộ lọc hoặc nhập từ khóa khác (ví dụ <code>nguyen</code> hoặc để trống toàn bộ).</p>
+        <a asp-action="Index" class="btn btn-secondary">Hiển thị lại tất cả</a>
+    </div>
+
+    <div id="nvTableContainer" class="table-wrap" style="@(Model.DanhSachNhanVien.Count > 0 ? "" : "display:none;")">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã NV</th>
+                    <th>Họ tên</th>
+                    <th>Bộ phận</th>
+                    <th>Chức vụ</th>
+                    <th>Loại hình</th>
+                    <th>SĐT</th>
+                    <th class="num">Mức lương</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="nvTableBody">
+                    @foreach (var nv in Model.DanhSachNhanVien)
+                    {
+                        string badgeCls = nv.TrangThai switch
+                        {
+                            TrangThaiNhanVien.DangLam => "badge-green",
+                            TrangThaiNhanVien.TamNghi => "badge-amber",
+                            _ => "badge-red"
+                        };
+                        <tr>
+                            <td><strong>@nv.MaNV</strong></td>
+                            <td>
+                                <div style="font-weight:600;">@nv.HoTen</div>
+                                <div style="font-size:11.5px;color:var(--text-muted);">@nv.GioiTinh.Ten() · @nv.Tuoi tuổi</div>
+                            </td>
+                            <td><span class="badge badge-slate">@nv.TenBoPhan</span></td>
+                            <td>@nv.ChucVu</td>
+                            <td>@nv.TenLoaiHinh</td>
+                            <td>@nv.SoDienThoai</td>
+                            <td class="num">@nv.MucLuongHienThi</td>
+                            <td><span class="badge @badgeCls">@nv.TenTrangThai</span></td>
+                            <td>
+                                <div class="btn-group">
+                                    <a asp-action="HoSo" asp-route-id="@nv.MaNV" class="btn btn-sm btn-secondary">Hồ sơ</a>
+                                    @if (coQuyenSua)
+                                    {
+                                        <a asp-action="Sua" asp-route-id="@nv.MaNV" class="btn btn-sm btn-primary">Sửa</a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+</div>

@@ -1,0 +1,51 @@
+@model BoPhanIndexViewModel
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Quản lý Bộ phận";
+    ViewData["Subtitle"] = "Danh mục bộ phận, trưởng bộ phận & quy tắc chặn xóa khi còn nhân viên";
+    bool coQuyenSua = Guard.CoQuyenSua(ChucNangWeb.BoPhan);
+}
+
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Danh sách Bộ phận (@Model.DanhSachBoPhan.Count bộ phận)</h3>
+        @if (coQuyenSua)
+        {
+            <a asp-action="TaoMoi" class="btn btn-primary">+ Thêm bộ phận</a>
+        }
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th>Mã BP</th><th>Tên bộ phận</th><th>Trưởng bộ phận</th><th class="num">Đang làm</th><th>Mô tả</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var bp in Model.DanhSachBoPhan)
+                {
+                    string lyDo = Model.LyDoKhongXoa.TryGetValue(bp.MaBP, out var l) ? l : null;
+                    <tr>
+                        <td><strong>@bp.MaBP</strong></td>
+                        <td><strong>@bp.TenBoPhan</strong></td>
+                        <td>@(string.IsNullOrEmpty(bp.TenTruongBoPhan) ? "Chưa gán" : $"{bp.TenTruongBoPhan} ({bp.MaTruongBoPhan})")</td>
+                        <td class="num"><span class="badge badge-blue">@bp.SoNhanVien NV</span></td>
+                        <td>@(bp.MoTa ?? "—")</td>
+                        <td>
+                            <div class="btn-group">
+                                @if (coQuyenSua)
+                                {
+                                    <a asp-action="Sua" asp-route-id="@bp.MaBP" class="btn btn-sm btn-primary">Sửa</a>
+                                    <form asp-action="Xoa" asp-route-id="@bp.MaBP" method="post" style="margin:0;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger" title="@(lyDo ?? "Xóa bộ phận")">Xóa</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

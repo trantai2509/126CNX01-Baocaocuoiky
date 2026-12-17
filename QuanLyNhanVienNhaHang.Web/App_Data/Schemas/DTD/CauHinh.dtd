@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CauHinh.dtd - DTD (Document Type Definition) cho Data/CauHinh.xml (thông tin nhà hàng, quy định
+  chấm công, quy định tính lương, danh sách ngày lễ).
+
+  Tương đương về CẤU TRÚC với lược đồ Schemas/CauHinh.xsd:
+    xs:sequence → dấu phẩy (đúng thứ tự); minOccurs="0" → ?; maxOccurs="unbounded" → *;
+    use="required" → #REQUIRED; phần tử chỉ có thuộc tính (NgayLe) → EMPTY.
+
+  DTD so với XSD - vì sao ứng dụng kiểm tra dữ liệu bằng XSD trước MỌI lần ghi file:
+    • DTD chỉ mô tả cấu trúc; mọi nội dung đều là chuỗi. DTD không biểu diễn được kiểu dữ liệu,
+      mẫu (pattern), miền giá trị, độ dài hay danh mục giá trị cho nội dung phần tử. Với file cấu hình
+      đây là thiếu sót lớn nhất: XSD giới hạn chặt từng quy định (ví dụ NgayCongChuan 20..31,
+      hệ số tăng ca 1..5, tỷ lệ bảo hiểm 0..100%), DTD chấp nhận mọi chuỗi.
+    • DTD không có xs:unique: "mỗi ngày lễ chỉ khai báo một lần" chỉ được XSD bảo đảm.
+    • DTD không hiểu không gian tên: xmlns:xsi được khai báo như thuộc tính thường.
+  DTD chỉ dùng để đối chiếu trong màn hình "Công cụ XML" (CongCuXmlBUS.KiemTraDtd).
+
+  Ràng buộc của XSD mà DTD này KHÔNG diễn đạt được:
+    • TenNhaHang 1..100 ký tự; SoDienThoai đúng mẫu; Email đúng định dạng.
+    • SoPhutChoPhepMuon, SoPhutChoPhepVeSom 0..60; SoPhutToiThieuTangCa 0..240.
+    • NgayCongChuan 20..31; các hệ số tăng ca 1..5; tiền phạt/thưởng/lương tối thiểu là số nguyên không âm;
+      SoLanMuonToiDaDuocThuong và SoNgayCongToiThieuDongBH 0..31; các tỷ lệ bảo hiểm 0..100.
+    • NgayLe/@Ngay kiểu xs:date và không trùng nhau; NgayLe/@Ten 1..100 ký tự.
+-->
+
+<!ELEMENT CauHinh (ThongTinNhaHang, QuyDinhChamCong, QuyDinhLuong, DanhSachNgayLe)>
+<!ATTLIST CauHinh
+  xmlns:xsi                     CDATA #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation CDATA #IMPLIED>
+
+<!ELEMENT ThongTinNhaHang (TenNhaHang, DiaChi, SoDienThoai, Email?)>
+<!ELEMENT TenNhaHang  (#PCDATA)>
+<!ELEMENT DiaChi      (#PCDATA)>
+<!ELEMENT SoDienThoai (#PCDATA)>
+<!ELEMENT Email       (#PCDATA)>
+
+<!ELEMENT QuyDinhChamCong (SoPhutChoPhepMuon, SoPhutChoPhepVeSom, SoPhutToiThieuTangCa)>
+<!ELEMENT SoPhutChoPhepMuon    (#PCDATA)>
+<!ELEMENT SoPhutChoPhepVeSom   (#PCDATA)>
+<!ELEMENT SoPhutToiThieuTangCa (#PCDATA)>
+
+<!ELEMENT QuyDinhLuong (NgayCongChuan, HeSoTangCaNgayThuong, HeSoTangCaNgayNghi, HeSoTangCaNgayLe,
+                        PhatDiMuonMoiLan, PhatNghiKhongPhep, ThuongChuyenCan, SoLanMuonToiDaDuocThuong,
+                        TyLeBHXH, TyLeBHYT, TyLeBHTN, SoNgayCongToiThieuDongBH, LuongToiThieuVung)>
+<!ELEMENT NgayCongChuan            (#PCDATA)>
+<!ELEMENT HeSoTangCaNgayThuong     (#PCDATA)>
+<!ELEMENT HeSoTangCaNgayNghi       (#PCDATA)>
+<!ELEMENT HeSoTangCaNgayLe         (#PCDATA)>
+<!ELEMENT PhatDiMuonMoiLan         (#PCDATA)>
+<!ELEMENT PhatNghiKhongPhep        (#PCDATA)>
+<!ELEMENT ThuongChuyenCan          (#PCDATA)>
+<!ELEMENT SoLanMuonToiDaDuocThuong (#PCDATA)>
+<!ELEMENT TyLeBHXH                 (#PCDATA)>
+<!ELEMENT TyLeBHYT                 (#PCDATA)>
+<!ELEMENT TyLeBHTN                 (#PCDATA)>
+<!ELEMENT SoNgayCongToiThieuDongBH (#PCDATA)>
+<!ELEMENT LuongToiThieuVung        (#PCDATA)>
+
+<!ELEMENT DanhSachNgayLe (NgayLe*)>
+<!ELEMENT NgayLe EMPTY>
+<!ATTLIST NgayLe
+  Ngay CDATA #REQUIRED
+  Ten  CDATA #REQUIRED>

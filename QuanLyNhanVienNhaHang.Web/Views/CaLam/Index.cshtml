@@ -1,0 +1,140 @@
+@using System.Globalization
+@model CaLamIndexViewModel
+@inject WebPermissionGuard Guard
+@{
+    ViewData["Title"] = "Danh mục Ca làm việc";
+    ViewData["Subtitle"] = "Ca sáng, chiều, ca gãy, ca tối qua đêm (+1)";
+    bool coQuyenSua = Guard.CoQuyenSua(ChucNangWeb.CaLam);
+    var inv = CultureInfo.InvariantCulture;
+    double nowPct = DateTime.Now.TimeOfDay.TotalMinutes / 14.40;
+}
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h3 class="card-title">Biểu đồ ca trong ngày (0h – 24h)</h3>
+            <div style="font-size:12px;color:var(--text-muted);">Trực quan khung giờ 24h và ca qua đêm · @(coQuyenSua ? "Bấm vào thanh ca để chỉnh sửa" : "Chế độ chỉ xem")</div>
+        </div>
+        <span style="font-size:12px;color:#DC2626;font-weight:600;">● Vạch đỏ: giờ hiện tại (@DateTime.Now.ToString("HH:mm"))</span>
+    </div>
+
+    <div class="timeline-24h">
+        <div class="tl-row tl-axis-row">
+            <div class="tl-label"></div>
+            <div class="tl-axis">
+                @for (int h = 0; h <= 24; h += 2)
+                {
+                    <span class="tl-tick" style="left:@((h * 100.0 / 24.0).ToString("0.##", inv))%;">@(h)h</span>
+                }
+            </div>
+        </div>
+
+        @foreach (var c in Model.DanhSachCaLam)
+        {
+            double startMin = c.GioBatDau.TotalMinutes;
+            double endMin = c.GioKetThuc.TotalMinutes;
+            <div class="tl-row">
+                <div class="tl-label">
+                    <div class="tl-name">
+                        <span class="tl-dot" style="background:@c.MauHienThi;"></span>
+                        <span>@c.TenCa</span>
+                        <span style="font-weight:500;color:var(--text-muted);">@c.KhungGio@(c.QuaDem ? " (+1)" : "")</span>
+                    </div>
+                    <div class="tl-sub">@DinhDang.SoGio(c.ThoiLuongGio) · hệ số ×@DinhDang.So(c.HeSoLuong)@(c.QuaDem ? " · qua đêm" : "")</div>
+                </div>
+
+                @if (coQuyenSua)
+                {
+                    <a asp-action="Sua" asp-route-id="@c.MaCa" class="tl-track" title="Chỉnh sửa @c.TenCa (@c.KhungGio)">
+                        @for (int h = 2; h < 24; h += 2)
+                        {
+                            <span class="tl-gridline" style="left:@((h * 100.0 / 24.0).ToString("0.##", inv))%;"></span>
+                        }
+                        <span class="tl-now" style="left:@(nowPct.ToString("0.##", inv))%;"></span>
+                        @if (!c.QuaDem)
+                        {
+                            double wPct = Math.Max(2.0, (endMin - startMin) / 14.40);
+                            <span class="tl-bar" style="left:@((startMin / 14.40).ToString("0.##", inv))%;width:@(wPct.ToString("0.##", inv))%;background:@c.MauHienThi;">@c.KhungGio</span>
+                        }
+                        else
+                        {
+                            double wMorning = Math.Max(2.0, endMin / 14.40);
+                            double wNight = Math.Max(2.0, (1440.0 - startMin) / 14.40);
+                            <span class="tl-bar" style="left:0%;width:@(wMorning.ToString("0.##", inv))%;background:@c.MauHienThi;">qua đêm (+1)</span>
+                            <span class="tl-bar" style="left:@((startMin / 14.40).ToString("0.##", inv))%;width:@(wNight.ToString("0.##", inv))%;background:@c.MauHienThi;">@(wNight > 7.5 ? DinhDang.Gio(c.GioBatDau) : "")</span>
+                        }
+                    </a>
+                }
+                else
+                {
+                    <div class="tl-track">
+                        @for (int h = 2; h < 24; h += 2)
+                        {
+                            <span class="tl-gridline" style="left:@((h * 100.0 / 24.0).ToString("0.##", inv))%;"></span>
+                        }
+                        <span class="tl-now" style="left:@(nowPct.ToString("0.##", inv))%;"></span>
+                        @if (!c.QuaDem)
+                        {
+                            double wPct = Math.Max(2.0, (endMin - startMin) / 14.40);
+                            <span class="tl-bar" style="left:@((startMin / 14.40).ToString("0.##", inv))%;width:@(wPct.ToString("0.##", inv))%;background:@c.MauHienThi;">@c.KhungGio</span>
+                        }
+                        else
+                        {
+                            double wMorning = Math.Max(2.0, endMin / 14.40);
+                            double wNight = Math.Max(2.0, (1440.0 - startMin) / 14.40);
+                            <span class="tl-bar" style="left:0%;width:@(wMorning.ToString("0.##", inv))%;background:@c.MauHienThi;">qua đêm (+1)</span>
+                            <span class="tl-bar" style="left:@((startMin / 14.40).ToString("0.##", inv))%;width:@(wNight.ToString("0.##", inv))%;background:@c.MauHienThi;">@(wNight > 7.5 ? DinhDang.Gio(c.GioBatDau) : "")</span>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Danh sách Ca làm (@Model.DanhSachCaLam.Count ca)</h3>
+        @if (coQuyenSua)
+        {
+            <a asp-action="TaoMoi" class="btn btn-primary">+ Thêm ca làm</a>
+        }
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th>Mã ca</th><th>Tên ca</th><th>Khung giờ</th><th class="num">Thời lượng</th><th class="num">Hệ số</th><th class="num">Tối đa</th><th>Loại ca</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.DanhSachCaLam)
+                {
+                    <tr>
+                        <td><strong>@c.MaCa</strong></td>
+                        <td><span class="shift-chip" style="background:@c.MauHienThi;">@c.TenCa</span></td>
+                        <td>@c.KhungGio</td>
+                        <td class="num">@DinhDang.SoGio(c.ThoiLuongGio)</td>
+                        <td class="num">×@DinhDang.So(c.HeSoLuong)</td>
+                        <td class="num">@c.SoNguoiToiDa người</td>
+                        <td>
+                            @if (c.QuaDem) { <span class="badge badge-purple">Qua đêm (+1)</span> }
+                            else { <span class="badge badge-slate">Trong ngày</span> }
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                @if (coQuyenSua)
+                                {
+                                    <a asp-action="Sua" asp-route-id="@c.MaCa" class="btn btn-sm btn-primary">Sửa</a>
+                                    <form asp-action="Xoa" asp-route-id="@c.MaCa" method="post" style="margin:0;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

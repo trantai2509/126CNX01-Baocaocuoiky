@@ -1,0 +1,72 @@
+@model XmlXsltViewModel
+@{
+    ViewData["Title"] = "Chuyển đổi XSLT sang HTML & Quan hệ SQL ↔ XML";
+    ViewData["Subtitle"] = "Trình diễn XslCompiledTransform xem ngay trên trình duyệt, cây XML phân cấp, FOR XML AUTO và DataSet.ReadXml";
+}
+
+<div class="card">
+    <form method="get" asp-action="BaoCaoXslt" class="filter-bar">
+        <select name="loai" class="form-control">
+            <option value="DanhSachNhanVien" selected="@(Model.LoaiBaoCao == "DanhSachNhanVien")">Danh sách nhân viên (DanhSachNhanVien.xslt)</option>
+            <option value="LichPhanCa" selected="@(Model.LoaiBaoCao == "LichPhanCa")">Lịch phân ca tuần (LichPhanCa.xslt)</option>
+            <option value="BangChamCong" selected="@(Model.LoaiBaoCao == "BangChamCong")">Bảng chấm công tháng (BangChamCong.xslt)</option>
+            <option value="BangLuong" selected="@(Model.LoaiBaoCao == "BangLuong")">Bảng lương tổng hợp (BangLuong.xslt)</option>
+            <option value="PhieuLuong" selected="@(Model.LoaiBaoCao == "PhieuLuong")">Phiếu lương cá nhân (PhieuLuong.xslt)</option>
+            <option value="BaoCaoNhanSuPhanCap" selected="@(Model.LoaiBaoCao == "BaoCaoNhanSuPhanCap")">Báo cáo phân cấp SQL→XML→HTML (BaoCaoNhanSuPhanCap.xslt)</option>
+        </select>
+
+        <select name="maBP" class="form-control">
+            <option value="">-- Tất cả bộ phận --</option>
+            @foreach (var bp in Model.DanhSachBoPhan)
+            {
+                <option value="@bp.MaBP" selected="@(string.Equals(Model.MaBP, bp.MaBP, StringComparison.OrdinalIgnoreCase))">@bp.MaBP – @bp.TenBoPhan</option>
+            }
+        </select>
+
+        <input type="number" name="thang" min="1" max="12" value="@Model.Thang" class="form-control" style="width:74px;" />
+        <input type="number" name="nam" min="2020" max="2100" value="@Model.Nam" class="form-control" style="width:88px;" />
+
+        <select name="maNV" class="form-control">
+            @foreach (var nv in Model.DanhSachNhanVien)
+            {
+                <option value="@nv.MaNV" selected="@(string.Equals(Model.MaNV, nv.MaNV, StringComparison.OrdinalIgnoreCase))">@nv.MaNV – @nv.HoTen</option>
+            }
+        </select>
+
+        <select name="bangForXml" class="form-control">
+            <option value="NhanVien" selected="@(Model.TenBangForXml == "NhanVien")">FOR XML: NhanVien</option>
+            <option value="BoPhan" selected="@(Model.TenBangForXml == "BoPhan")">FOR XML: BoPhan</option>
+            <option value="CaLam" selected="@(Model.TenBangForXml == "CaLam")">FOR XML: CaLam</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Biến đổi XSLT &amp; Nạp</button>
+        <a asp-action="XemHtmlDocLap" asp-route-loai="@Model.LoaiBaoCao" asp-route-maBP="@Model.MaBP"
+           asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maNV="@Model.MaNV"
+           target="_blank" class="btn btn-secondary">Mở trang HTML in</a>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.HtmlKetQua))
+    {
+        <h4 style="margin:6px 0 8px;">Xem trước báo cáo HTML sau biến đổi XSLT (<code>@Model.LoaiBaoCao</code>)</h4>
+        <iframe title="Báo cáo XSLT" style="width:100%;height:460px;border:1px solid var(--border-color);border-radius:8px;background:#fff;"
+                srcdoc="@Model.HtmlKetQua"></iframe>
+    }
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <h3 class="card-title" style="margin-bottom:8px;">SQL Server <code>FOR XML AUTO, ELEMENTS</code> (<code>dbo.@Model.TenBangForXml</code>)</h3>
+        <pre class="xml-box" style="max-height:360px;">@Model.ForXmlPreview</pre>
+    </div>
+
+    <div class="card">
+        <h3 class="card-title" style="margin-bottom:8px;">XML phân cấp 3 tầng &amp; ADO.NET <code>DataSet.ReadXml</code></h3>
+        <div style="margin-bottom:10px;">
+            @foreach (var tbl in Model.BangDataSet)
+            {
+                <span class="badge badge-blue" style="margin:2px;">@tbl</span>
+            }
+        </div>
+        <pre class="xml-box" style="max-height:310px;">@Model.XmlPhanCapPreview</pre>
+    </div>
+</div>

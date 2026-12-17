@@ -1,0 +1,109 @@
+@model ChamCongThangViewModel
+@{
+    ViewData["Title"] = $"Tổng hợp chấm công tháng {Model.Thang:00}/{Model.Nam}";
+    ViewData["Subtitle"] = "Tổng hợp số ca, đi muộn, về sớm, nghỉ phép, giờ làm, tăng ca và ngày công từng nhân viên";
+    decimal tongNgayCong = Model.BangTongHop.Sum(x => x.NgayCong);
+    decimal tongOt = Model.BangTongHop.Sum(x => x.TongGioTangCa);
+    int tongMuon = Model.BangTongHop.Sum(x => x.DiMuon);
+    int tongNghiKp = Model.BangTongHop.Sum(x => x.NghiKhongPhep);
+}
+
+<div class="subtabs">
+    <a asp-action="Index" class="subtab">Chấm công theo ngày</a>
+    <a asp-action="TongHopThang" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maBP="@Model.MaBP" class="subtab active">Tổng hợp tháng</a>
+    <a asp-action="BangThang" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maBP="@Model.MaBP" class="subtab">Bảng công tháng (Ký hiệu X/M/S/MS/P/K)</a>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Nhân viên trong kỳ</div>
+        <div class="kpi-value">@Model.BangTongHop.Count</div>
+        <div class="kpi-sub">Tháng @Model.Thang.ToString("00")/@Model.Nam</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Tổng ngày công quy đổi</div>
+        <div class="kpi-value">@DinhDang.So(tongNgayCong)</div>
+        <div class="kpi-sub">Tổng giờ làm: @DinhDang.So(Model.BangTongHop.Sum(x => x.TongGioLam)) giờ</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Tổng giờ tăng ca</div>
+        <div class="kpi-value" style="color:var(--blue);">@DinhDang.So(tongOt) h</div>
+        <div class="kpi-sub">Làm tròn bội số 0,5 giờ</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Lượt đi muộn · Nghỉ KP</div>
+        <div class="kpi-value" style="color:var(--amber);">@tongMuon · @tongNghiKp</div>
+        <div class="kpi-sub">Đi muộn / Nghỉ không phép</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <form method="get" asp-action="TongHopThang" class="filter-bar" style="margin:0;flex:1;">
+            <label>Tháng:</label>
+            <input type="number" name="thang" min="1" max="12" value="@Model.Thang" class="form-control" style="width:78px;" />
+            <label>Năm:</label>
+            <input type="number" name="nam" min="2020" max="2100" value="@Model.Nam" class="form-control" style="width:92px;" />
+            <select name="maBP" class="form-control">
+                <option value="">-- Tất cả bộ phận --</option>
+                @foreach (var bp in Model.DanhSachBoPhan)
+                {
+                    <option value="@bp.MaBP" selected="@(string.Equals(Model.MaBP, bp.MaBP, StringComparison.OrdinalIgnoreCase))">@bp.TenBoPhan</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-sql">Xem tổng hợp</button>
+            <a asp-action="XuatBangCong" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maBP="@Model.MaBP" target="_blank" class="btn btn-secondary">In bảng chấm công XSLT</a>
+        </form>
+    </div>
+
+    @if (Model.BangTongHop.Count == 0)
+    {
+        <div class="empty-state">Chưa có dữ liệu phân ca/chấm công trong tháng @Model.Thang.ToString("00")/@Model.Nam.</div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table compact-table">
+                <thead>
+                    <tr>
+                        <th>Mã NV</th>
+                        <th>Họ tên</th>
+                        <th>Bộ phận</th>
+                        <th class="num">Phân ca</th>
+                        <th class="num">Đi làm</th>
+                        <th class="num">Đúng giờ</th>
+                        <th class="num">Muộn</th>
+                        <th class="num">Sớm</th>
+                        <th class="num">Phép</th>
+                        <th class="num">Không phép</th>
+                        <th class="num">Chưa chấm</th>
+                        <th class="num">Giờ làm</th>
+                        <th class="num">Giờ TC</th>
+                        <th class="num">Ngày công</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.BangTongHop)
+                    {
+                        <tr>
+                            <td><strong>@d.MaNV</strong></td>
+                            <td>@d.HoTen</td>
+                            <td><span class="badge badge-slate">@d.TenBoPhan</span></td>
+                            <td class="num">@d.SoCaPhan</td>
+                            <td class="num">@d.SoCaDiLam</td>
+                            <td class="num"><span class="badge badge-green">@d.DungGio (@DinhDang.So(d.TyLeDungGio)%)</span></td>
+                            <td class="num">@d.DiMuon</td>
+                            <td class="num">@d.VeSom</td>
+                            <td class="num">@d.NghiCoPhep</td>
+                            <td class="num">@d.NghiKhongPhep</td>
+                            <td class="num">@d.ChuaCham</td>
+                            <td class="num">@DinhDang.So(d.TongGioLam)</td>
+                            <td class="num">@DinhDang.So(d.TongGioTangCa)</td>
+                            <td class="num"><strong>@DinhDang.So(d.NgayCong)</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

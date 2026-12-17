@@ -1,0 +1,92 @@
+@model NhanVienHoSoViewModel
+@inject WebPermissionGuard Guard
+@{
+    var nv = Model.NhanVien;
+    ViewData["Title"] = $"Hồ sơ {nv.MaNV} – {nv.HoTen}";
+    ViewData["Subtitle"] = $"{nv.ChucVu} · Bộ phận {nv.TenBoPhan}";
+    bool coQuyenSua = Guard.CoQuyenSua(ChucNangWeb.NhanVien);
+}
+
+<div class="two-col">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Thông tin cá nhân &amp; hợp đồng</h3>
+            <span class="badge @(nv.TrangThai == TrangThaiNhanVien.DangLam ? "badge-green" : "badge-amber")">@nv.TenTrangThai</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <tbody>
+                    <tr><th>Mã NV</th><td><strong>@nv.MaNV</strong></td></tr>
+                    <tr><th>Họ tên</th><td><strong>@nv.HoTen</strong> (@nv.GioiTinh.Ten() · @nv.Tuoi tuổi)</td></tr>
+                    <tr><th>Ngày sinh</th><td>@DinhDang.Ngay(nv.NgaySinh)</td></tr>
+                    <tr><th>CCCD</th><td>@nv.CCCD</td></tr>
+                    <tr><th>Điện thoại</th><td>@nv.SoDienThoai</td></tr>
+                    <tr><th>Email</th><td>@(nv.Email ?? "—")</td></tr>
+                    <tr><th>Địa chỉ</th><td>@(nv.DiaChi ?? "—")</td></tr>
+                    <tr><th>Bộ phận / Chức vụ</th><td>@nv.TenBoPhan (@nv.MaBP) · @nv.ChucVu</td></tr>
+                    <tr><th>Loại hình &amp; Ngày vào làm</th><td>@nv.TenLoaiHinh · @DinhDang.Ngay(nv.NgayVaoLam)</td></tr>
+                    <tr><th>Mức lương &amp; Phụ cấp</th><td><strong>@nv.MucLuongHienThi</strong> · Phụ cấp @DinhDang.Tien(nv.PhuCap)</td></tr>
+                    <tr><th>Ghi chú</th><td>@(nv.GhiChu ?? "—")</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="btn-group" style="margin-top:16px;">
+            <a asp-action="Index" class="btn btn-secondary">← Danh sách</a>
+            @if (coQuyenSua)
+            {
+                <a asp-action="Sua" asp-route-id="@nv.MaNV" class="btn btn-primary">Sửa hồ sơ</a>
+                @if (nv.TrangThai != TrangThaiNhanVien.DaNghiViec)
+                {
+                    <form asp-action="ChoNghiViec" asp-route-id="@nv.MaNV" method="post" style="margin:0;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-secondary">Cho nghỉ việc</button>
+                    </form>
+                }
+                <form asp-action="Xoa" asp-route-id="@nv.MaNV" method="post" style="margin:0;"
+                      onsubmit="return confirm('Xác nhận xóa hẳn nhân viên @nv.MaNV?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Xóa hồ sơ</button>
+                </form>
+            }
+        </div>
+        @if (!string.IsNullOrEmpty(Model.LyDoKhongTheXoa))
+        {
+            <div class="alert alert-warning" style="margin-top:12px;">
+                <strong>Ràng buộc toàn vẹn:</strong> @Model.LyDoKhongTheXoa
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Lịch sử nhận lương (@Model.LichSuLuong.Count kỳ)</h3>
+        </div>
+        @if (Model.LichSuLuong.Count == 0)
+        {
+            <div class="empty-state">Nhân viên chưa phát sinh bảng lương nào.</div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Kỳ</th><th class="num">Ngày công</th><th class="num">Thu nhập</th><th class="num">Khấu trừ</th><th class="num">Thực lĩnh</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ct in Model.LichSuLuong)
+                        {
+                            <tr>
+                                <td><strong>@ct.TenKy</strong></td>
+                                <td class="num">@DinhDang.So(ct.NgayCong)</td>
+                                <td class="num">@DinhDang.Tien(ct.TongThuNhap)</td>
+                                <td class="num">@DinhDang.Tien(ct.TongKhauTru)</td>
+                                <td class="num"><strong>@DinhDang.Tien(ct.ThucLinh)</strong></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

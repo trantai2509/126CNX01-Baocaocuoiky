@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Luong.xsd — Lược đồ cho Data/Luong.xml (bảng lương theo tháng).
+  Cấu trúc lồng: DanhSachBangLuong > BangLuong (Thang, Nam) > ChiTietLuong (MaNV).
+  Ràng buộc định danh:
+    - Cặp (Thang, Nam) là khóa của BangLuong — mỗi tháng chỉ có một bảng lương.
+    - Trong cùng một BangLuong, MaNV của ChiTietLuong là duy nhất (ràng buộc khai báo ở cấp BangLuong).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:include schemaLocation="KieuChung.xsd"/>
+
+  <xs:element name="DanhSachBangLuong">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="BangLuong" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NgayTinh" type="xs:dateTime"/>
+              <xs:element name="NgayChot" type="xs:dateTime" minOccurs="0"/>
+              <xs:element name="NguoiChot" type="TenDangNhapType" minOccurs="0"/>
+              <xs:element name="ChiTietLuong" type="ChiTietLuongType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="Thang" type="ThangType" use="required"/>
+            <xs:attribute name="Nam" type="NamType" use="required"/>
+            <xs:attribute name="TrangThai" type="TrangThaiBangLuongType" use="required"/>
+          </xs:complexType>
+
+          <xs:unique name="DuyNhatNhanVienTrongBangLuong">
+            <xs:selector xpath="ChiTietLuong"/>
+            <xs:field xpath="@MaNV"/>
+          </xs:unique>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="KhoaBangLuong">
+      <xs:selector xpath="BangLuong"/>
+      <xs:field xpath="@Thang"/>
+      <xs:field xpath="@Nam"/>
+    </xs:key>
+  </xs:element>
+
+  <xs:complexType name="ChiTietLuongType">
+    <xs:sequence>
+      <!-- Ảnh chụp thông tin nhân viên tại thời điểm tính lương -->
+      <xs:element name="HoTen" type="HoTenType"/>
+      <xs:element name="TenBoPhan" type="Chuoi50Type"/>
+      <xs:element name="LoaiHinh" type="LoaiHinhType"/>
+      <xs:element name="LuongCoBan" type="TienType"/>
+      <xs:element name="LuongTheoGio" type="TienType"/>
+      <xs:element name="NgayCongChuan" type="SoThucKhongAmType"/>
+      <!-- Số liệu chấm công -->
+      <xs:element name="NgayCong" type="SoThucKhongAmType"/>
+      <xs:element name="SoGioLam" type="SoThucKhongAmType"/>
+      <xs:element name="SoGioTangCa" type="SoThucKhongAmType"/>
+      <xs:element name="SoLanDiMuon" type="xs:nonNegativeInteger"/>
+      <xs:element name="SoPhutDiMuon" type="xs:nonNegativeInteger"/>
+      <xs:element name="SoNgayNghiCoPhep" type="xs:nonNegativeInteger"/>
+      <xs:element name="SoNgayNghiKhongPhep" type="xs:nonNegativeInteger"/>
+      <!-- Thu nhập -->
+      <xs:element name="LuongNgayCong" type="TienType"/>
+      <xs:element name="TienTangCa" type="TienType"/>
+      <xs:element name="PhuCap" type="TienType"/>
+      <xs:element name="PhuCapCaDem" type="TienType"/>
+      <xs:element name="ThuongChuyenCan" type="TienType"/>
+      <xs:element name="ThuongKhac" type="TienType"/>
+      <!-- Khấu trừ -->
+      <xs:element name="PhatDiMuon" type="TienType"/>
+      <xs:element name="PhatNghiKhongPhep" type="TienType"/>
+      <xs:element name="BaoHiem" type="TienType"/>
+      <xs:element name="KhauTruKhac" type="TienType"/>
+      <!-- Tổng hợp -->
+      <xs:element name="TongThuNhap" type="TienType"/>
+      <xs:element name="TongKhauTru" type="TienType"/>
+      <xs:element name="ThucLinh" type="TienType"/>
+      <xs:element name="GhiChu" type="MoTaType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="MaNV" type="MaNhanVienType" use="required"/>
+  </xs:complexType>
+</xs:schema>

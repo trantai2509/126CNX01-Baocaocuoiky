@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NhanVien.xsd — Lược đồ cho Data/NhanVien.xml (hồ sơ nhân viên).
+  Ràng buộc định danh: MaNV là khóa chính; CCCD và SoDienThoai không được trùng.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:include schemaLocation="KieuChung.xsd"/>
+
+  <xs:element name="DanhSachNhanVien">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="NhanVien" type="NhanVienType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="KhoaNhanVien">
+      <xs:selector xpath="NhanVien"/>
+      <xs:field xpath="@MaNV"/>
+    </xs:key>
+    <xs:unique name="DuyNhatCCCD">
+      <xs:selector xpath="NhanVien"/>
+      <xs:field xpath="CCCD"/>
+    </xs:unique>
+    <xs:unique name="DuyNhatSoDienThoai">
+      <xs:selector xpath="NhanVien"/>
+      <xs:field xpath="SoDienThoai"/>
+    </xs:unique>
+  </xs:element>
+
+  <xs:complexType name="NhanVienType">
+    <xs:sequence>
+      <xs:element name="HoTen" type="HoTenType"/>
+      <xs:element name="GioiTinh" type="GioiTinhType"/>
+      <xs:element name="NgaySinh" type="xs:date"/>
+      <xs:element name="CCCD" type="CCCDType"/>
+      <xs:element name="SoDienThoai" type="SoDienThoaiType"/>
+      <xs:element name="Email" type="EmailType" minOccurs="0"/>
+      <xs:element name="DiaChi" type="MoTaType" minOccurs="0"/>
+      <xs:element name="ChucVu" type="Chuoi50Type"/>
+      <xs:element name="LoaiHinh" type="LoaiHinhType"/>
+      <xs:element name="NgayVaoLam" type="xs:date"/>
+      <xs:element name="LuongCoBan" type="TienType"/>
+      <xs:element name="LuongTheoGio" type="TienType"/>
+      <xs:element name="PhuCap" type="TienType"/>
+      <xs:element name="TrangThai" type="TrangThaiNhanVienType"/>
+      <xs:element name="GhiChu" type="MoTaType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="MaNV" type="MaNhanVienType" use="required"/>
+    <xs:attribute name="MaBP" type="MaBoPhanType" use="required"/>
+  </xs:complexType>
+</xs:schema>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  BoPhan.xsd — Lược đồ cho Data/BoPhan.xml (phục vụ, bếp, thu ngân, bảo vệ, tạp vụ...).
+  Ràng buộc định danh: MaBP là khóa chính; TenBoPhan không được trùng.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:include schemaLocation="KieuChung.xsd"/>
+
+  <xs:element name="DanhSachBoPhan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="BoPhan" type="BoPhanType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="KhoaBoPhan">
+      <xs:selector xpath="BoPhan"/>
+      <xs:field xpath="@MaBP"/>
+    </xs:key>
+    <xs:unique name="DuyNhatTenBoPhan">
+      <xs:selector xpath="BoPhan"/>
+      <xs:field xpath="TenBoPhan"/>
+    </xs:unique>
+  </xs:element>
+
+  <xs:complexType name="BoPhanType">
+    <xs:sequence>
+      <xs:element name="TenBoPhan" type="Chuoi50Type"/>
+      <xs:element name="MoTa" type="MoTaType" minOccurs="0"/>
+      <xs:element name="TruongBoPhan" type="MaNhanVienType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="MaBP" type="MaBoPhanType" use="required"/>
+  </xs:complexType>
+</xs:schema>

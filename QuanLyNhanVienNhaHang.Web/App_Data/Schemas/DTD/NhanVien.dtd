@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NhanVien.dtd - DTD (Document Type Definition) cho Data/NhanVien.xml (hồ sơ nhân viên).
+
+  Tương đương về CẤU TRÚC với lược đồ Schemas/NhanVien.xsd:
+    xs:sequence            → các phần tử con cách nhau dấu phẩy, đúng thứ tự
+    minOccurs="0"          → ?        maxOccurs="unbounded" (kể cả 0 lần) → *
+    use="required"         → #REQUIRED
+    khóa chính @MaNV       → kiểu ID (duy nhất trong toàn tài liệu, phải là một XML Name)
+
+  DTD so với XSD - vì sao ứng dụng kiểm tra dữ liệu bằng XSD trước MỌI lần ghi file:
+    • DTD chỉ mô tả cấu trúc; mọi nội dung đều là chuỗi (#PCDATA / CDATA). DTD không biểu diễn được
+      kiểu dữ liệu (xs:date, xs:decimal...), mẫu (pattern), miền giá trị (min/max), độ dài (maxLength),
+      cũng không liệt kê được giá trị hợp lệ cho NỘI DUNG phần tử (chỉ làm được với thuộc tính).
+    • ID chỉ bảo đảm tính duy nhất của MỘT thuộc tính; không có ràng buộc duy nhất trên phần tử con
+      hay khóa ghép nhiều trường như xs:key / xs:unique.
+    • DTD không hiểu không gian tên: xmlns:xsi và xsi:noNamespaceSchemaLocation phải khai báo như
+      thuộc tính thường của phần tử gốc.
+  DTD được dùng để đối chiếu trong màn hình "Công cụ XML": CongCuXmlBUS.KiemTraDtd chèn
+  <!DOCTYPE DanhSachNhanVien SYSTEM "file:///.../NhanVien.dtd"> vào nội dung file rồi kiểm tra.
+
+  Ràng buộc của XSD mà DTD này KHÔNG diễn đạt được:
+    • @MaNV khớp NV[0-9]{3,6}; @MaBP khớp BP[0-9]{2,4} (và là khóa ngoại sang BoPhan.xml).
+    • HoTen 2..50 chữ cái; NgaySinh, NgayVaoLam kiểu xs:date; CCCD đúng 12 chữ số; SoDienThoai 10 số;
+      Email đúng định dạng; LuongCoBan, LuongTheoGio, PhuCap là số tiền nguyên không âm.
+    • GioiTinh ∈ {Nam, Nu}; LoaiHinh ∈ {ToanThoiGian, BanThoiGian}; TrangThai ∈ {DangLam, TamNghi, DaNghiViec}.
+    • CCCD và SoDienThoai không được trùng giữa các nhân viên (xs:unique).
+-->
+
+<!ELEMENT DanhSachNhanVien (NhanVien*)>
+<!ATTLIST DanhSachNhanVien
+  xmlns:xsi                     CDATA #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation CDATA #IMPLIED>
+
+<!ELEMENT NhanVien (HoTen, GioiTinh, NgaySinh, CCCD, SoDienThoai, Email?, DiaChi?, ChucVu, LoaiHinh,
+                    NgayVaoLam, LuongCoBan, LuongTheoGio, PhuCap, TrangThai, GhiChu?)>
+<!ATTLIST NhanVien
+  MaNV ID    #REQUIRED
+  MaBP CDATA #REQUIRED>
+
+<!ELEMENT HoTen        (#PCDATA)>
+<!ELEMENT GioiTinh     (#PCDATA)>
+<!ELEMENT NgaySinh     (#PCDATA)>
+<!ELEMENT CCCD         (#PCDATA)>
+<!ELEMENT SoDienThoai  (#PCDATA)>
+<!ELEMENT Email        (#PCDATA)>
+<!ELEMENT DiaChi       (#PCDATA)>
+<!ELEMENT ChucVu       (#PCDATA)>
+<!ELEMENT LoaiHinh     (#PCDATA)>
+<!ELEMENT NgayVaoLam   (#PCDATA)>
+<!ELEMENT LuongCoBan   (#PCDATA)>
+<!ELEMENT LuongTheoGio (#PCDATA)>
+<!ELEMENT PhuCap       (#PCDATA)>
+<!ELEMENT TrangThai    (#PCDATA)>
+<!ELEMENT GhiChu       (#PCDATA)>

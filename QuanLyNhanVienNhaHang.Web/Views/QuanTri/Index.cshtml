@@ -1,0 +1,234 @@
+@model QuanTriViewModel
+@{
+    ViewData["Title"] = "Quản trị hệ thống";
+    ViewData["Subtitle"] = "Cấu hình quy định nhà hàng, ngày lễ, tài khoản phân quyền, sao lưu .zip & khôi phục dữ liệu demo";
+    var ch = Model.CauHinh;
+}
+
+<div class="scope-banner scope-sql">
+    <div><strong>[SQL SERVER + ĐỒNG BỘ XML]</strong> Chỉ vai trò <strong>Quản trị (admin)</strong> mới truy cập được phân hệ này. Mọi cập nhật ghi vào SQL Server và đồng bộ ra thư mục cô lập <code>App_Data\Xml\</code>.</div>
+</div>
+
+<div class="subtabs">
+    <a asp-action="Index" asp-route-tab="cauhinh" class="subtab @(Model.Tab == "cauhinh" ? "active" : "")">Quy định &amp; Ngày lễ</a>
+    <a asp-action="Index" asp-route-tab="taikhoan" class="subtab @(Model.Tab == "taikhoan" ? "active" : "")">Tài khoản &amp; Phân quyền</a>
+    <a asp-action="Index" asp-route-tab="saoluu" class="subtab @(Model.Tab == "saoluu" ? "active" : "")">Sao lưu ZIP &amp; Dữ liệu demo</a>
+</div>
+
+@if (Model.Tab == "taikhoan")
+{
+    <div class="two-col" style="grid-template-columns:1.4fr 1fr;">
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;">Danh sách tài khoản (@Model.DanhSachTaiKhoan.Count)</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Tên ĐN</th><th>Họ tên / Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                    <tbody>
+                        @foreach (var tk in Model.DanhSachTaiKhoan)
+                        {
+                            <tr>
+                                <td><strong>@tk.TenDangNhap</strong><div style="font-size:11px;color:var(--text-muted);">@(tk.MaNV ?? "Không gắn NV")</div></td>
+                                <td>
+                                    <form asp-action="CapNhatTaiKhoan" method="post" style="display:flex;flex-wrap:wrap;gap:6px;margin:0;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="tenDangNhap" value="@tk.TenDangNhap" />
+                                        <input type="hidden" name="maNV" value="@tk.MaNV" />
+                                        <input type="text" name="hoTen" value="@tk.HoTen" class="form-control" style="width:140px;padding:4px 7px;" />
+                                        <select name="vaiTro" class="form-control" style="width:105px;padding:4px 6px;">
+                                            @foreach (VaiTro vt in Enum.GetValues(typeof(VaiTro)))
+                                            {
+                                                <option value="@vt" selected="@(tk.VaiTro == vt)">@vt.Ten()</option>
+                                            }
+                                        </select>
+                                        <select name="hoatDong" class="form-control" style="width:105px;padding:4px 6px;">
+                                            <option value="true" selected="@tk.HoatDong">Hoạt động</option>
+                                            <option value="false" selected="@(!tk.HoatDong)">Khóa</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                                    </form>
+                                </td>
+                                <td><span class="badge @(tk.HoatDong ? "badge-green" : "badge-red")">@tk.TenTrangThai</span></td>
+                                <td>
+                                    @if (!string.Equals(tk.TenDangNhap, Model.TenDangNhapHienTai, StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <form asp-action="XoaTaiKhoan" method="post" style="margin:0;">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="tenDangNhap" value="@tk.TenDangNhap" />
+                                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;">Thêm tài khoản mới</h3>
+            <form asp-action="ThemTaiKhoan" method="post">
+                @Html.AntiForgeryToken()
+                <div class="form-grid" style="grid-template-columns:1fr;">
+                    <div class="form-group">
+                        <label class="form-label">Tên đăng nhập</label>
+                        <input name="tenDangNhap" class="form-control" placeholder="quanly2" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Họ tên</label>
+                        <input name="hoTen" class="form-control" placeholder="Nguyễn Văn Quản Lý" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Vai trò</label>
+                        <select name="vaiTro" class="form-control">
+                            @foreach (VaiTro vt in Enum.GetValues(typeof(VaiTro)))
+                            {
+                                <option value="@vt">@vt.Ten()</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nhân viên liên kết (tùy chọn)</label>
+                        <select name="maNV" class="form-control">
+                            <option value="">-- Không gắn --</option>
+                            @foreach (var nv in Model.DanhSachNhanVien)
+                            {
+                                <option value="@nv.MaNV">@nv.MaNV – @nv.HoTen</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mật khẩu (6–50 ký tự)</label>
+                        <input type="password" name="matKhau" class="form-control" required />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:12px;">Tạo tài khoản</button>
+            </form>
+        </div>
+    </div>
+}
+else if (Model.Tab == "saoluu")
+{
+    <div class="two-col">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Sao lưu &amp; Phục hồi toàn bộ XML + SQL (<code>App_Data\SaoLuu</code>)</h3>
+                <div class="btn-group">
+                    <form asp-action="TaoSaoLuu" method="post" style="margin:0;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-primary">+ Tạo gói sao lưu .ZIP</button>
+                    </form>
+                    <form asp-action="KhoiPhucDemo" method="post" style="margin:0;" onsubmit="return confirm('Khôi phục toàn bộ dữ liệu demo bản Web về trạng thái ban đầu?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-secondary">Khôi phục dữ liệu demo</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-wrap" style="margin-bottom:14px;">
+                <table class="data-table">
+                    <thead><tr><th>Tên gói ZIP</th><th>Thời gian</th><th class="num">Số tệp XML</th><th>Thao tác</th></tr></thead>
+                    <tbody>
+                        @if (Model.DanhSachSaoLuu.Count == 0)
+                        {
+                            <tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Chưa có gói sao lưu nào.</td></tr>
+                        }
+                        @foreach (var z in Model.DanhSachSaoLuu)
+                        {
+                            <tr>
+                                <td><strong>@z.TenFile</strong></td>
+                                <td>@z.ThoiGian.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                <td class="num">@z.SoFile</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <a asp-action="TaiSaoLuu" asp-route-file="@z.TenFile" class="btn btn-sm btn-secondary">Tải về</a>
+                                        <form asp-action="PhucHoiZip" method="post" style="margin:0;">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="fileTrongKho" value="@z.TenFile" />
+                                            <button type="submit" class="btn btn-sm btn-sql">Phục hồi</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;">Phục hồi từ tệp .ZIP tải lên</h3>
+            <p style="font-size:13px;color:var(--text-muted);">Hệ thống bắt buộc kiểm tra đủ 8/8 file XML, hợp lệ XSD và không gãy khóa ngoại trước khi ghi đè &amp; nạp lại SQL Server.</p>
+            <form asp-action="PhucHoiZip" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="file" name="zipFile" accept=".zip" class="form-control" required style="margin-bottom:12px;" />
+                <button type="submit" class="btn btn-primary">Kiểm tra &amp; Phục hồi từ .ZIP</button>
+            </form>
+        </div>
+    </div>
+}
+else
+{
+    <div class="two-col" style="grid-template-columns:1.35fr 1fr;">
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Thông tin nhà hàng &amp; Quy định tính công / lương</h3>
+            <form asp-action="LuuCauHinh" method="post">
+                @Html.AntiForgeryToken()
+                <div class="form-grid">
+                    <div class="form-group"><label class="form-label">Tên nhà hàng</label><input name="TenNhaHang" value="@ch.TenNhaHang" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Số điện thoại</label><input name="SoDienThoai" value="@ch.SoDienThoai" class="form-control" /></div>
+                    <div class="form-group full"><label class="form-label">Địa chỉ</label><input name="DiaChi" value="@ch.DiaChi" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Email</label><input name="Email" value="@ch.Email" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Ngày công chuẩn</label><input type="number" step="0.5" name="NgayCongChuan" value="@ch.NgayCongChuan" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Cho phép đi muộn (phút)</label><input type="number" name="SoPhutChoPhepMuon" value="@ch.SoPhutChoPhepMuon" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Cho phép về sớm (phút)</label><input type="number" name="SoPhutChoPhepVeSom" value="@ch.SoPhutChoPhepVeSom" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Tối thiểu tăng ca (phút)</label><input type="number" name="SoPhutToiThieuTangCa" value="@ch.SoPhutToiThieuTangCa" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Lương tối thiểu vùng (đ)</label><input type="number" step="10000" name="LuongToiThieuVung" value="@ch.LuongToiThieuVung" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Hệ số OT ngày thường</label><input type="number" step="0.1" name="HeSoTangCaNgayThuong" value="@ch.HeSoTangCaNgayThuong" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Hệ số OT Chủ nhật</label><input type="number" step="0.1" name="HeSoTangCaNgayNghi" value="@ch.HeSoTangCaNgayNghi" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Hệ số OT Ngày lễ</label><input type="number" step="0.1" name="HeSoTangCaNgayLe" value="@ch.HeSoTangCaNgayLe" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Phạt đi muộn (đ/lần)</label><input type="number" step="1000" name="PhatDiMuonMoiLan" value="@ch.PhatDiMuonMoiLan" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Phạt nghỉ không phép (đ/ca)</label><input type="number" step="1000" name="PhatNghiKhongPhep" value="@ch.PhatNghiKhongPhep" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Thưởng chuyên cần (đ)</label><input type="number" step="10000" name="ThuongChuyenCan" value="@ch.ThuongChuyenCan" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Số lần muộn tối đa được thưởng</label><input type="number" name="SoLanMuonToiDaDuocThuong" value="@ch.SoLanMuonToiDaDuocThuong" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">BHXH (%)</label><input type="number" step="0.1" name="TyLeBHXH" value="@ch.TyLeBHXH" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">BHYT (%)</label><input type="number" step="0.1" name="TyLeBHYT" value="@ch.TyLeBHYT" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">BHTN (%)</label><input type="number" step="0.1" name="TyLeBHTN" value="@ch.TyLeBHTN" class="form-control" /></div>
+                    <div class="form-group"><label class="form-label">Ngày công tối thiểu đóng BH</label><input type="number" name="SoNgayCongToiThieuDongBH" value="@ch.SoNgayCongToiThieuDongBH" class="form-control" /></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:14px;">Lưu cấu hình vào SQL &amp; XML</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;">Danh sách ngày nghỉ lễ (@ch.DanhSachNgayLe.Count)</h3>
+            <form asp-action="ThemNgayLe" method="post" class="filter-bar">
+                @Html.AntiForgeryToken()
+                <input type="date" name="ngayLeMoiNgay" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" required />
+                <input type="text" name="ngayLeMoiTen" placeholder="Tên ngày lễ" class="form-control" style="flex:1;" required />
+                <button type="submit" class="btn btn-sm btn-primary">+ Thêm</button>
+            </form>
+            <div class="table-wrap" style="max-height:460px;">
+                <table class="data-table">
+                    <thead><tr><th>Ngày</th><th>Tên ngày lễ</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach (var nl in ch.DanhSachNgayLe)
+                        {
+                            <tr>
+                                <td>@DinhDang.Ngay(nl.Ngay)</td>
+                                <td>@nl.Ten</td>
+                                <td>
+                                    <form asp-action="XoaNgayLe" method="post" style="margin:0;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="ngay" value="@nl.Ngay.ToString("yyyy-MM-dd")" />
+                                        <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

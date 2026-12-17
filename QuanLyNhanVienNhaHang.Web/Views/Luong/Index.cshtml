@@ -1,0 +1,237 @@
+@model LuongIndexViewModel
+@{
+    ViewData["Title"] = $"Bảng lương Tháng {Model.Thang:00}/{Model.Nam}";
+    ViewData["Subtitle"] = "Kiểm tra ngày công, điều chỉnh lương và chốt kỳ thanh toán.";
+    var bl = Model.BangLuong;
+    string trangThaiBadge = bl == null ? "badge-slate"
+        : bl.TrangThai == TrangThaiBangLuong.TamTinh ? "badge-amber"
+        : bl.TrangThai == TrangThaiBangLuong.DaChot ? "badge-blue" : "badge-green";
+    string trangThaiTen = bl == null ? "Chưa tính lương" : bl.TenTrangThai;
+}
+
+<div class="scope-banner scope-sql">
+    <div style="width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+            <strong>Kỳ lương: Tháng @Model.Thang.ToString("00")/@Model.Nam</strong> · Trạng thái:
+            <span class="badge @trangThaiBadge">@trangThaiTen</span>
+            @if (bl?.NgayChot != null)
+            {
+                <span style="margin-left:8px;">(Chốt lúc @DinhDang.NgayGio(bl.NgayChot.Value) bởi <strong>@(bl.NguoiChot ?? "—")</strong>)</span>
+            }
+        </div>
+        <div style="font-size:12px;">
+            <strong>Thao tác được phép hiện tại:</strong>
+            @if (bl == null) { <span>Tính lương (khi có công)</span> }
+            else if (bl.TrangThai == TrangThaiBangLuong.TamTinh) { <span>Tính lại · Điều chỉnh thưởng/trừ · Chốt bảng lương · In/Xuất</span> }
+            else if (bl.TrangThai == TrangThaiBangLuong.DaChot) { <span>Đánh dấu Đã thanh toán · @(Model.LaQuanTri ? "Mở khóa (Quản trị)" : "Liên hệ quản trị để mở khóa") · In/Xuất</span> }
+            else { <span>Đã thanh toán (chỉ xem &amp; in/xuất phiếu lương)</span> }
+        </div>
+    </div>
+</div>
+
+@if (Model.CanhBao.CoCanhBao)
+{
+    <div class="alert alert-warning">
+        <strong>Lưu ý trước khi tính lương tháng @Model.Thang.ToString("00")/@Model.Nam:</strong>
+        Có @Model.CanhBao.SoCaChuaChamCong ca chưa chấm công và @Model.CanhBao.SoCaChuaChamGioRa ca chưa chấm giờ ra (dự kiến @Model.CanhBao.SoNhanVienDuKien nhân viên).
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <form method="get" asp-action="Index" class="filter-bar" style="margin:0;flex:1;">
+            <label>Tháng:</label>
+            <input type="number" name="thang" min="1" max="12" value="@Model.Thang" class="form-control" style="width:74px;" />
+            <label>Năm:</label>
+            <input type="number" name="nam" min="2020" max="2100" value="@Model.Nam" class="form-control" style="width:88px;" />
+            <select name="maBP" class="form-control">
+                <option value="">-- Tất cả bộ phận --</option>
+                @foreach (var bp in Model.DanhSachBoPhan)
+                {
+                    <option value="@bp.MaBP" selected="@(string.Equals(Model.MaBP, bp.MaBP, StringComparison.OrdinalIgnoreCase))">@bp.TenBoPhan</option>
+                }
+            </select>
+            <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control" placeholder="Tìm mã / họ tên không dấu..." style="min-width:190px;" />
+            <button type="submit" class="btn btn-sql">Xem kỳ lương</button>
+        </form>
+
+        <div class="btn-group">
+            @if (Model.CoQuyenSua && (bl == null || !bl.DaKhoa))
+            {
+                <form asp-action="TinhLuong" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="thang" value="@Model.Thang" />
+                    <input type="hidden" name="nam" value="@Model.Nam" />
+                    <input type="hidden" name="maBP" value="@Model.MaBP" />
+                    <button type="submit" class="btn btn-primary">@(bl == null ? "Tính lương tháng" : "Tính lại lương")</button>
+                </form>
+            }
+            @if (Model.CoQuyenSua && bl != null && bl.TrangThai == TrangThaiBangLuong.TamTinh)
+            {
+                <form asp-action="Chot" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="thang" value="@Model.Thang" />
+                    <input type="hidden" name="nam" value="@Model.Nam" />
+                    <button type="submit" class="btn btn-success">Chốt bảng lương</button>
+                </form>
+                <form asp-action="Xoa" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="thang" value="@Model.Thang" />
+                    <input type="hidden" name="nam" value="@Model.Nam" />
+                    <button type="submit" class="btn btn-danger">Xóa bảng tạm tính</button>
+                </form>
+            }
+            @if (Model.CoQuyenSua && bl != null && bl.TrangThai == TrangThaiBangLuong.DaChot)
+            {
+                <form asp-action="ThanhToan" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="thang" value="@Model.Thang" />
+                    <input type="hidden" name="nam" value="@Model.Nam" />
+                    <button type="submit" class="btn btn-success">Đã thanh toán</button>
+                </form>
+            }
+            @if (Model.LaQuanTri && bl != null && bl.TrangThai == TrangThaiBangLuong.DaChot)
+            {
+                <form asp-action="MoKhoa" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="thang" value="@Model.Thang" />
+                    <input type="hidden" name="nam" value="@Model.Nam" />
+                    <button type="submit" class="btn btn-danger">Mở khóa kỳ lương</button>
+                </form>
+            }
+        </div>
+    </div>
+
+    @if (Model.CacKyLuong.Count > 0)
+    {
+        <div class="btn-group" style="margin-bottom:12px;font-size:12px;">
+            <span style="color:var(--text-muted);font-weight:600;">Các kỳ đã có:</span>
+            @foreach (var k in Model.CacKyLuong.Take(6))
+            {
+                <a asp-action="Index" asp-route-thang="@k.Thang" asp-route-nam="@k.Nam"
+                   class="btn btn-sm @(k.Thang == Model.Thang && k.Nam == Model.Nam ? "btn-primary" : "btn-secondary")">
+                    @k.Thang.ToString("00")/@k.Nam (@k.TenTrangThai)
+                </a>
+            }
+        </div>
+    }
+
+    @if (bl == null)
+    {
+        <div class="empty-state">
+            <h4>Tháng @Model.Thang.ToString("00")/@Model.Nam chưa có bảng lương</h4>
+            <p>Hãy nhấn <strong>Tính lương tháng</strong> để tổng hợp từ dữ liệu chấm công (dự kiến @Model.CanhBao.SoNhanVienDuKien nhân viên).</p>
+        </div>
+    }
+    else
+    {
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Số nhân viên trong kỳ</div>
+                <div class="kpi-value">@Model.DanhSachHienThi.Count</div>
+                <div class="kpi-sub">Toàn bảng: @bl.SoNhanVien nhân viên</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Tổng thu nhập</div>
+                <div class="kpi-value" style="font-size:20px;">@DinhDang.Tien(Model.DanhSachHienThi.Sum(c => c.TongThuNhap))</div>
+                <div class="kpi-sub">Lương công, OT, phụ cấp, thưởng</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Tổng khấu trừ</div>
+                <div class="kpi-value" style="font-size:20px;">@DinhDang.Tien(Model.DanhSachHienThi.Sum(c => c.TongKhauTru))</div>
+                <div class="kpi-sub">BHXH 10,5%, phạt đi muộn, nghỉ</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Tổng thực lĩnh</div>
+                <div class="kpi-value" style="font-size:21px;color:var(--brand);">@DinhDang.Tien(Model.DanhSachHienThi.Sum(c => c.ThucLinh))</div>
+                <div class="kpi-sub">Bằng chữ: @LuongWebService.DocSoThanhChu(Model.DanhSachHienThi.Sum(c => c.ThucLinh))</div>
+            </div>
+        </div>
+
+        <div class="btn-group" style="margin-bottom:14px;">
+            <a asp-action="BangLuongHtml" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" target="_blank" class="btn btn-secondary">In Bảng lương</a>
+            <a asp-action="PhieuLuongTatCa" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" target="_blank" class="btn btn-secondary">In tất cả Phiếu lương</a>
+            <a asp-action="XuatExcel" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" class="btn btn-secondary">Xuất Excel (SpreadsheetML)</a>
+            <a asp-action="XuatXml" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maBP="@Model.MaBP" class="btn btn-xml">Tải dữ liệu lương đã lọc</a>
+        </div>
+
+        <div class="two-col" style="grid-template-columns:1.55fr 1fr;">
+            <div class="table-wrap" style="max-height:540px;">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Mã</th><th>Nhân viên</th><th>Bộ phận</th><th class="num">Công</th><th class="num">OT</th><th class="num">Thu nhập</th><th class="num">Khấu trừ</th><th class="num">Thực lĩnh</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ct in Model.DanhSachHienThi)
+                        {
+                            bool selected = string.Equals(ct.MaNV, Model.MaNVChon, StringComparison.OrdinalIgnoreCase);
+                            <tr style="@(selected ? "background:#FFF7ED;" : "")">
+                                <td><strong>@ct.MaNV</strong></td>
+                                <td>@ct.HoTen</td>
+                                <td>@ct.TenBoPhan</td>
+                                <td class="num">@DinhDang.So(ct.NgayCong)</td>
+                                <td class="num">@DinhDang.So(ct.SoGioTangCa)</td>
+                                <td class="num">@DinhDang.Tien(ct.TongThuNhap)</td>
+                                <td class="num">@DinhDang.Tien(ct.TongKhauTru)</td>
+                                <td class="num"><strong>@DinhDang.Tien(ct.ThucLinh)</strong></td>
+                                <td>
+                                    <a asp-action="Index" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maBP="@Model.MaBP" asp-route-tuKhoa="@Model.TuKhoa" asp-route-maNV="@ct.MaNV"
+                                       class="btn btn-sm btn-secondary">Chi tiết</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card" style="margin:0;background:#FAFAFA;">
+                @if (Model.ChiTietDangXem == null)
+                {
+                    <div class="empty-state">Chọn một nhân viên để xem giải thích công thức.</div>
+                }
+                else
+                {
+                    var ct = Model.ChiTietDangXem;
+                    <div class="card-header">
+                        <div>
+                            <h4 class="card-title">@ct.MaNV – @ct.HoTen</h4>
+                            <div style="font-size:12px;color:var(--text-muted);">@ct.TenBoPhan · @ct.TenLoaiHinh</div>
+                        </div>
+                        <a asp-action="PhieuLuong" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maNV="@ct.MaNV" target="_blank" class="btn btn-sm btn-primary">Phiếu lương</a>
+                    </div>
+                    <pre style="white-space:pre-wrap;font-family:var(--font-main);font-size:12.5px;background:#fff;border:1px solid var(--border-color);padding:12px;border-radius:8px;margin-bottom:14px;">@Model.GiaiThichCongThuc</pre>
+
+                    @if (Model.CoQuyenSua && !bl.DaKhoa)
+                    {
+                        <form asp-action="CapNhatDieuChinh" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="thang" value="@Model.Thang" />
+                            <input type="hidden" name="nam" value="@Model.Nam" />
+                            <input type="hidden" name="maNV" value="@ct.MaNV" />
+                            <input type="hidden" name="maBP" value="@Model.MaBP" />
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Thưởng khác (đ)</label>
+                                    <input type="number" name="thuongKhac" step="1000" min="0" value="@ct.ThuongKhac" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Khấu trừ khác (đ)</label>
+                                    <input type="number" name="khauTruKhac" step="1000" min="0" value="@ct.KhauTruKhac" class="form-control" />
+                                </div>
+                                <div class="form-group full">
+                                    <label class="form-label">Ghi chú điều chỉnh</label>
+                                    <input type="text" name="ghiChu" value="@ct.GhiChu" class="form-control" />
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top:10px;">Lưu điều chỉnh lương</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info" style="margin:0;">Bảng lương kỳ này đã chốt/thanh toán nên không thể điều chỉnh thưởng/trừ.</div>
+                    }
+                }
+            </div>
+        </div>
+    }
+</div>
