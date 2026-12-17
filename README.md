@@ -7,12 +7,13 @@ Dự án xây dựng hoàn chỉnh hệ thống quản lý nhân sự nhà hàng
 
 ---
 
-## Nhóm sinh viên thực hiện (Phân công đồng đều 50% / 50%)
+## Nhóm sinh viên thực hiện (Chia đều 3 thành viên: 33,34% / 33,33% / 33,33%)
 
 | MSSV | Họ và tên | Vai trò | Tỉ lệ | Phần việc phụ trách chính |
 |---|---|---|---|---|
-| `23115053122139` | **Trần Thanh Tài** | Nhóm trưởng | **50%** | Kiến trúc Solution song song WinForms + Web MVC (.NET 10); tầng kết nối SQL Server ADO.NET 2 CSDL (`Primary`, `BranchSync`, tự mở rộng dữ liệu theo ngày); Phân hệ Nhân viên, Bộ phận, Live Search AJAX không dấu (`/NhanVien/TimKiemNhanh`), xuất XML/HTML/Excel đang lọc; Phân hệ Tiền lương (`LuongWebService`, khớp 10/2026 39 NV – 288.061.412 đ), Phiếu lương & Bảng lương XSLT; Cookie Auth RBAC HTTP 403, Sao lưu/Phục hồi `.ZIP`, Responsive UI, GitHub & Video Demo |
-| `23115141122125` | **Nguyễn Thiện Tới** | Thành viên | **50%** | Phân tích thiết kế hệ thống, mô hình 8 tệp XML + 9 XSD + 8 DTD + 9 XSLT; Phân hệ Ca làm (biểu đồ trục thời gian 24 giờ, ca qua đêm `+1`) & Phân ca tuần/hàng loạt 7 quy tắc + khóa đồng thời (`SemaphoreSlim` + `SERIALIZABLE SQL`); Phân hệ Chấm công 3 tab (`Theo ngày` + Vào/Ra ngay, `Tổng hợp tháng`, `Bảng công tháng`); Trung tâm XML (`XmlMirrorService`, CRUD `CaLam.xml`, Trình xem/sửa 34 tệp kiểm tra XSD kèm Dòng/Cột, Nhập XML→SQL, 20 XPath 1.0 + Whitelist bảo mật, `FOR XML AUTO`, `DataSet.ReadXml`, Đồng bộ 2 CSDL SQL qua XML), Thống kê LINQ to XML, bộ kiểm thử `43/43 ĐẠT` & Báo cáo học thuật UTE |
+| `23115053122139` | **Trần Thanh Tài** | Nhóm trưởng | **33,34%** | Kiến trúc Solution song song WinForms + Web MVC (`.NET 10`), tầng SQL Server ADO.NET 2 CSDL (`Primary`, `BranchSync`, tự mở rộng dữ liệu theo ngày); Phân hệ Nhân viên, Bộ phận, Live Search AJAX không dấu (`/NhanVien/TimKiemNhanh`), xuất XML/HTML/Excel lọc; Phân hệ Tiền lương (`LuongWebService`, khớp 10/2026 `39` NV – `288.061.412 đ`), Phiếu & Bảng lương XSLT; GitHub, đóng gói nộp bài & Video Demo HD |
+| `23115141122125` | **Nguyễn Thiện Tới** | Thành viên | **33,33%** | Phân tích thiết kế hệ thống, mô hình `8 XML + 9 XSD + 8 DTD + 9 XSLT`; Phân hệ Ca làm (biểu đồ trục thời gian 24 giờ, ca qua đêm `+1`) & Phân ca tuần/hàng loạt 7 quy tắc + khóa đồng thời (`SemaphoreSlim` + `SERIALIZABLE SQL`); Phân hệ Chấm công 3 tab (`Theo ngày` + `Vào ngay`/`Ra ngay`, `Tổng hợp tháng`, `Bảng công tháng` ký hiệu) & Chương 1–3 báo cáo UTE |
+| `2415053122133` | **Trần Công Sơn** | Thành viên | **33,33%** | Trung tâm XML (`XmlMirrorService`, CRUD `CaLam.xml`, Trình xem/sửa **34 tệp** kiểm tra XSD kèm Dòng/Cột, Nhập XML→SQL, `20` XPath 1.0 + Whitelist bảo mật, `FOR XML AUTO`, `DataSet.ReadXml`, Đồng bộ 2 CSDL SQL qua XML), Thống kê `LINQ to XML`, Cookie Auth RBAC HTTP `403`, Sao lưu/Phục hồi `.ZIP`, Responsive Mobile, bộ test `43/43 ĐẠT`, 20 ảnh thực tế & Chương 4–5 báo cáo UTE |
 
 ---
 
@@ -92,4 +93,4 @@ Kết quả mới nhất được xuất ra `QuanLyNhanVienNhaHang.Web/docs/kiem
 ## Cấu trúc nhánh Git của kho lưu trữ
 
 - **`main`**: Mã nguồn nền WinForms gốc & `.gitignore`.
-- **`final-web-xml-hoan-thien`**: Phiên bản nâng cấp hoàn thiện nhất (Web ASP.NET Core MVC + SQL Server ADO.NET + XML chuyên sâu, bộ kiểm thử `43/43`, `20` ảnh thực tế, Báo cáo UTE & Bảng phân công 50%/50%) sẵn sàng để kiểm tra và merge vào `main`.
+- **`final-web-xml-hoan-thien`**: Phiên bản nâng cấp hoàn thiện nhất (Web ASP.NET Core MVC + SQL Server ADO.NET + XML chuyên sâu, bộ kiểm thử `43/43`, `20` ảnh thực tế, Báo cáo UTE & Bảng phân công 3 thành viên chia đều) sẵn sàng để kiểm tra và merge vào `main`.

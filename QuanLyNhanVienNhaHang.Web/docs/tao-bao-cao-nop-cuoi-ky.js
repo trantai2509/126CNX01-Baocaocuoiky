@@ -253,17 +253,17 @@ async function run() {
         insideHorizontal: { style: BorderStyle.NONE }, insideVertical: { style: BorderStyle.NONE }
       },
       rows: [
-        borderlessPairRow('Giảng viên hướng dẫn:', '[Tên Giảng viên hướng dẫn]', false),
+        borderlessPairRow('Giảng viên hướng dẫn:', 'Lê Quân', true),
         borderlessPairRow('Lớp học phần:', '126CNX01_CS2_304', true),
-        borderlessPairRow('Sinh viên thực hiện:', 'Trần Thanh Tài   – 23115053122139 (Nhóm trưởng · 50%)\nNguyễn Thiện Tới – 23115141122125 (Thành viên · 50%)', true)
+        borderlessPairRow('Sinh viên thực hiện:', 'Trần Thanh Tài   – 23115053122139 (Nhóm trưởng · 33,34%)\nNguyễn Thiện Tới – 23115141122125 (Thành viên · 33,33%)\nTrần Công Sơn    – 2415053122133  (Thành viên · 33,33%)', true)
       ]
     }),
-    p('Đà Nẵng, tháng 12 năm 2026', { center: true, bold: true, size: 13, color: MAU_UTE, before: 520, after: 0 })
+    p('Đà Nẵng, tháng 12 năm 2026', { center: true, bold: true, size: 13, color: MAU_UTE, before: 460, after: 0 })
   ];
 
   // ========== PHẦN 2: THÔNG TIN NỘP BÀI, LỜI CẢM ƠN, MỤC LỤC, VIẾT TẮT ==========
   const phanDau = [
-    h1('THÔNG TIN NỘP BÀI TRỰC TUYẾN & PHÂN CÔNG NHIỆM VỤ (50% / 50%)', false),
+    h1('THÔNG TIN NỘP BÀI TRỰC TUYẾN & PHÂN CÔNG NHIỆM VỤ (3 THÀNH VIÊN – CHIA ĐỀU)', false),
     callout(
       'LIÊN KẾT NỘP BÀI CUỐI KỲ:',
       'Mã nguồn hoàn thiện nhất đã được đẩy lên kho GitHub nhóm ở nhánh final-web-xml-hoan-thien (tạo từ main để nhóm trưởng kiểm tra và merge). Vui lòng tải VideoDemo_QuanLyNhanVienNhaHang_Web.mp4 lên Google Drive (Anyone with the link – Viewer) và dán URL vào bảng dưới trước khi nộp file Word này lên form.',
@@ -279,21 +279,27 @@ async function run() {
       ],
       [2.6, 4.1, 2.5]
     ),
-    h2('Bảng phân công nhiệm vụ đồng đều giữa 2 thành viên (50% / 50%)'),
+    h2('Bảng phân công nhiệm vụ đồng đều giữa 3 thành viên (33,34% / 33,33% / 33,33%)'),
     ...makeTable(
       ['MSSV · Họ tên', 'Email + Điện thoại', 'Tỉ lệ', 'Nội dung chức năng thực hiện'],
       [
         [
           '23115053122139\nTrần Thanh Tài\n(Nhóm trưởng)',
           'trantai25092005@gmail.com\n[Điền SĐT]',
-          '50%',
-          '• Kiến trúc song song WinForms (.NET 4.8) & Web ASP.NET Core MVC (.NET 10); tầng kết nối SQL Server ADO.NET 2 CSDL (Primary & BranchSync, tự động mở rộng dữ liệu đến ngày hiện tại).\n• Phân hệ Nhân sự & Bộ phận: kiểm tra CCCD/SĐT/tuổi ≥ 15/lương vùng, chuẩn hóa họ tên, Live Search AJAX không dấu (/NhanVien/TimKiemNhanh), xuất XML lọc (LINQ to XML), HTML/Excel.\n• Phân hệ Tiền lương & Báo cáo XSLT: Tính lương khớp 10/2026 (39 NV – 288.061.412 đ), Tạm tính/Chốt/Thanh toán, Phiếu lương & Bảng lương XSLT.\n• Quản trị hệ thống, Cookie Auth RBAC HTTP 403, Sao lưu/Phục hồi .ZIP, giao diện Responsive, GitHub & quay Video Demo.'
+          '33,34%',
+          '• Kiến trúc Solution song song WinForms (.NET 4.8) & Web ASP.NET Core MVC (.NET 10); tầng kết nối SQL Server ADO.NET 2 CSDL (Primary & BranchSync, tự động mở rộng dữ liệu mẫu đến ngày hiện tại).\n• Phân hệ Quản lý Nhân viên & Bộ phận: CRUD kiểm tra CCCD/SĐT/tuổi ≥ 15/lương tối thiểu vùng, chuẩn hóa họ tên, Live Search AJAX không dấu (/NhanVien/TimKiemNhanh), xuất XML lọc (LINQ to XML), HTML/Excel.\n• Phân hệ Tiền lương & Báo cáo XSLT: Tính lương khớp 10/2026 (39 NV – 288.061.412 đ), Tạm tính → Đã chốt → Đã thanh toán, khóa chấm công sau chốt, Phiếu lương & Bảng lương XSLT.\n• Quản lý kho GitHub (main & final-web-xml-hoan-thien), đóng gói nộp cuối kỳ & quay Video Demo HD.'
         ],
         [
           '23115141122125\nNguyễn Thiện Tới\n(Thành viên)',
           '[Điền Email]\n[Điền SĐT]',
-          '50%',
-          '• Phân tích thiết kế hệ thống, mô hình dữ liệu 8 tệp XML, 9 lược đồ XSD (KieuChung, xs:key, xs:unique), 8 tệp DTD đối chiếu và bộ 8 XSLT.\n• Phân hệ Ca làm (biểu đồ trục thời gian 24h hỗ trợ ca qua đêm +1) & Phân ca tuần/hàng loạt 7 quy tắc nhà hàng, khóa đồng thời SemaphoreSlim + SQL SERIALIZABLE.\n• Phân hệ Chấm công 3 tab: Theo ngày (Vào ngay/Ra ngay, đi muộn/tăng ca 0,5h), Tổng hợp tháng & Bảng công tháng ký hiệu.\n• Trung tâm Công nghệ XML: XmlMirrorService, CRUD trực tiếp CaLam.xml, Trình xem/sửa 33 tệp kiểm tra XSD kèm dòng/cột, Nhập XML→SQL + Live Search preview, 20 XPath 1.0 + Whitelist bảo mật, FOR XML AUTO, DataSet.ReadXml, Đồng bộ 2 CSDL SQL qua XML, Thống kê LINQ to XML, bộ kiểm thử 43/43 & biên soạn báo cáo.'
+          '33,33%',
+          '• Phân tích thiết kế hệ thống, mô hình dữ liệu 8 tệp XML, 9 lược đồ XSD (KieuChung, xs:key, xs:unique), 8 tệp DTD đối chiếu và bộ 9 mẫu XSLT.\n• Phân hệ Ca làm: Biểu đồ trục thời gian 24 giờ hỗ trợ ca tối qua đêm (+1) và CRUD định biên/hệ số ca.\n• Phân hệ Phân ca tuần & Phân ca hàng loạt: 7 quy tắc đặc thù nhà hàng, khóa đồng thời SemaphoreSlim + SQL SERIALIZABLE WITH (UPDLOCK, HOLDLOCK).\n• Phân hệ Chấm công 3 tab (Theo ngày + nút Vào ngay/Ra ngay + đi muộn/tăng ca 0,5h; Tổng hợp tháng; Bảng công tháng ký hiệu X/M/S/MS/P/K) & biên soạn Chương 1–3 báo cáo UTE.'
+        ],
+        [
+          '2415053122133\nTrần Công Sơn\n(Thành viên)',
+          '[Điền Email]\n[Điền SĐT]',
+          '33,33%',
+          '• Trung tâm Công nghệ XML: XmlMirrorService (ghi nguyên tử .bak, chống XXE), CRUD trực tiếp CaLam.xml (LINQ to XML + XSD), Trình xem 34 tệp & sửa trực tiếp 8 XML kiểm tra XSD kèm Dòng/Cột + hoàn tác SQL khi lỗi khóa ngoại.\n• Nhập XML → SQL & Live Search SQL preview (/Xml/LocSqlNhanh), 20 XPath 1.0 + Whitelist chặn Path Traversal, FOR XML AUTO (ExecuteXmlReader), DataSet.ReadXml & Đồng bộ 2 CSDL SQL qua XML.\n• Phân hệ Thống kê (LINQ to XML), Quản trị hệ thống (Cookie Auth, [YeuCauQuyen] HTTP 403, Sao lưu/Phục hồi .ZIP) & Responsive Mobile 390×844.\n• Bộ kiểm thử tự động 43/43 (ChayKiemThuWeb.ps1), 20 ảnh minh chứng thực tế & biên soạn Chương 4–5 báo cáo UTE.'
         ]
       ],
       [1.8, 1.7, 0.7, 5.0],
@@ -302,11 +308,11 @@ async function run() {
 
     h1('LỜI CẢM ƠN', true),
     p('Lời đầu tiên, nhóm sinh viên thực hiện xin gửi lời cảm ơn chân thành đến quý Thầy, Cô Khoa Công nghệ số, Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng đã tận tình giảng dạy và trang bị kiến thức nền tảng vững chắc về công nghệ XML (XML Schema, XPath, XSLT, DOM, LINQ to XML) cùng kỹ năng phân tích, thiết kế phần mềm.', { indent: true }),
-    p('Nhóm xin trân trọng cảm ơn Thầy/Cô hướng dẫn học phần Công nghệ XML (Lớp 126CNX01_CS2_304) đã định hướng bài toán, góp ý chuẩn hóa nghiệp vụ nhà hàng cũng như yêu cầu mở rộng từ ứng dụng desktop đơn máy sang ứng dụng Web ASP.NET Core MVC kết hợp SQL Server ADO.NET và đồng bộ nhiều CSDL qua XML trung gian.', { indent: true }),
+    p('Nhóm xin trân trọng cảm ơn Thầy Lê Quân — Giảng viên hướng dẫn học phần Công nghệ XML (Lớp 126CNX01_CS2_304) đã định hướng bài toán, góp ý chuẩn hóa nghiệp vụ nhà hàng cũng như yêu cầu mở rộng từ ứng dụng desktop đơn máy sang ứng dụng Web ASP.NET Core MVC kết hợp SQL Server ADO.NET và đồng bộ nhiều CSDL qua XML trung gian.', { indent: true }),
     p('Mặc dù đã nỗ lực xây dựng, kiểm thử kỹ lưỡng và đối chiếu số liệu thực tế, sản phẩm và báo cáo khó tránh khỏi những thiếu sót nhất định. Nhóm rất mong nhận được sự đóng góp quý báu từ quý Thầy, Cô để tiếp tục hoàn thiện đề tài.', { indent: true }),
     p('Chúng em xin chân thành cảm ơn!', { indent: true, after: 180 }),
     p('Đà Nẵng, tháng 12 năm 2026', { right: true, italic: true, after: 40 }),
-    p('Nhóm sinh viên thực hiện: Trần Thanh Tài – Nguyễn Thiện Tới', { right: true, bold: true }),
+    p('Nhóm sinh viên thực hiện: Trần Thanh Tài – Nguyễn Thiện Tới – Trần Công Sơn', { right: true, bold: true }),
 
     h1('MỤC LỤC', true),
     p('(Trong Microsoft Word, nhấn chuột phải vào vùng mục lục hoặc bấm Ctrl+A rồi F9 để cập nhật số trang tự động nếu có chỉnh sửa thêm.)', { italic: true, size: 11, color: '64748B', after: 100 }),
@@ -351,7 +357,7 @@ async function run() {
     bullet('Quản lý nhân sự và bộ phận', 'Thêm, sửa, xóa (chặn xóa khi đã phát sinh chấm công), cho nghỉ việc tự hủy ca tương lai, tìm kiếm không dấu thời gian thực (Live Search AJAX), xuất XML/HTML/Excel theo bộ lọc.'),
     bullet('Ca làm, phân ca tuần và chống tranh chấp đồng thời', 'Biểu đồ trục thời gian 24 giờ cho ca sáng/chiều/ca tối qua đêm (+1); lịch tuần và phân ca hàng loạt kiểm tra đủ 7 quy tắc nhà hàng; khóa đồng thời tránh 2 quản lý xếp vượt định biên cùng 1 ca.'),
     bullet('Chấm công 3 chế độ & tính lương chính xác tuyệt đối', 'Chấm công theo ngày (gồm nút Vào ngay/Ra ngay), Tổng hợp công tháng, Bảng công tháng ký hiệu X/M/S/MS/P/K; tính lương tự động khớp tuyệt đối kỳ chuẩn 10/2026 (39 nhân viên – 288.061.412 đ) cùng vòng đời Tạm tính → Đã chốt → Đã thanh toán.'),
-    bullet('Trình diễn toàn diện kỹ thuật XML của học phần', 'Sửa trực tiếp danh mục CaLam.xml (LINQ to XML + XSD), Trình xem 33 tệp XML/XSD/DTD/XSLT & sửa trực tiếp 8 tệp dữ liệu kiểm tra XSD kèm số Dòng/Cột, Nhập XML→SQL & Live Search SQL preview, 20 mẫu XPath 1.0 + Whitelist bảo mật, XSLT→HTML/Excel, FOR XML AUTO, DataSet.ReadXml và Đồng bộ 2 CSDL SQL qua XML trung gian có hậu kiểm & báo mất kết nối.'),
+    bullet('Trình diễn toàn diện kỹ thuật XML của học phần', 'Sửa trực tiếp danh mục CaLam.xml (LINQ to XML + XSD), Trình xem 34 tệp XML/XSD/DTD/XSLT & sửa trực tiếp 8 tệp dữ liệu kiểm tra XSD kèm số Dòng/Cột, Nhập XML→SQL & Live Search SQL preview, 20 mẫu XPath 1.0 + Whitelist bảo mật, XSLT→HTML/Excel, FOR XML AUTO, DataSet.ReadXml và Đồng bộ 2 CSDL SQL qua XML trung gian có hậu kiểm & báo mất kết nối.'),
 
     h2('1.3. Luồng nghiệp vụ tổng quát và bảng đối chiếu tái sử dụng WinForms ↔ Web MVC'),
     ...addImg(path.join(HINH_DIR, '01-luong-nghiep-vu.png'), 'Hình 1.1. Luồng hoạt động nghiệp vụ tổng quát của hệ thống Quản lý Nhân viên Nhà hàng Sen Vàng.', 550),
@@ -361,7 +367,7 @@ async function run() {
         ['Nhân sự & Bộ phận', 'DTO\\NhanVien.cs, BoPhan.cs, CacEnum.cs, HienThi.cs; BUS\\QuyTac.cs (BoDau, CCCD, SĐT, Email, tuổi ≥ 15, lương vùng)', 'NhanVienWebService, BoPhanWebService (SQL ADO.NET + XML gương), Live Search AJAX (/NhanVien/TimKiemNhanh), xuất XML/HTML/Excel đang lọc'],
         ['Ca làm & Phân ca', 'DTO\\CaLam.cs, PhanCa.cs; BUS\\QuyTac.cs (LayKhungCa, TrungGio liên ngày ca qua đêm)', 'CaLamWebService, Biểu đồ 24h (/CaLam), PhanCaWebService (SemaphoreSlim + SERIALIZABLE UPDLOCK + UQ SQL), lịch tuần & phân hàng loạt'],
         ['Chấm công & Tính lương', 'DTO\\ChamCong.cs, BangLuong.cs, CauHinh.cs, ViewModels.cs; BUS\\QuyTac.TinhCong, HeSoTangCa; Reports\\*.xslt', 'ChamCongWebService (Theo ngày + Vào/Ra ngay + Tổng hợp tháng + Bảng công tháng), LuongWebService (parity 10/2026), XsltReportWebService'],
-        ['Công nghệ XML & SQL Sync', 'DAL\\TepXml.cs, XmlExceptions.cs; Schemas\\*.xsd, DTD\\*.dtd; Reports\\*.xslt', 'XmlMirrorService, CongCuXmlWebService (CRUD CaLam.xml, Xem/Sửa 33 tệp kiểm tra XSD dòng/cột, Nhập/Xuất XML↔SQL, 20 XPath, Whitelist, FOR XML AUTO, Đồng bộ 2 CSDL)'],
+        ['Công nghệ XML & SQL Sync', 'DAL\\TepXml.cs, XmlExceptions.cs; Schemas\\*.xsd, DTD\\*.dtd; Reports\\*.xslt', 'XmlMirrorService, CongCuXmlWebService (CRUD CaLam.xml, Xem/Sửa 34 tệp kiểm tra XSD dòng/cột, Nhập/Xuất XML↔SQL, 20 XPath, Whitelist, FOR XML AUTO, Đồng bộ 2 CSDL)'],
         ['Bảo mật & Quản trị', 'DTO\\TaiKhoan.cs (PBKDF2-SHA256 kèm muối 16 byte)', 'Cookie Auth đa phiên độc lập, WebPermissionGuard, [YeuCauQuyen] trả HTTP 403, QuanTriWebService (cấu hình, tài khoản, sao lưu .ZIP)']
       ],
       [2.0, 3.2, 4.0]
@@ -489,14 +495,14 @@ async function run() {
       [
         ['Môi trường chạy & đa người dùng', 'Đơn máy desktop, 1 phiên đăng nhập tại một thời điểm', 'Trình duyệt Web đa người dùng đồng thời, Cookie Auth độc lập + khóa đồng thời phân ca'],
         ['Lưu trữ dữ liệu & Giao dịch', 'Chỉ 8 file XML trên đĩa, giới hạn khi dữ liệu nhiều năm', 'SQL Server ADO.NET (2 CSDL 11 bảng, SqlBulkCopy, SERIALIZABLE) đồng bộ 2 chiều với 8 XML + XSD'],
-        ['Kỹ thuật XML học phần', 'DOM, XSD, DTD, XPath, LINQ to XML, XSLT, công cụ 33 tệp', 'Đầy đủ kỹ thuật cũ + Sửa trực tiếp CaLam.xml + Trình sửa 33 tệp XSD dòng/cột + Nhập/Xuất XML lọc + FOR XML AUTO + DataSet.ReadXml + Đồng bộ 2 SQL qua XML'],
+        ['Kỹ thuật XML học phần', 'DOM, XSD, DTD, XPath, LINQ to XML, XSLT, công cụ 34 tệp', 'Đầy đủ kỹ thuật cũ + Sửa trực tiếp CaLam.xml + Trình sửa 34 tệp XSD dòng/cột + Nhập/Xuất XML lọc + FOR XML AUTO + DataSet.ReadXml + Đồng bộ 2 SQL qua XML'],
         ['Tìm kiếm & Chấm công / Ca làm', 'Live Search WinForms, Biểu đồ 24h, Chấm công 3 tab + Vào/Ra nhanh', 'Đầy đủ cả Live Search AJAX không reload, Biểu đồ 24h ca đêm, Chấm công 3 tab + Vào/Ra ngay + Giao diện Mobile 390×844'],
         ['Độ phủ kiểm thử tự động', '30 / 30 tình huống nghiệp vụ (WinForms BUS/XML)', '43 / 43 kịch bản end-to-end qua HTTP thật + LocalDB + Edge CDP + Video Demo HD']
       ],
       [2.2, 3.3, 3.7]
     ),
     h2('5.2. Kết quả đạt được, hạn chế và hướng phát triển'),
-    bullet('Kết quả nổi bật', 'Hoàn thành đồng thời cả phiên bản WinForms gốc không lỗi lẫn ứng dụng Web ASP.NET Core MVC hoàn chỉnh 100% chức năng nghiệp vụ và kỹ thuật XML, kèm bảng phân công công bằng 50% / 50% giữa hai sinh viên và kho mã nguồn chuẩn hóa trên GitHub.'),
+    bullet('Kết quả nổi bật', 'Hoàn thành đồng thời cả phiên bản WinForms gốc không lỗi lẫn ứng dụng Web ASP.NET Core MVC hoàn chỉnh 100% chức năng nghiệp vụ và kỹ thuật XML, kèm bảng phân công công bằng cho 3 thành viên (33,34% / 33,33% / 33,33%) và kho mã nguồn chuẩn hóa trên GitHub.'),
     bullet('Hạn chế hiện có', 'Chưa tính thuế thu nhập cá nhân lũy tiến, chưa kết nối phần cứng máy chấm công vân tay/khuôn mặt theo thời gian thực; cờ giả lập mất kết nối SQL Server trên trang Đồng bộ lưu trong bộ nhớ ứng dụng để kiểm thử an toàn.'),
     bullet('Hướng phát triển', 'Kết nối thiết bị chấm công QR/GPS qua API REST, bổ sung quy trình duyệt đơn nghỉ phép trực tuyến, tích hợp phần mềm bán hàng (POS) để gợi ý định biên ca theo doanh thu khung giờ.'),
 
@@ -534,7 +540,7 @@ async function run() {
   );
 
   const doc = new Document({
-    creator: 'Trần Thanh Tài & Nguyễn Thiện Tới (UTE Đà Nẵng)',
+    creator: 'Trần Thanh Tài · Nguyễn Thiện Tới · Trần Công Sơn (UTE Đà Nẵng)',
     title: 'Báo cáo Học phần Công nghệ XML - Quản lý Nhân viên Nhà hàng Sen Vàng (Web MVC)',
     features: { updateFields: true },
     styles: {
@@ -600,7 +606,7 @@ async function run() {
               alignment: AlignmentType.RIGHT,
               border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'A6A6A6', space: 2 } },
               children: [new TextRun({
-                text: 'Học phần Công nghệ XML (126CNX01_CS2_304) · Trần Thanh Tài & Nguyễn Thiện Tới',
+                text: 'Học phần Công nghệ XML (126CNX01_CS2_304) · Trần Thanh Tài – Nguyễn Thiện Tới – Trần Công Sơn',
                 font: FONT, size: 19, italics: true, color: '64748B'
               })]
             })]

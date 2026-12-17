@@ -89,4 +89,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File QuanLyNhanVienNhaHang.Web\te
 
 - Kết quả kiểm thử JSON: [`docs\kiem-thu-web.json`](docs/kiem-thu-web.json)
 - Báo cáo minh chứng Word (kèm ảnh chụp màn hình thật Laptop & Mobile): [`docs\MinhChung_QuanLyNhanVienNhaHang_Web.docx`](docs/MinhChung_QuanLyNhanVienNhaHang_Web.docx)
-- Báo cáo cuối kỳ chuẩn UTE & Phân công 50%/50%: [`docs\BaoCao_NopCuoiKy_UTE_Chuan.docx`](docs/BaoCao_NopCuoiKy_UTE_Chuan.docx), [`docs\PhanCongNhiemVu_UTE_50_50.docx`](docs/PhanCongNhiemVu_UTE_50_50.docx)
+- Báo cáo cuối kỳ chuẩn UTE & Phân công 3 thành viên chia đều: [`docs\BaoCao_NopCuoiKy_UTE_Chuan.docx`](docs/BaoCao_NopCuoiKy_UTE_Chuan.docx), [`docs\PhanCongNhiemVu_UTE_3ThanhVien.docx`](docs/PhanCongNhiemVu_UTE_3ThanhVien.docx)

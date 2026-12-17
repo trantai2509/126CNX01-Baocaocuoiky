@@ -68,24 +68,35 @@ async function run() {
   const members = [
     {
       mssv: '23115053122139',
-      hoTen: 'Trần Thanh Tài\n(Nhóm trưởng – 50%)',
+      hoTen: 'Trần Thanh Tài\n(Nhóm trưởng – 33,34%)',
       contact: 'trantai25092005@gmail.com\n[Điền SĐT liên hệ]',
       tasks: [
-        '• Thiết kế kiến trúc Solution song song (WinForms .NET 4.8 + ASP.NET Core MVC .NET 10) & tầng kết nối SQL Server ADO.NET 2 CSDL (Primary & BranchSync, tự mở rộng dữ liệu đến ngày hiện tại).',
-        '• Phân hệ Quản lý Nhân viên & Bộ phận: CRUD kiểm tra CCCD/SĐT/tuổi ≥ 15/lương vùng, chuẩn hóa họ tên, Live Search AJAX tiếng Việt không dấu (/NhanVien/TimKiemNhanh), xuất danh sách đang lọc XML/HTML/Excel.',
-        '• Phân hệ Tiền lương & Báo cáo XSLT: Tính lương (khớp chuẩn 10/2026: 39 NV – 288.061.412 đ), vòng đời Tạm tính → Đã chốt → Đã thanh toán, khóa dữ liệu sau chốt, Phiếu lương & Bảng lương XSLT/SpreadsheetML.',
-        '• Quản trị hệ thống, Cookie Auth đa phiên, phân quyền máy chủ [YeuCauQuyen] HTTP 403, Sao lưu/Phục hồi .ZIP, thiết kế giao diện Razor Responsive (Laptop & Mobile 390×844), cấu hình GitHub & quay Video Demo HD.'
+        '• Thiết kế kiến trúc Solution song song (WinForms .NET 4.8 + ASP.NET Core MVC .NET 10) & tầng kết nối SQL Server ADO.NET 2 CSDL (Primary & BranchSync, tự mở rộng dữ liệu mẫu đến ngày hiện tại).',
+        '• Phân hệ Quản lý Nhân viên & Bộ phận: CRUD kiểm tra CCCD/SĐT/tuổi ≥ 15/lương tối thiểu vùng, chuẩn hóa họ tên, Live Search AJAX tiếng Việt không dấu (/NhanVien/TimKiemNhanh), xuất XML lọc (LINQ to XML), HTML/Excel.',
+        '• Phân hệ Tiền lương & Báo cáo XSLT: Tính lương khớp chuẩn 10/2026 (39 NV – 288.061.412 đ), vòng đời Tạm tính → Đã chốt → Đã thanh toán, khóa chấm công sau chốt, Phiếu lương & Bảng lương XSLT/SpreadsheetML.',
+        '• Quản lý kho GitHub (main & final-web-xml-hoan-thien), đóng gói sản phẩm nộp cuối kỳ & quay Video Demo HD thực tế.'
       ]
     },
     {
       mssv: '23115141122125',
-      hoTen: 'Nguyễn Thiện Tới\n(Thành viên – 50%)',
+      hoTen: 'Nguyễn Thiện Tới\n(Thành viên – 33,33%)',
       contact: '[Điền Email sinh viên]\n[Điền SĐT liên hệ]',
       tasks: [
-        '• Phân tích thiết kế hệ thống, mô hình dữ liệu 8 tệp XML, 9 lược đồ XSD (KieuChung, xs:key, xs:unique), 8 tệp DTD đối chiếu và bộ 8 mẫu XSLT.',
-        '• Phân hệ Ca làm (biểu đồ trục thời gian 24h hỗ trợ ca qua đêm +1) & Phân ca tuần/hàng loạt 7 quy tắc nhà hàng, khóa đồng thời SemaphoreSlim + SQL SERIALIZABLE chống vượt định biên.',
-        '• Phân hệ Chấm công 3 tab: Chấm công theo ngày (tính đi muộn/về sớm/tăng ca 0,5h + nút bấm nhanh Vào ngay/Ra ngay), Tổng hợp công tháng và Bảng công tháng ký hiệu.',
-        '• Trung tâm Kỹ thuật XML: XmlMirrorService, CRUD trực tiếp CaLam.xml (LINQ to XML + XSD), Trình xem 34 tệp & sửa trực tiếp kiểm tra XSD kèm dòng/cột, Nhập XML → SQL + Live Search preview, 20 mẫu XPath 1.0 + Whitelist chống Path Traversal/XXE, FOR XML AUTO, DataSet.ReadXml, Đồng bộ 2 CSDL SQL qua XML trung gian, Thống kê LINQ to XML, bộ kiểm thử tự động 43/43 & biên soạn báo cáo học thuật UTE.'
+        '• Phân tích thiết kế hệ thống, mô hình dữ liệu 8 tệp XML, 9 lược đồ XSD (KieuChung, xs:key, xs:unique), 8 tệp DTD đối chiếu và bộ 9 mẫu XSLT.',
+        '• Phân hệ Ca làm: thiết kế Biểu đồ trục thời gian 24 giờ hỗ trợ ca tối qua đêm (+1) và CRUD định biên/hệ số ca.',
+        '• Phân hệ Phân ca tuần & Phân ca hàng loạt: triển khai đủ 7 quy tắc đặc thù nhà hàng, khóa đồng thời SemaphoreSlim + giao dịch SQL SERIALIZABLE WITH (UPDLOCK, HOLDLOCK) chống phân vượt định biên.',
+        '• Phân hệ Chấm công 3 tab (Theo ngày kèm nút Vào ngay/Ra ngay + tính đi muộn/về sớm/tăng ca 0,5h; Tổng hợp tháng; Bảng công tháng ký hiệu X/M/S/MS/P/K) & biên soạn Chương 1–3 báo cáo UTE.'
+      ]
+    },
+    {
+      mssv: '2415053122133',
+      hoTen: 'Trần Công Sơn\n(Thành viên – 33,33%)',
+      contact: '[Điền Email sinh viên]\n[Điền SĐT liên hệ]',
+      tasks: [
+        '• Trung tâm Công nghệ XML: XmlMirrorService (ghi nguyên tử .bak, chống XXE), CRUD trực tiếp CaLam.xml (LINQ to XML + XSD), Trình xem 34 tệp & sửa trực tiếp 8 XML dữ liệu kiểm tra XSD kèm Dòng/Cột + hoàn tác SQL khi lỗi khóa ngoại.',
+        '• Nhập XML → SQL & Live Search preview (/Xml/LocSqlNhanh), 20 mẫu XPath 1.0 + Whitelist chặn Path Traversal, FOR XML AUTO (ExecuteXmlReader), DataSet.ReadXml & Đồng bộ 2 CSDL SQL qua XML (hậu kiểm 3 nơi, phát hiện trùng lần 2, giả lập mất kết nối SQL).',
+        '• Phân hệ Thống kê tổng hợp (LINQ to XML), Quản trị hệ thống (Cookie Auth đa phiên, phân quyền máy chủ [YeuCauQuyen] HTTP 403, Sao lưu/Phục hồi .ZIP) & giao diện Responsive (Laptop & Mobile 390×844).',
+        '• Xây dựng & chạy bộ kiểm thử tự động 43/43 kịch bản (ChayKiemThuWeb.ps1), chụp 20 ảnh minh chứng thực tế & biên soạn Chương 4–5 báo cáo UTE.'
       ]
     }
   ];
@@ -93,39 +104,40 @@ async function run() {
   const tableRows = [
     new TableRow({
       tableHeader: true,
-      children: headers.map((h, i) => makeTaskCell([h], colWidths[i], { header: true, bold: true, center: true, size: 11.5 }))
+      children: headers.map((h, i) => makeTaskCell([h], colWidths[i], { header: true, bold: true, center: true, size: 11 }))
     }),
     ...members.map((m) => new TableRow({
       cantSplit: true,
       children: [
-        makeTaskCell([m.mssv], colWidths[0], { center: true, size: 11 }),
-        makeTaskCell(m.hoTen.split('\n'), colWidths[1], { bold: true, size: 11 }),
-        makeTaskCell(m.contact.split('\n'), colWidths[2], { size: 10.5 }),
-        makeTaskCell(m.tasks, colWidths[3], { size: 10.5 })
+        makeTaskCell([m.mssv], colWidths[0], { center: true, size: 10 }),
+        makeTaskCell(m.hoTen.split('\n'), colWidths[1], { bold: true, size: 10 }),
+        makeTaskCell(m.contact.split('\n'), colWidths[2], { size: 9.5 }),
+        makeTaskCell(m.tasks, colWidths[3], { size: 9.5 })
       ]
     }))
   ];
 
   const doc = new Document({
-    creator: 'Trần Thanh Tài & Nguyễn Thiện Tới - UTE Đà Nẵng',
+    creator: 'Trần Thanh Tài, Nguyễn Thiện Tới & Trần Công Sơn - UTE Đà Nẵng',
     title: 'Bảng phân công nhiệm vụ - Học phần Công nghệ XML (126CNX01_CS2_304)',
     sections: [{
       properties: {
         page: {
-          margin: { top: 850, bottom: 850, left: 980, right: 980 }
+          margin: { top: 720, bottom: 720, left: 900, right: 900 }
         }
       },
       children: [
-        pLine('ĐẠI HỌC ĐÀ NẴNG · TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT · KHOA CÔNG NGHỆ SỐ', { center: true, bold: true, size: 11.5, color: '1E3A8A', after: 40 }),
-        pLine('BÁO CÁO BÀI TẬP LỚN HỌC PHẦN CÔNG NGHỆ XML (LỚP: 126CNX01_CS2_304)', { center: true, bold: true, size: 13.5, after: 50 }),
-        pLine('Xây dựng Hệ thống Quản lý Nhân viên Nhà hàng quy mô vừa và nhỏ (Phiên bản nâng cấp Web ASP.NET Core MVC + SQL Server ADO.NET + XML)', { center: true, bold: true, size: 12, after: 150 }),
+        pLine('ĐẠI HỌC ĐÀ NẴNG · TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT · KHOA CÔNG NGHỆ SỐ', { center: true, bold: true, size: 11.5, color: '1E3A8A', after: 35 }),
+        pLine('BÁO CÁO BÀI TẬP LỚN HỌC PHẦN CÔNG NGHỆ XML (LỚP: 126CNX01_CS2_304 · GVHD: Lê Quân)', { center: true, bold: true, size: 13, after: 45 }),
+        pLine('Xây dựng Hệ thống Quản lý Nhân viên Nhà hàng quy mô vừa và nhỏ (Phiên bản nâng cấp Web ASP.NET Core MVC + SQL Server ADO.NET + XML)', { center: true, bold: true, size: 11.5, after: 120 }),
 
-        pLine('Nhóm sinh viên thực hiện (chia đều 50% / 50%):', { bold: true, size: 11.5, after: 50 }),
-        pLine('1. Trần Thanh Tài – MSSV: 23115053122139 (Nhóm trưởng · Tỉ lệ đóng góp: 50%)', { size: 11.5, after: 35 }),
-        pLine('2. Nguyễn Thiện Tới – MSSV: 23115141122125 (Thành viên · Tỉ lệ đóng góp: 50%)', { size: 11.5, after: 70 }),
-        pLine('(Lưu ý trước khi in: Vui lòng bổ sung số điện thoại và email của Nguyễn Thiện Tới tại cột Liên hệ nếu cần.)', { italic: true, size: 10, color: '475569', after: 130 }),
+        pLine('Nhóm sinh viên thực hiện (chia đều 3 thành viên: 33,34% / 33,33% / 33,33%):', { bold: true, size: 11, after: 40 }),
+        pLine('1. Trần Thanh Tài – MSSV: 23115053122139 (Nhóm trưởng · Tỉ lệ đóng góp: 33,34%)', { size: 11, after: 25 }),
+        pLine('2. Nguyễn Thiện Tới – MSSV: 23115141122125 (Thành viên · Tỉ lệ đóng góp: 33,33%)', { size: 11, after: 25 }),
+        pLine('3. Trần Công Sơn – MSSV: 2415053122133 (Thành viên · Tỉ lệ đóng góp: 33,33%)', { size: 11, after: 55 }),
+        pLine('(Lưu ý trước khi in: Vui lòng bổ sung Email và SĐT của từng thành viên tại cột Liên hệ nếu cần.)', { italic: true, size: 9.5, color: '475569', after: 100 }),
 
-        pLine('BẢNG TỔNG HỢP CHỨC NĂNG ĐÃ THỰC HIỆN', { center: true, bold: true, size: 12.5, after: 100 }),
+        pLine('BẢNG TỔNG HỢP CHỨC NĂNG ĐÃ THỰC HIỆN', { center: true, bold: true, size: 12, after: 80 }),
 
         new Table({
           width: { size: PAGE_W, type: WidthType.DXA },
@@ -135,8 +147,8 @@ async function run() {
           rows: tableRows
         }),
 
-        pLine('', { after: 110 }),
-        pLine('Tổng tỉ lệ phân công: 50% + 50% = 100%. Kết quả kiểm thử tự động: 43/43 kịch bản ĐẠT · Repo GitHub: https://github.com/trantai2509/126CNX01-Baocaocuoiky', { italic: true, size: 10.5, after: 150 }),
+        pLine('', { after: 80 }),
+        pLine('Tổng tỉ lệ phân công: 33,34% + 33,33% + 33,33% = 100%. Kết quả kiểm thử tự động: 43/43 kịch bản ĐẠT · Repo GitHub: https://github.com/trantai2509/126CNX01-Baocaocuoiky', { italic: true, size: 10, after: 120 }),
 
         new Table({
           width: { size: PAGE_W, type: WidthType.DXA },
@@ -156,16 +168,16 @@ async function run() {
                 new TableCell({
                   width: { size: 4730, type: WidthType.DXA },
                   children: [
-                    pLine('Giảng viên chấm thi / hướng dẫn', { center: true, bold: true, size: 11.5, after: 40 }),
-                    pLine('(Ký và ghi rõ họ tên)', { center: true, italic: true, size: 10.5, color: '475569' })
+                    pLine('Giảng viên chấm thi / hướng dẫn', { center: true, bold: true, size: 11, after: 35 }),
+                    pLine('(ThS. Lê Quân — Ký và ghi rõ họ tên)', { center: true, italic: true, size: 10, color: '475569' })
                   ]
                 }),
                 new TableCell({
                   width: { size: 4730, type: WidthType.DXA },
                   children: [
-                    pLine('Đà Nẵng, ngày ..... tháng 12 năm 2026', { center: true, italic: true, size: 11, after: 40 }),
-                    pLine('Đại diện nhóm thực hiện', { center: true, bold: true, size: 11.5, after: 40 }),
-                    pLine('(Trần Thanh Tài · Nguyễn Thiện Tới)', { center: true, italic: true, size: 10.5, color: '475569' })
+                    pLine('Đà Nẵng, ngày ..... tháng 12 năm 2026', { center: true, italic: true, size: 10.5, after: 35 }),
+                    pLine('Đại diện nhóm thực hiện', { center: true, bold: true, size: 11, after: 35 }),
+                    pLine('(Trần Thanh Tài · Nguyễn Thiện Tới · Trần Công Sơn)', { center: true, italic: true, size: 10, color: '475569' })
                   ]
                 })
               ]
@@ -177,14 +189,14 @@ async function run() {
   });
 
   const buffer = await Packer.toBuffer(doc);
-  const docsBackup = path.join(__dirname, 'PhanCongNhiemVu_UTE_50_50.docx');
+  const docsBackup = path.join(__dirname, 'PhanCongNhiemVu_UTE_3ThanhVien.docx');
   fs.writeFileSync(docsBackup, buffer);
   try {
     fs.writeFileSync(OUT_DOCX, buffer);
-    console.log('Đã xuất bảng phân công UTE 50/50:', OUT_DOCX, `(${buffer.length} bytes)`);
+    console.log('Đã xuất bảng phân công UTE 3 thành viên:', OUT_DOCX, `(${buffer.length} bytes)`);
   } catch (err) {
     if (err && (err.code === 'EBUSY' || err.code === 'EPERM')) {
-      const altOut = path.join(OUT_DIR, 'PhanCongNhiemVu_InKhiBaoCao_UTE_50_50_MoiNhat.docx');
+      const altOut = path.join(OUT_DIR, 'PhanCongNhiemVu_InKhiBaoCao_UTE_3ThanhVien_MoiNhat.docx');
       fs.writeFileSync(altOut, buffer);
       console.warn('Tệp cũ đang mở trong Word nên đã xuất bản mới:', altOut, `(${buffer.length} bytes)`);
     } else {
