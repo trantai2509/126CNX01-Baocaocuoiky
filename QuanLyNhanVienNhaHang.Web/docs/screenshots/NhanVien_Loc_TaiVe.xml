@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<BaoCaoNhanSuXml>
+  <ThongTinXuat>
+    <NhaHang>Nhà hàng Sen Vàng</NhaHang>
+    <NguonDuLieu>SQL Server (ADO.NET)</NguonDuLieu>
+    <ThoiGianXuat>2026-12-17T21:34:24</ThoiGianXuat>
+    <NguoiXuat>admin</NguoiXuat>
+    <DieuKienLoc>Bộ phận: BP01 | Từ khóa: "nguyen"</DieuKienLoc>
+    <SoBanGhi>3</SoBanGhi>
+    <ThongKeNhanh DangLam="2" TamNghi="0" DaNghiViec="1" TongLuongCoBan="19400000" />
+  </ThongTinXuat>
+  <DanhSachNhanVien>
+    <NhanVien MaNV="NV011" MaBP="BP01" LoaiHinh="ToanThoiGian" TrangThai="DangLam">
+      <HoTen>Nguyễn Công Cường</HoTen>
+      <GioiTinh>Nam</GioiTinh>
+      <NgaySinh>2003-01-08</NgaySinh>
+      <CCCD>052203596595</CCCD>
+      <SoDienThoai>0794914706</SoDienThoai>
+      <Email>cuong.nguyen03@senvang.vn</Email>
+      <DiaChi>55 Điện Biên Phủ, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+      <BoPhan>Phục vụ</BoPhan>
+      <ChucVu>Nhân viên phục vụ</ChucVu>
+      <NgayVaoLam>2024-06-15</NgayVaoLam>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <PhuCap>300000</PhuCap>
+    </NhanVien>
+    <NhanVien MaNV="NV014" MaBP="BP01" LoaiHinh="ToanThoiGian" TrangThai="DangLam">
+      <HoTen>Nguyễn Công Dũng</HoTen>
+      <GioiTinh>Nam</GioiTinh>
+      <NgaySinh>2003-11-15</NgaySinh>
+      <CCCD>094203845162</CCCD>
+      <SoDienThoai>0987757061</SoDienThoai>
+      <Email>dung.nguyen03@senvang.vn</Email>
+      <DiaChi>122 Cách Mạng Tháng Tám, Phường Gò Vấp, TP. Hồ Chí Minh</DiaChi>
+      <BoPhan>Phục vụ</BoPhan>
+      <ChucVu>Nhân viên phục vụ</ChucVu>
+      <NgayVaoLam>2023-10-21</NgayVaoLam>
+      <LuongCoBan>6600000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <PhuCap>300000</PhuCap>
+    </NhanVien>
+    <NhanVien MaNV="NV015" MaBP="BP01" LoaiHinh="ToanThoiGian" TrangThai="DaNghiViec">
+      <HoTen>Nguyễn Văn Đạt</HoTen>
+      <GioiTinh>Nam</GioiTinh>
+      <NgaySinh>1997-01-07</NgaySinh>
+      <CCCD>052097452568</CCCD>
+      <SoDienThoai>0823953613</SoDienThoai>
+      <Email>dat.nguyen97@senvang.vn</Email>
+      <DiaChi>70 Huỳnh Văn Bánh, Phường Sài Gòn, TP. Hồ Chí Minh</DiaChi>
+      <BoPhan>Phục vụ</BoPhan>
+      <ChucVu>Nhân viên phục vụ</ChucVu>
+      <NgayVaoLam>2025-06-27</NgayVaoLam>
+      <LuongCoBan>6400000</LuongCoBan>
+      <LuongTheoGio>0</LuongTheoGio>
+      <PhuCap>300000</PhuCap>
+    </NhanVien>
+  </DanhSachNhanVien>
+</BaoCaoNhanSuXml>
