@@ -40,7 +40,13 @@ namespace QuanLyNhanVienNhaHang.Web.Data
 
         public string GetLogicalDbName(bool isBranch)
         {
-            string mdfPath = (isBranch ? _paths.BranchMdfPath : _paths.PrimaryMdfPath).ToLowerInvariant();
+            string defaultAppData = Path.GetFullPath(Path.Combine(_paths.ContentRoot, "App_Data"));
+            if (string.Equals(Path.GetFullPath(_paths.AppDataRoot), defaultAppData, StringComparison.OrdinalIgnoreCase))
+            {
+                return isBranch ? "QLNV_SenVang_Web_BranchSync" : "QLNV_SenVang_Web_Primary";
+            }
+
+            string mdfPath = Path.GetFullPath(isBranch ? _paths.BranchMdfPath : _paths.PrimaryMdfPath).ToLowerInvariant();
             using var md5 = MD5.Create();
             byte[] hash = md5.ComputeHash(Encoding.UTF8.GetBytes(mdfPath));
             var sb = new StringBuilder(isBranch ? "QLNV_Web_B_" : "QLNV_Web_P_");
@@ -181,7 +187,7 @@ namespace QuanLyNhanVienNhaHang.Web.Data
 
             if (okPrimary && okBranch)
             {
-                info.MoTaTrangThai = $"Đã kết nối SQL Server ({info.TenMayChu}): CSDL Chính ({info.SoNhanVienChinh} NV) & CSDL Chi nhánh ({info.SoNhanVienChiNhanh} NV).";
+                info.MoTaTrangThai = $"Đã kết nối SQL Server ({info.TenMayChu}): CSDL Chính [{GetLogicalDbName(false)}] ({info.SoNhanVienChinh} NV) & CSDL Chi nhánh [{GetLogicalDbName(true)}] ({info.SoNhanVienChiNhanh} NV).";
             }
             else
             {

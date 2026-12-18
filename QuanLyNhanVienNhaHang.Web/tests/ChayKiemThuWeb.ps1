@@ -176,25 +176,34 @@ $thuMucTest = Join-Path $env:TEMP ('qlnv_web_test_' + (Get-Date -Format 'yyyyMMd
 New-Item -ItemType Directory -Path $thuMucTest | Out-Null
 
 function Get-CatalogName([string]$mdfPath) {
+    $full = [IO.Path]::GetFullPath($mdfPath).ToLowerInvariant()
     $md5 = [Security.Cryptography.MD5]::Create()
-    $bytes = [Text.Encoding]::UTF8.GetBytes($mdfPath.ToLowerInvariant())
+    $bytes = [Text.Encoding]::UTF8.GetBytes($full)
     $h = $md5.ComputeHash($bytes)
     $hex = -join ($h[0..5] | ForEach-Object { $_.ToString('x2') })
-    if ($mdfPath -like '*BranchSync*') { return "QLNV_Web_B_$hex" }
+    if ($full -like '*branchsync*') { return "QLNV_Web_B_$hex" }
     return "QLNV_Web_P_$hex"
 }
 
 function Drop-TestDatabase([string]$dbName) {
-    try {
-        Add-Type -AssemblyName System.Data
-        $cs = 'Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Connect Timeout=5'
-        $conn = New-Object System.Data.SqlClient.SqlConnection($cs)
-        $conn.Open()
-        $cmd = $conn.CreateCommand()
-        $cmd.CommandText = "IF DB_ID('$dbName') IS NOT NULL BEGIN ALTER DATABASE [$dbName] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$dbName]; END"
-        $cmd.ExecuteNonQuery() | Out-Null
-        $conn.Close()
-    } catch { }
+    Add-Type -AssemblyName System.Data
+    $cs = 'Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Connect Timeout=5'
+    for ($attempt = 0; $attempt -lt 2; $attempt++) {
+        try {
+            $conn = New-Object System.Data.SqlClient.SqlConnection($cs)
+            $conn.Open()
+            try {
+                $cmd = $conn.CreateCommand()
+                $cmd.CommandText = "IF DB_ID('$dbName') IS NOT NULL BEGIN ALTER DATABASE [$dbName] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$dbName]; END"
+                $cmd.ExecuteNonQuery() | Out-Null
+                return
+            } finally {
+                $conn.Close()
+            }
+        } catch {
+            Start-Sleep -Milliseconds 350
+        }
+    }
 }
 
 $proc = $null
@@ -831,14 +840,18 @@ try {
         [xml]$pcDoc11 = [IO.File]::ReadAllText((Join-Path $thuMucTest 'Xml\PhanCa.xml'))
         [xml]$ccDoc11 = [IO.File]::ReadAllText((Join-Path $thuMucTest 'Xml\ChamCong.xml'))
         $daCham11 = @{}; foreach ($x in $ccDoc11.DanhSachChamCong.ChamCong) { $daCham11[$x.MaPC] = $true }
-        $pcCaDemHomNay = @($pcDoc11.DanhSachPhanCa.PhanCa | Where-Object { $_.Ngay -eq $homNayStr -and $_.MaCa -eq 'CA03' -and -not $daCham11.ContainsKey($_.MaPC) })
+        $gioHienTai = [datetime]::Now.Hour
+        $caUuTien = if ($gioHienTai -lt 13) { @('CA01', 'CA02', 'CA04') }
+                    elseif ($gioHienTai -lt 20) { @('CA02', 'CA04') }
+                    else { @('CA03') }
+        $pcCaDemHomNay = @($pcDoc11.DanhSachPhanCa.PhanCa | Where-Object { $_.Ngay -eq $homNayStr -and ($caUuTien -contains $_.MaCa) -and -not $daCham11.ContainsKey($_.MaPC) })
         if ($pcCaDemHomNay.Count -eq 0) {
             $pcCaDemHomNay = @($pcDoc11.DanhSachPhanCa.PhanCa | Where-Object { $_.Ngay -eq $homNayStr -and -not $daCham11.ContainsKey($_.MaPC) })
         }
         $rVao = $admin.PostForm('/ChamCong/ChamVaoNhanh', "/ChamCong?ngay=$homNayStr", (Dict @{
             maPC = $pcCaDemHomNay[0].MaPC; ngayQuayLai = $homNayStr
         }))
-        $script:thongTin = "Chấm vào nhanh $($pcCaDemHomNay[0].MaPC); Tổng hợp tháng 10/2026 OK"
+        $script:thongTin = "Chấm vào nhanh $($pcCaDemHomNay[0].MaPC) ($($pcCaDemHomNay[0].MaCa)); Tổng hợp tháng 10/2026 OK"
         ($rTh.StatusCode -eq 200) -and ($rTh.Body -like '*Tổng ngày công quy đổi*') -and ($rTh.Body -like '*NV026*') -and ($rBang.Body -like '*Tổng hợp tháng*') -and ($rVao.Body -like '*Đã chấm vào lúc*')
     }
 
@@ -877,6 +890,7 @@ finally {
         try { $proc.Kill() } catch { }
         try { $proc.WaitForExit(4000) } catch { }
     }
+    Start-Sleep -Milliseconds 400
     Drop-TestDatabase (Get-CatalogName (Join-Path $thuMucTest 'Database\QLNV_SenVang_Web_Primary.mdf'))
     Drop-TestDatabase (Get-CatalogName (Join-Path $thuMucTest 'Database\QLNV_SenVang_Web_BranchSync.mdf'))
     if (Test-Path $thuMucTest) {

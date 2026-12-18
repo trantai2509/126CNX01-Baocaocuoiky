@@ -1,5 +1,5 @@
 {
-    "ThoiDiemChay":  "2026-12-17T21:34:08+07:00",
+    "ThoiDiemChay":  "2026-12-18T08:42:28+07:00",
     "HeThong":  "QuanLyNhanVienNhaHang.Web (ASP.NET Core MVC + SQL Server ADO.NET + XML)",
     "TongKichBan":  43,
     "SoDat":  43,
@@ -10,7 +10,7 @@
                         "MoTa":  "Khởi tạo dữ liệu mẫu trên Web (SQL + 8 file XML XSD)",
                         "MongDoi":  "SQL Primary \u0026 Branch sẵn sàng, 8/8 file XML hợp lệ XSD, \u003e= 30 NV",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  5621,
+                        "ThoiGianMs":  6022,
                         "GhiChu":  "40 nhân viên, 0 file lỗi XSD"
                     },
                     {
@@ -18,7 +18,7 @@
                         "MoTa":  "Thêm nhân viên hợp lệ qua Web",
                         "MongDoi":  "Lưu SQL Server và đồng bộ NhanVien.xml, chuẩn hóa họ tên",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  455,
+                        "ThoiGianMs":  534,
                         "GhiChu":  "Họ tên chuẩn hóa: Trần Thị Kiểm Thử"
                     },
                     {
@@ -26,7 +26,7 @@
                         "MoTa":  "Thêm nhân viên trùng CCCD",
                         "MongDoi":  "Bị từ chối và báo trùng CCCD",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  54,
+                        "ThoiGianMs":  140,
                         "GhiChu":  "Báo trùng CCCD NV041"
                     },
                     {
@@ -34,7 +34,7 @@
                         "MoTa":  "Số điện thoại sai định dạng (0123)",
                         "MongDoi":  "Bị từ chối",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  43,
+                        "ThoiGianMs":  96,
                         "GhiChu":  ""
                     },
                     {
@@ -42,7 +42,7 @@
                         "MoTa":  "Nhân viên chưa đủ 15 tuổi",
                         "MongDoi":  "Bị từ chối theo Bộ luật Lao động 2019",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  45,
+                        "ThoiGianMs":  102,
                         "GhiChu":  ""
                     },
                     {
@@ -50,7 +50,7 @@
                         "MoTa":  "Lương thấp hơn lương tối thiểu vùng",
                         "MongDoi":  "Bị từ chối (\u003c 5.310.000 đ)",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  46,
+                        "ThoiGianMs":  59,
                         "GhiChu":  ""
                     },
                     {
@@ -58,7 +58,7 @@
                         "MoTa":  "Ghi dữ liệu sai lược đồ vào XML (CaLam.xml)",
                         "MongDoi":  "CaLam.xsd chặn lưu, SHA-256 tệp XML trên đĩa giữ nguyên",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  250,
+                        "ThoiGianMs":  257,
                         "GhiChu":  "TỪ CHỐI LƯU DO SAI LƯỢC ĐỒ CaLam.xsd"
                     },
                     {
@@ -66,7 +66,7 @@
                         "MoTa":  "Tìm kiếm không dấu \"nguyen\"",
                         "MongDoi":  "Trả về đúng các nhân viên họ Nguyễn",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  98,
+                        "ThoiGianMs":  91,
                         "GhiChu":  "9 kết quả"
                     },
                     {
@@ -74,7 +74,7 @@
                         "MoTa":  "Xóa nhân viên đã có chấm công (NV001)",
                         "MongDoi":  "Bị chặn, gợi ý chuyển Đã nghỉ việc",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  74,
+                        "ThoiGianMs":  92,
                         "GhiChu":  ""
                     },
                     {
@@ -82,7 +82,7 @@
                         "MoTa":  "Xóa bộ phận còn nhân viên (BP01)",
                         "MongDoi":  "Bị chặn",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  204,
+                        "ThoiGianMs":  207,
                         "GhiChu":  ""
                     },
                     {
@@ -90,7 +90,7 @@
                         "MoTa":  "Phân ca tối (22:00–06:00) rồi ca sáng hôm sau",
                         "MongDoi":  "Cả hai hợp lệ (không chồng giờ)",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  673,
+                        "ThoiGianMs":  727,
                         "GhiChu":  ""
                     },
                     {
@@ -98,7 +98,7 @@
                         "MoTa":  "Phân ca 05:00–13:00 trùng với ca tối hôm trước",
                         "MongDoi":  "Bị từ chối do trùng giờ liên ngày",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  126,
+                        "ThoiGianMs":  107,
                         "GhiChu":  ""
                     },
                     {
@@ -106,7 +106,7 @@
                         "MoTa":  "Vượt định biên của ca (tối đa 1 người)",
                         "MongDoi":  "Người thứ nhất được, người thứ hai bị từ chối",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  493,
+                        "ThoiGianMs":  360,
                         "GhiChu":  ""
                     },
                     {
@@ -114,7 +114,7 @@
                         "MoTa":  "Phân ca hàng loạt 2 nhân viên × 3 ngày, chạy lại lần 2",
                         "MongDoi":  "Lần 1 thêm 6, lần 2 bỏ qua 6 (trùng)",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  612,
+                        "ThoiGianMs":  449,
                         "GhiChu":  "Lần 1: Thành công: 6; Lần 2: Thành công: 0 — Bỏ qua: 6"
                     },
                     {
@@ -122,7 +122,7 @@
                         "MoTa":  "Chấm công ca chiều đúng giờ (14:00–22:00)",
                         "MongDoi":  "Trạng thái Đúng giờ, 8 giờ làm",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  767,
+                        "ThoiGianMs":  635,
                         "GhiChu":  ""
                     },
                     {
@@ -130,7 +130,7 @@
                         "MoTa":  "Chấm công đến 14:12 (muộn 12 phút)",
                         "MongDoi":  "Trạng thái Đi muộn, 7,8 giờ làm",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  715,
+                        "ThoiGianMs":  455,
                         "GhiChu":  ""
                     },
                     {
@@ -138,7 +138,7 @@
                         "MoTa":  "Ca qua đêm: vào 22:12, ra 07:10 hôm sau",
                         "MongDoi":  "Đi muộn, 7,8 giờ làm, tăng ca 1 giờ",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  431,
+                        "ThoiGianMs":  636,
                         "GhiChu":  ""
                     },
                     {
@@ -146,7 +146,7 @@
                         "MoTa":  "Chấm công cho ca ở tương lai",
                         "MongDoi":  "Bị từ chối",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  92,
+                        "ThoiGianMs":  73,
                         "GhiChu":  ""
                     },
                     {
@@ -154,7 +154,7 @@
                         "MoTa":  "Tính lương mốc 10/2026 (khớp WinForms) \u0026 tháng 11/2026",
                         "MongDoi":  "10/2026 khớp tuyệt đối 39 NV / 288.061.412 đ; tháng trước hiện tại tính hợp lệ SQL \u0026 XML",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  1064,
+                        "ThoiGianMs":  929,
                         "GhiChu":  "10/2026: 39 NV (288.061.412 đ); 11/2026: 37 NV (260.344.529 đ)"
                     },
                     {
@@ -162,7 +162,7 @@
                         "MoTa":  "Công thức lương chuẩn (tính tay qua HTTP + SQL tháng 06/2026)",
                         "MongDoi":  "Thực lĩnh = 7.160.700 đ (24,96 công, thu nhập 8.099.700 đ)",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  7106,
+                        "ThoiGianMs":  5254,
                         "GhiChu":  "Ngày công 24.96; thu nhập 8099700; khấu trừ 939000; thực lĩnh 7160700"
                     },
                     {
@@ -170,7 +170,7 @@
                         "MoTa":  "Xuất phiếu lương bằng XSLT trên trình duyệt",
                         "MongDoi":  "HTML chứa đúng họ tên và thực lĩnh của nhân viên",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  548,
+                        "ThoiGianMs":  287,
                         "GhiChu":  "NV026 - Nguyễn Đức Khoa: 7.872.500 đ"
                     },
                     {
@@ -178,7 +178,7 @@
                         "MoTa":  "Xuất bảng lương sang Excel (SpreadsheetML)",
                         "MongDoi":  "File XML hợp khuôn dạng Excel 2003, phần tử gốc Workbook",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  405,
+                        "ThoiGianMs":  216,
                         "GhiChu":  ""
                     },
                     {
@@ -186,7 +186,7 @@
                         "MoTa":  "Chốt bảng lương rồi thử sửa chấm công tháng đó",
                         "MongDoi":  "Bị máy chủ từ chối (tháng đã khóa)",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  234,
+                        "ThoiGianMs":  283,
                         "GhiChu":  ""
                     },
                     {
@@ -194,7 +194,7 @@
                         "MoTa":  "Quản trị mở khóa bảng lương rồi sửa lại chấm công",
                         "MongDoi":  "Mở khóa về Tạm tính và ghi công thành công",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  589,
+                        "ThoiGianMs":  443,
                         "GhiChu":  ""
                     },
                     {
@@ -202,7 +202,7 @@
                         "MoTa":  "Đăng nhập đúng và sai mật khẩu qua phiên HTTP",
                         "MongDoi":  "Đúng: vào Tổng quan; sai: bị từ chối",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  113,
+                        "ThoiGianMs":  94,
                         "GhiChu":  ""
                     },
                     {
@@ -210,7 +210,7 @@
                         "MoTa":  "Thống kê nhân sự theo bộ phận khớp tổng số NV",
                         "MongDoi":  "Tổng các bộ phận = Tổng số nhân viên trong hệ thống",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  139,
+                        "ThoiGianMs":  88,
                         "GhiChu":  "Tổng hệ thống = 42, Tổng theo BP = 42"
                     },
                     {
@@ -218,7 +218,7 @@
                         "MoTa":  "Chạy đủ 20 câu XPath 1.0 mẫu trên Web",
                         "MongDoi":  "Tất cả 20/20 câu trả về kết quả hợp lệ",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  4334,
+                        "ThoiGianMs":  2791,
                         "GhiChu":  "20 câu mẫu, 0 câu lỗi/rỗng"
                     },
                     {
@@ -226,7 +226,7 @@
                         "MoTa":  "Kiểm tra 8 tệp XML dữ liệu theo DTD trên Web",
                         "MongDoi":  "8/8 tệp không có lỗi DTD",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  1667,
+                        "ThoiGianMs":  1011,
                         "GhiChu":  ""
                     },
                     {
@@ -234,15 +234,15 @@
                         "MoTa":  "Sao lưu ZIP → xóa bộ phận → phục hồi dữ liệu",
                         "MongDoi":  "Dữ liệu bộ phận quay lại nguyên trạng",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  2081,
-                        "GhiChu":  "Gói SaoLuuWeb_20261217_213400.zip"
+                        "ThoiGianMs":  2369,
+                        "GhiChu":  "Gói SaoLuuWeb_20261218_084222.zip"
                     },
                     {
                         "Ma":  "TC30",
                         "MoTa":  "Phục hồi bản sao lưu .ZIP chứa NhanVien.xml sai XSD",
                         "MongDoi":  "Bị từ chối bởi NhanVien.xsd, dữ liệu giữ nguyên hash",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  379,
+                        "ThoiGianMs":  301,
                         "GhiChu":  ""
                     },
                     {
@@ -250,15 +250,15 @@
                         "MoTa":  "Luồng E2E hoàn chỉnh: Tạo NV → Phân ca đêm → Chấm công → Tính lương → Chốt → Thử sửa công (bị chặn) → Xuất phiếu lương XSLT",
                         "MongDoi":  "Toàn bộ vòng đời 07/2026 chạy thật, khóa chấm công sau chốt và phiếu lương XSLT đúng tên \u0026 tiền",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  1299,
-                        "GhiChu":  "b=(True,True,True,True,True,True,True) MaPC=PC004690"
+                        "ThoiGianMs":  1137,
+                        "GhiChu":  "b=(True,True,True,True,True,True,True) MaPC=PC004721"
                     },
                     {
                         "Ma":  "WEB02",
                         "MoTa":  "Nhiều phiên đăng nhập cùng lúc \u0026 kiểm tra phân quyền phía máy chủ",
                         "MongDoi":  "Kế toán: xem Chấm công (200), bị chặn sửa công (403), Nhân viên (403), Mở khóa lương (403); Quản lý bị chặn Lương \u0026 Quản trị (403)",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  369,
+                        "ThoiGianMs":  300,
                         "GhiChu":  "KeToan(CC=200, SuaCC=403, NV=403, MoKhoa=403) | QuanLy(NV=200, Luong=403, QT=403)"
                     },
                     {
@@ -266,7 +266,7 @@
                         "MoTa":  "2 quản lý phân cùng 1 ca (định biên 1/1) tại cùng thời điểm",
                         "MongDoi":  "Đúng 1 lượt thành công, 1 lượt bị chặn trùng/vượt định biên, SQL chỉ lưu 1 dòng",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  637,
+                        "ThoiGianMs":  413,
                         "GhiChu":  "Thành công: 1, Bị chặn: 1, Số dòng trong SQL/XML: 1"
                     },
                     {
@@ -274,7 +274,7 @@
                         "MoTa":  "CRUD trực tiếp trên CaLam.xml (LINQ to XML) phân tách rõ với SQL Server",
                         "MongDoi":  "Thêm/Sửa/Xóa CA90 trực tiếp trên CaLam.xml (đổi SHA-256) khi SQL chưa có, sau đó mới đẩy vào SQL",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  184,
+                        "ThoiGianMs":  108,
                         "GhiChu":  ""
                     },
                     {
@@ -282,7 +282,7 @@
                         "MoTa":  "Xuất danh sách nhân viên đang lọc (nguyen + BP01) ra XML và đối chiếu khớp HTML",
                         "MongDoi":  "Danh sách MaNV trên HTML khớp 100% XML tải về",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  57,
+                        "ThoiGianMs":  35,
                         "GhiChu":  "HTML=NV011,NV014,NV015,NV042 | XML=NV011,NV014,NV015,NV042"
                     },
                     {
@@ -290,7 +290,7 @@
                         "MoTa":  "Nhập nhân viên từ tệp XML mẫu vào SQL Server",
                         "MongDoi":  "Báo đúng số thêm mới (1) và số bỏ qua/lỗi (1)",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  188,
+                        "ThoiGianMs":  104,
                         "GhiChu":  "Thêm mới: 1, Cập nhật: 0, Bỏ qua/Lỗi: 1"
                     },
                     {
@@ -298,7 +298,7 @@
                         "MoTa":  "Đồng bộ 2 CSDL SQL Server (Chi nhánh → XML → Chính) Lần 1 \u0026 Lần 2 phát hiện trùng",
                         "MongDoi":  "Lần 1 xác minh NV201 tại 3 nơi (Nguồn SQL, XML trung gian, Đích SQL); Lần 2 phát hiện trùng không chèn lặp",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  305,
+                        "ThoiGianMs":  233,
                         "GhiChu":  ""
                     },
                     {
@@ -306,7 +306,7 @@
                         "MoTa":  "Báo trạng thái chính xác khi SQL Server Chi nhánh mất kết nối",
                         "MongDoi":  "Không báo thành công giả, hiện banner MẤT KẾT NỐI SQL SERVER, sau đó khôi phục lại",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  122,
+                        "ThoiGianMs":  81,
                         "GhiChu":  ""
                     },
                     {
@@ -314,7 +314,7 @@
                         "MoTa":  "Live Search AJAX nhân viên \u0026 xem trước XML SQL tức thì không reload",
                         "MongDoi":  "JSON trả về khớp 100% XML tải về cả về số lượng lẫn danh sách MaNV",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  267,
+                        "ThoiGianMs":  124,
                         "GhiChu":  "JSON NV=4, SQL Preview=4, XML=4"
                     },
                     {
@@ -322,7 +322,7 @@
                         "MoTa":  "Chặn Path Traversal ngoài danh mục XML hệ thống tại XPath/XSD",
                         "MongDoi":  "Từ chối ..\\..\\appsettings.json và ..\\Web.config, không lộ tệp cấu hình",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  423,
+                        "ThoiGianMs":  147,
                         "GhiChu":  ""
                     },
                     {
@@ -330,15 +330,15 @@
                         "MoTa":  "Tổng hợp chấm công tháng 10/2026 \u0026 nút Chấm vào nhanh hôm nay",
                         "MongDoi":  "Tab Tổng hợp tháng khớp dữ liệu tháng 10/2026 và nút Vào ngay ghi nhận chấm công",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  789,
-                        "GhiChu":  "Chấm vào nhanh PC004269; Tổng hợp tháng 10/2026 OK"
+                        "ThoiGianMs":  422,
+                        "GhiChu":  "Chấm vào nhanh PC004270 (CA01); Tổng hợp tháng 10/2026 OK"
                     },
                     {
                         "Ma":  "WEB12",
                         "MoTa":  "Xem 34 tệp hệ thống \u0026 Sửa trực tiếp XML (chặn XSD kèm dòng/cột + Path Traversal)",
                         "MongDoi":  "Xem đủ 8 XML/9 XSD/8 DTD/9 XSLT; chèn thẻ sai vào BoPhan.xml bị chặn và giữ SHA-256; chặn ..\\..\\appsettings.json",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  1339,
+                        "ThoiGianMs":  524,
                         "GhiChu":  "Kho34=True; Trav=True; XsdBlock=True"
                     },
                     {
@@ -346,7 +346,7 @@
                         "MoTa":  "Biểu đồ trục thời gian 24 giờ trên màn hình Ca làm việc",
                         "MongDoi":  "Hiển thị timeline-24h và tách 2 đoạn qua đêm (+1) cho CA03",
                         "KetQua":  "Đạt",
-                        "ThoiGianMs":  92,
+                        "ThoiGianMs":  79,
                         "GhiChu":  ""
                     }
                 ]

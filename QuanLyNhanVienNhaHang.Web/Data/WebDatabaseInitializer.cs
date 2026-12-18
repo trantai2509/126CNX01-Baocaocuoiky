@@ -94,6 +94,43 @@ namespace QuanLyNhanVienNhaHang.Web.Data
                     exists = Convert.ToInt32(cmd.ExecuteScalar(), Inv) > 0;
                 }
 
+                if (exists && server.IndexOf("(localdb)", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    string curPhys = null;
+                    using (var chkPhys = new SqlCommand(@"
+SELECT TOP 1 mf.physical_name
+FROM sys.databases d
+JOIN sys.master_files mf ON d.database_id = mf.database_id AND mf.type = 0
+WHERE d.name = @n", master))
+                    {
+                        chkPhys.Parameters.AddWithValue("@n", dbName);
+                        curPhys = chkPhys.ExecuteScalar() as string;
+                    }
+
+                    bool pathMatch = !string.IsNullOrWhiteSpace(curPhys)
+                        && string.Equals(Path.GetFullPath(curPhys), Path.GetFullPath(mdf), StringComparison.OrdinalIgnoreCase);
+
+                    if (!pathMatch || string.IsNullOrWhiteSpace(curPhys) || !File.Exists(curPhys))
+                    {
+                        using (var single = new SqlCommand($"ALTER DATABASE [{dbName}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE", master))
+                        {
+                            try { single.ExecuteNonQuery(); } catch { }
+                        }
+                        if (!string.IsNullOrWhiteSpace(curPhys) && File.Exists(curPhys))
+                        {
+                            using var det = new SqlCommand("EXEC sp_detach_db @dbname = @n", master);
+                            det.Parameters.AddWithValue("@n", dbName);
+                            det.ExecuteNonQuery();
+                        }
+                        else
+                        {
+                            using var drp = new SqlCommand($"DROP DATABASE [{dbName}]", master);
+                            drp.ExecuteNonQuery();
+                        }
+                        exists = false;
+                    }
+                }
+
                 if (!exists)
                 {
                     if (File.Exists(mdf))
